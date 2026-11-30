@@ -120,7 +120,7 @@ async function start() {
     input.value = '';
   };
 
-  $('chatName').onclick = () => {
+  if ($('chatName')) $('chatName').onclick = () => {
     const v = (prompt('채팅에서 쓸 이름 (12자까지)', nick) || '').trim().slice(0, 12);
     if (!v) return;
     nick = v; store.set('sulta-nick', nick);
