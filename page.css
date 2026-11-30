@@ -1,0 +1,10 @@
+:root{--bg:#fbf6ea;--ink:#2a1f1a;--soft:#6b5d52;--accent:#b8431c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}
+h2{font-size:19px;margin:32px 0 6px}
+p,li{color:var(--ink)}
+.lede{color:var(--soft);margin-top:0}
+a{color:var(--accent)}
+.back{display:inline-block;margin-bottom:24px;font-weight:700}
