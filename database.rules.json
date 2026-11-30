@@ -3,7 +3,9 @@
     "messages": {
       "$room": {
         ".read": true,
-        ".indexOn": ["ts"],
+        ".indexOn": [
+          "ts"
+        ],
         "$id": {
           ".write": "auth != null && !data.exists()",
           ".validate": "newData.hasChildren(['uid','nick','text','ts']) && newData.child('uid').val() === auth.uid && newData.child('nick').isString() && newData.child('nick').val().length <= 16 && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 100 && newData.child('ts').val() === now"
@@ -13,7 +15,9 @@
     "cheers": {
       "$room": {
         ".read": true,
-        ".indexOn": ["ts"],
+        ".indexOn": [
+          "ts"
+        ],
         "$id": {
           ".write": "auth != null && !data.exists()",
           ".validate": "newData.hasChildren(['uid','nick','ts']) && newData.child('uid').val() === auth.uid && newData.child('nick').isString() && newData.child('nick').val().length <= 16 && newData.child('ts').val() === now"
@@ -26,7 +30,10 @@
         "$uid": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "!newData.exists() || (newData.child('nick').isString() && newData.child('nick').val().length <= 16)"
-        }
+        },
+        ".indexOn": [
+          "ts"
+        ]
       }
     }
   }
