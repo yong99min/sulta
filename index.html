@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#b8431c" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="온라인 술타 — 못 마셔도 짠은 같이" />
-<meta property="og:description" content="화면을 꾹 눌러 소주 따르고, 같이 짠. 포장마차·한강·회사 옥상·혼술" />
+<meta property="og:description" content="화면을 꾹 눌러 소주 따르고, 같이 짠. 포장마차·한강·옥상·혼술" />
 <meta property="og:image" content="https://sulta.kr/og.png" />
 <meta property="og:url" content="https://sulta.kr/" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -98,9 +98,17 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;padding:8px 0 4px}
 .foot a{color:var(--soft)}
+body{background:#0b0b0f}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0b0b0f}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+:root:not([data-room]) .bg .tent,:root[data-room=tent] .bg .tent,:root[data-room=river] .bg .river,:root[data-room=roof] .bg .roof,:root[data-room=alone] .bg .alone{opacity:1}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.1) 26%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.85))}
+#scene{display:none}
+.credit{font-size:10px;color:rgba(255,255,255,.45);text-align:center;margin:0 0 2px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script></head>
 <body>
+<div class="bg" aria-hidden="true"><img class="tent" src="img/bg-tent.jpg" alt=""><img class="river" src="img/bg-river.jpg" alt="" loading="lazy"><img class="roof" src="img/bg-roof.jpg" alt="" loading="lazy"><img class="alone" src="img/bg-alone.jpg" alt="" loading="lazy"></div>
 <div class="app">
   <header>
     <div>
@@ -127,7 +135,8 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
         <linearGradient id="glassShine" x1="0" x2="1">
           <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/>
         </linearGradient>
-        <clipPath id="glassIn"><path d="M-27 -70 L27 -70 L20 -4 L-20 -4 Z"/></clipPath>
+        <clipPath id="glassIn"><path d="M-25 -72 L25 -72 L20 -24 L-20 -24 Z"/></clipPath>
+        <linearGradient id="capG" x1="0" x2="1"><stop offset="0" stop-color="#6b6f72"/><stop offset=".35" stop-color="#eceff1"/><stop offset="1" stop-color="#55595c"/></linearGradient>
         <clipPath id="bottleIn"><path d="M-30 -110 Q-30 -132 -14 -146 L-12 -196 L12 -196 L14 -146 Q30 -132 30 -110 L30 -6 Q30 0 24 0 L-24 0 Q-30 0 -30 -6 Z"/></clipPath>
       </defs>
       <g id="scene">
@@ -585,38 +594,35 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 <g fill="#c9302c" opacity=".85"><rect x="-22" y="-38" width="8" height="8"/><rect x="-6" y="-38" width="8" height="8"/><rect x="10" y="-38" width="8" height="8"/><rect x="-14" y="-28" width="8" height="8"/><rect x="2" y="-28" width="8" height="8"/><rect x="18" y="-28" width="8" height="8"/></g>
 <g fill="#b8692c"><ellipse cx="-14" cy="-8" rx="10" ry="6"/><ellipse cx="2" cy="-10" rx="11" ry="6"/><ellipse cx="16" cy="-7" rx="9" ry="5"/></g></g></g>
 </g>
-<ellipse cx="104" cy="352" rx="40" ry="9" fill="#000" opacity=".18"/>
-<ellipse cx="258" cy="356" rx="34" ry="8" fill="#000" opacity=".18"/>
+<ellipse cx="104" cy="352" rx="44" ry="8" fill="#000" opacity=".55"/>
+<ellipse cx="258" cy="354" rx="36" ry="7" fill="#000" opacity=".5"/>
       <!-- stream -->
-      <path id="stream" d="M250 258 Q254 290 257 336" stroke="var(--liquid)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path id="stream" d="M250 258 Q254 290 257 322" stroke="var(--liquid)" stroke-width="5" stroke-linecap="round" fill="none"/>
 
       <!-- bottle -->
       <g transform="translate(104 350)">
         <g id="bottleG">
-          <path d="M-30 -110 Q-30 -132 -14 -146 L-12 -196 L12 -196 L14 -146 Q30 -132 30 -110 L30 -6 Q30 0 24 0 L-24 0 Q-30 0 -30 -6 Z" fill="var(--bottle)" opacity=".92"/>
+          <image id="bottleImg" href="img/bottle.png" x="-30" y="-200" width="60" height="200" preserveAspectRatio="xMidYMax meet"/>
           <g clip-path="url(#bottleIn)">
-            <rect id="bottleLiquid" x="-32" y="-120" width="64" height="122" fill="var(--liquid)" opacity=".55"/>
+            <rect id="bottleLiquid" x="-32" y="-120" width="64" height="122" fill="var(--liquid)" opacity="0"/>
             <g id="swirl" opacity="0"><ellipse id="v0" cx="0" cy="-104" rx="24" ry="5" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.5"/><ellipse id="v1" cx="0" cy="-90" rx="17" ry="4.5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/><ellipse id="v2" cx="0" cy="-77" rx="11" ry="4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/><ellipse id="v3" cx="0" cy="-66" rx="6" ry="3" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/><ellipse id="v4" cx="0" cy="-58" rx="2.5" ry="2" fill="#fff" opacity=".7"/><circle id="b0" cx="-10" cy="-20" r="2.5" fill="#fff" opacity=".8"/><circle id="b1" cx="12" cy="-30" r="2" fill="#fff" opacity=".8"/><circle id="b2" cx="4" cy="-12" r="1.8" fill="#fff" opacity=".8"/></g>
           </g>
-          <rect x="-24" y="-52" width="48" height="40" rx="4" fill="var(--label)"/>
-          <text x="0" y="-25" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="20" fill="var(--labelInk)" id="labelText">소주</text>
-          <rect x="-26" y="-108" width="6" height="96" rx="3" fill="#fff" opacity=".28"/>
-          <rect id="cap" x="-13" y="-208" width="26" height="14" rx="3" fill="var(--cap)"/>
+          <text x="0" y="-55" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="15" fill="var(--labelInk)" id="labelText">소주</text>
+          <text x="0" y="-44" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5" fill="var(--labelInk)" opacity=".7">ONLINE SULTA</text>
+          <rect id="cap" x="-10" y="-200" width="20" height="12" rx="2" fill="url(#capG)" opacity="0"/>
         </g>
       </g>
 
       <!-- other glass for cheers -->
       <g id="otherG" transform="translate(420 160)" opacity="0">
-        <path d="M-27 -70 L27 -70 L20 -4 L-20 -4 Z" fill="#fff" opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-        <rect x="-26" y="-56" width="52" height="52" fill="var(--liquid)" opacity=".55" clip-path="url(#glassIn)"/>
+        <rect x="-26" y="-60" width="52" height="40" fill="var(--liquid)" opacity=".5" clip-path="url(#glassIn)"/>
+        <image href="img/glass.png" x="-31" y="-77" width="62" height="81"/>
       </g>
 
       <!-- my glass -->
       <g id="glassG" transform="translate(258 352)">
-        <path d="M-27 -70 L27 -70 L20 -4 L-20 -4 Z" fill="#fff" opacity=".2"/>
-        <g clip-path="url(#glassIn)"><rect id="glassLiquid" x="-30" y="-4" width="60" height="0" fill="var(--liquid)" opacity=".75"/></g>
-        <path d="M-27 -70 L27 -70 L20 -4 L-20 -4 Z" fill="url(#glassShine)" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
-        <rect x="-21" y="-6" width="42" height="7" rx="2" fill="#fff" opacity=".55"/>
+        <g clip-path="url(#glassIn)"><rect id="glassLiquid" x="-30" y="-24" width="60" height="0" fill="var(--liquid)" opacity=".6"/></g>
+        <image href="img/glass.png" x="-31" y="-77" width="62" height="81"/>
       </g>
     </svg>
     <div class="pop" id="pop">짠!</div>
@@ -632,6 +638,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
   </div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
+  <p class="credit">배경 사진 Unsplash · Google Flow</p>
   <nav class="foot"><a href="toasts.html">건배사</a><a href="glasses.html">술잔 이야기</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
@@ -643,11 +650,11 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 
 <script>
 {
-const ROOMS=[{id:'tent',n:'포장마차'},{id:'river',n:'한강'},{id:'roof',n:'회사 옥상'},{id:'alone',n:'혼술'}];
+const ROOMS=[{id:'tent',n:'포장마차'},{id:'river',n:'한강'},{id:'roof',n:'옥상'},{id:'alone',n:'혼술'}];
 const DRINKS=[
   {id:'soju',n:'소주',bottle:'#2f8a55',liquid:'#e9f6ef',label:'#f4f1e6',labelInk:'#1d6b40',cap:'#2c6e47',lt:'소주',done:'캬~'},
-  {id:'beer',n:'맥주',bottle:'#6b3a17',liquid:'#f2b233',label:'#f2e3c4',labelInk:'#6b3a17',cap:'#c9a23a',lt:'맥주',done:'크~ 시원하다'},
-  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',done:'톡 쏜다~'}
+  {id:'beer',n:'맥주',bottle:'#6b3a17',liquid:'#f2b233',label:'#f2e3c4',labelInk:'#6b3a17',cap:'#c9a23a',lt:'맥주',tint:'hue-rotate(-95deg) saturate(1.3) brightness(.75)',done:'크~ 시원하다'},
+  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',tint:'saturate(.6) brightness(1.15)',done:'톡 쏜다~'}
 ];
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
 const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.8;
@@ -679,10 +686,10 @@ function applyLook(){
   root.dataset.room=S.room;
   const d=DRINKS.find(x=>x.id===S.drink);
   for(const k of ['bottle','liquid','label','labelInk','cap'])root.style.setProperty('--'+k,d[k]);
-  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?15:20);
+  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);$('bottleImg').style.filter=d.tint||'';
 }
 function draw(){
-  const h=66*S.fill;$('glassLiquid').setAttribute('y',-4-h);$('glassLiquid').setAttribute('height',h);
+  const h=48*S.fill;$('glassLiquid').setAttribute('y',-24-h);$('glassLiquid').setAttribute('height',h);
   const bh=110*(S.left/PER_BOTTLE);$('bottleLiquid').setAttribute('y',-bh);$('bottleLiquid').setAttribute('height',bh+2);
   $('cheers').textContent=S.cheers;
   const full=S.fill>=.85;
@@ -760,7 +767,7 @@ function drink(){
 $('drinkBtn').onclick=drink;
 function resetBottle(quiet){
   S.left=PER_BOTTLE;S.fill=0;S.cheered=false;draw();
-  if(!quiet){$('cap').animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(30px,-90px) rotate(200deg)',opacity:1,offset:.6},{transform:'translate(60px,40px) rotate(400deg)',opacity:0}],{duration:900,easing:'ease-out'});popText('뻥!')}
+  if(!quiet){$('cap').animate([{opacity:1},{opacity:1}],{duration:900});$('cap').animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(30px,-90px) rotate(200deg)',opacity:1,offset:.6},{transform:'translate(60px,40px) rotate(400deg)',opacity:0}],{duration:900,easing:'ease-out'});popText('뻥!')}
 }
 $('newBtn').onclick=()=>resetBottle(false);
 $('swirlBtn').onclick=swirl;
