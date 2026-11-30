@@ -84,10 +84,17 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .sharebtn{border:0;height:34px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .sharebtn:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.friend{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:4px 6px 4px 12px;border-radius:999px;background:#fee500;color:#191919;font-size:13px;font-weight:700}
+.friend b{letter-spacing:.04em}
+.friend button{border:0;border-radius:999px;background:rgba(0,0,0,.12);color:#191919;font:700 12px "Noto Sans KR",sans-serif;height:28px;padding:0 10px;cursor:pointer}
+.friend[hidden]{display:none}
+.sheet li{position:relative;cursor:default}
+.sheet li .hide{display:none;margin-left:10px;border:0;border-radius:8px;background:#3a322c;color:#fff7ee;font:700 12px "Noto Sans KR",sans-serif;height:28px;padding:0 10px}
+.sheet li.open .hide{display:inline-block}
 .go.share{background:#fee500;color:#191919}
 .go{white-space:nowrap}
 @media(max-width:400px){.controls{gap:8px}.go{padding:0 20px;font-size:17px}}
-.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
+.toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
 .foot{display:flex;justify-content:center;gap:16px;font-size:12px;padding:8px 0 4px}
 .foot a{color:var(--soft)}
 </style>
@@ -97,9 +104,10 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
   <header>
     <div>
       <h1>온라인 술타</h1>
-      <p class="sub">못 마셔도 짠은 같이</p>
+      <p class="sub" id="sub">못 마셔도 짠은 같이</p>
+      <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
-    <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구한테 링크 공유">공유</button></div>
+    <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button></div>
   </header>
 
   <div class="row" id="rooms" role="group" aria-label="장소"></div>
@@ -618,7 +626,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
     <button class="go light" id="swirlBtn">회오리</button>
     <button class="go" id="cheerBtn" hidden>짠!</button>
     <button class="go light" id="drinkBtn" hidden>마시기</button>
-    <button class="go share" id="shareBtn" hidden>친구한테 짠 보내기</button>
+    <button class="go share" id="shareBtn" hidden>친구 불러서 짠</button>
     <button class="go light" id="newBtn" hidden>새 병 따기</button>
   </div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
@@ -626,7 +634,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
   <nav class="foot"><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
-  <header><p id="chatWho">연결 중…</p><button id="chatClose">닫기</button></header>
+  <header><p id="chatWho">연결 중…</p><div><button id="chatName" type="button">이름 바꾸기</button><button id="chatClose">닫기</button></div></header>
   <ul id="chatList"></ul>
   <form id="chatForm"><input id="chatInput" maxlength="100" placeholder="한마디 하고 가" autocomplete="off" disabled /><button disabled>보내기</button></form>
 </section>
@@ -735,7 +743,8 @@ $('cheerBtn').onclick=()=>{
   const g=$('glassG'),o=$('otherG');
   tween(g,[{at:0,x:258,y:352,r:0},{at:.45,x:214,y:250,r:-12},{at:.65,x:214,y:250,r:-12},{at:1,x:258,y:352,r:0}],1200);
   tween(o,[{at:0,x:420,y:170,r:0,o:0},{at:.45,x:276,y:238,r:14,o:1},{at:.65,x:276,y:238,r:14,o:1},{at:1,x:420,y:170,r:0,o:0}],1200);
-  setTimeout(()=>{popText('짠!');play('clink')},540);
+  const TOASTS=['짠!','짠!','위하여!','지화자!','오늘도 버텼다!','건강하자!','퇴근 축하해!','우리 행복하자!','내일은 내일의 해가!','고생했어 오늘도!'];
+  setTimeout(()=>{popText(TOASTS[Math.floor(Math.random()*TOASTS.length)]);play('clink');try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}},540);
   window.dispatchEvent(new CustomEvent('sulta:cheer'));
 };
 function drink(){
@@ -753,17 +762,31 @@ function resetBottle(quiet){
 }
 $('newBtn').onclick=()=>resetBottle(false);
 $('swirlBtn').onclick=swirl;
-const SHARE_URL='https://sulta.kr/';
-async function share(from){
-  const text=from==='cheer'?'나 방금 온라인 술타에서 짠 했어. 너도 와서 짠 하자 🍶':'못 마셔도 짠은 같이. 온라인 술타 🍶';
-  try{ if(navigator.share){ await navigator.share({title:'온라인 술타',text,url:SHARE_URL}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
-  const t=$('toast');
-  try{ await navigator.clipboard.writeText(text+' '+SHARE_URL); t.textContent='링크 복사했어! 카톡에 붙여넣기'; }
-  catch(e){ t.textContent='sulta.kr 주소를 친구한테 보내줘'; }
-  t.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:2400});
+const SITE='https://sulta.kr/';
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:2600})};
+const cleanCode=c=>(c||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
+let friend=cleanCode(new URLSearchParams(location.search).get('with'));
+window.sultaFriendCode=()=>friend;
+function showFriend(){ $('friendPill').hidden=!friend; $('friendCode').textContent=friend.toUpperCase(); }
+function setFriend(code){
+  friend=code; showFriend();
+  try{ history.replaceState(null,'',friend?('?with='+friend):location.pathname); }catch(e){}
+  window.dispatchEvent(new CustomEvent('sulta:friend',{detail:friend}));
 }
-$('shareTop').onclick=()=>share('top');
-$('shareBtn').onclick=()=>share('cheer');
+$('friendLeave').onclick=()=>{ setFriend(''); toast('다시 모두의 술자리로 왔어'); };
+async function invite(){
+  if(!friend){ const a='abcdefghjkmnpqrstuvwxyz23456789'; let c=''; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; setFriend(c); }
+  const url=SITE+'?with='+friend;
+  const text='우리끼리 짠 하자. 링크 누르면 같은 술자리로 들어와 🍶';
+  try{ if(navigator.share){ await navigator.share({title:'온라인 술타',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(text+' '+url); toast('초대 링크 복사했어! 카톡에 붙여넣기'); }
+  catch(e){ toast('이 주소를 보내줘: sulta.kr/?with='+friend); }
+}
+$('shareTop').onclick=invite;
+$('shareBtn').onclick=invite;
+showFriend();
+if(friend) setTimeout(()=>toast('친구 방에 들어왔어. 같이 짠 하자'),600);
+window.addEventListener('sulta:online',e=>{const n=e.detail; $('sub').textContent=n>1?('지금 '+n+'명이 같이 마시는 중'):'못 마셔도 짠은 같이';});
 window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();
 }
