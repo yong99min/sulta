@@ -650,6 +650,7 @@ const DRINKS=[
   {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',done:'톡 쏜다~'}
 ];
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
+const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.8;
 const play=(k,v=1)=>{try{const a=SND[k].cloneNode();a.volume=v;a.play().catch(()=>{})}catch(e){}};
 const PER_BOTTLE=7; // 소주 한 병은 보통 7잔 정도
 const $=id=>document.getElementById(id);
@@ -712,11 +713,11 @@ function tick(ts){
 function startPour(){
   if(S.pouring||S.left<=0||S.fill>=1||S.cheered)return;
   S.pouring=true;last=0;$('bottleG').classList.add('pour');
-  setTimeout(()=>{if(S.pouring){$('stream').classList.add('on');raf=requestAnimationFrame(tick)}},380);
+  setTimeout(()=>{if(S.pouring){$('stream').classList.add('on');try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}raf=requestAnimationFrame(tick)}},380);
   draw();
 }
 function stopPour(){
-  if(!S.pouring)return;S.pouring=false;cancelAnimationFrame(raf);
+  if(!S.pouring)return;S.pouring=false;cancelAnimationFrame(raf);try{pourSnd.pause()}catch(e){}
   $('stream').classList.remove('on');$('bottleG').classList.remove('pour');draw();
 }
 const bottle=$('bottleG'),stage=$('stage');
