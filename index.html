@@ -81,6 +81,12 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .sheet form{display:flex;gap:8px;padding:10px 12px}
 .sheet input{flex:1;height:46px;border-radius:12px;border:0;padding:0 14px;font:16px "Noto Sans KR",sans-serif;background:#2c2622;color:#fff7ee}
 .sheet form button{height:46px;border:0;border-radius:12px;padding:0 18px;background:#ffb26b;color:#2a1a12;font:900 16px "Noto Sans KR",sans-serif}
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sharebtn{border:0;height:34px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sharebtn:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.go.share{background:#fee500;color:#191919}
+.go{white-space:nowrap}
+@media(max-width:400px){.controls{gap:8px}.go{padding:0 20px;font-size:17px}}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
 .foot{display:flex;justify-content:center;gap:16px;font-size:12px;padding:8px 0 4px}
 .foot a{color:var(--soft)}
@@ -93,7 +99,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
       <h1>온라인 술타</h1>
       <p class="sub">못 마셔도 짠은 같이</p>
     </div>
-    <div class="count"><b id="cheers">0</b>오늘 짠</div>
+    <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구한테 링크 공유">공유</button></div>
   </header>
 
   <div class="row" id="rooms" role="group" aria-label="장소"></div>
@@ -612,6 +618,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
     <button class="go light" id="swirlBtn">회오리</button>
     <button class="go" id="cheerBtn" hidden>짠!</button>
     <button class="go light" id="drinkBtn" hidden>마시기</button>
+    <button class="go share" id="shareBtn" hidden>친구한테 짠 보내기</button>
     <button class="go light" id="newBtn" hidden>새 병 따기</button>
   </div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
@@ -672,6 +679,7 @@ function draw(){
   $('cheerBtn').hidden=!(full&&!S.cheered);
   $('drinkBtn').hidden=!(full&&S.cheered);
   $('newBtn').hidden=!(S.left<=0&&S.fill<.05);
+  $('shareBtn').hidden=!(S.cheers>0&&!full&&!S.pouring&&!swirling);
   $('swirlBtn').hidden=!(S.fill<.05&&S.left>0&&!S.pouring)||swirling;
   let t='화면을 꾹 누르고 있으면 따라져';
   if(swirling)t='휘리릭…';
@@ -745,6 +753,17 @@ function resetBottle(quiet){
 }
 $('newBtn').onclick=()=>resetBottle(false);
 $('swirlBtn').onclick=swirl;
+const SHARE_URL='https://sulta.kr/';
+async function share(from){
+  const text=from==='cheer'?'나 방금 온라인 술타에서 짠 했어. 너도 와서 짠 하자 🍶':'못 마셔도 짠은 같이. 온라인 술타 🍶';
+  try{ if(navigator.share){ await navigator.share({title:'온라인 술타',text,url:SHARE_URL}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const t=$('toast');
+  try{ await navigator.clipboard.writeText(text+' '+SHARE_URL); t.textContent='링크 복사했어! 카톡에 붙여넣기'; }
+  catch(e){ t.textContent='sulta.kr 주소를 친구한테 보내줘'; }
+  t.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:2400});
+}
+$('shareTop').onclick=()=>share('top');
+$('shareBtn').onclick=()=>share('cheer');
 window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();
 }
