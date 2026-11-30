@@ -88,7 +88,7 @@ async function start() {
   };
   function label(n) {
     openBtn.textContent = isFriend() ? `친구 방 채팅 · ${n}명` : `채팅 · 지금 ${n}명`;
-    who.textContent = `${n}명 같이 있어 · 나는 ${nick}`;
+    who.textContent = isFriend() ? `친구 방 · 우리끼리만 보이는 채팅 · ${n}명 · 나는 ${nick}` : `모두의 술자리 · ${n}명 같이 있어 · 나는 ${nick}`;
   }
   async function refreshCounts() {
     if (document.hidden || !room) return;
