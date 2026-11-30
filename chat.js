@@ -6,7 +6,7 @@ import { firebaseConfig } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
 const openBtn = $('chatOpen'), sheet = $('chat'), list = $('chatList'), form = $('chatForm'), input = $('chatInput'), who = $('chatWho');
-const PUBLIC = ['tent', 'river', 'roof', 'alone'];
+const PUBLIC = ['all']; // 장소 상관없이 공개 채팅은 하나
 const ACTIVE_MS = 150000; // 2분 30초 안에 신호가 있으면 접속 중으로 셈
 
 const ADJ = ['졸린', '퇴근한', '배고픈', '취한척하는', '야근한', '월요일의', '수줍은', '심심한', '조용한', '신난'];
@@ -171,10 +171,10 @@ async function start() {
   };
 
   window.addEventListener('sulta:cheer', () => rest(`cheers/${room}`, 'POST', { uid, nick, ts: TS }));
-  window.addEventListener('sulta:room', e => { if (!isFriend()) enter(e.detail); });
-  window.addEventListener('sulta:friend', e => enter(e.detail ? 'f_' + e.detail : (document.documentElement.dataset.room || 'tent')));
+  // 장소를 바꿔도 공개 채팅방은 그대로
+  window.addEventListener('sulta:friend', e => enter(e.detail ? 'f_' + e.detail : 'all'));
   form.querySelector('button').disabled = false;
   input.disabled = false;
   const code = window.sultaFriendCode && window.sultaFriendCode();
-  enter(code ? 'f_' + code : (document.documentElement.dataset.room || 'tent'));
+  enter(code ? 'f_' + code : 'all');
 }
