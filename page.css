@@ -8,3 +8,6 @@ p,li{color:var(--ink)}
 .lede{color:var(--soft);margin-top:0}
 a{color:var(--accent)}
 .back{display:inline-block;margin-bottom:24px;font-weight:700}
+
+.more{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:48px;padding-top:20px;border-top:1px solid #e4d9c5;font-size:14px}
+ul li{margin:6px 0}
