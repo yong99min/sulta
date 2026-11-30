@@ -171,7 +171,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 <circle cx="268" cy="182" r="16" fill="#ffd38a" opacity=".22"/><circle cx="268" cy="182" r="6" fill="#ffe2a8"/>
 <circle cx="312" cy="177" r="16" fill="#ffd38a" opacity=".22"/><circle cx="312" cy="177" r="6" fill="#ffe2a8"/>
 <circle cx="356" cy="169" r="16" fill="#ffd38a" opacity=".22"/><circle cx="356" cy="169" r="6" fill="#ffe2a8"/>
-<g transform="translate(262 18) rotate(3)"><line x1="10" y1="-30" x2="20" y2="0" stroke="#2a1a12" stroke-width="1.5"/><line x1="78" y1="-30" x2="68" y2="0" stroke="#2a1a12" stroke-width="1.5"/>
+<g class="menuboard" transform="translate(276 150) rotate(3) scale(.82)"><line x1="10" y1="-30" x2="20" y2="0" stroke="#2a1a12" stroke-width="1.5"/><line x1="78" y1="-30" x2="68" y2="0" stroke="#2a1a12" stroke-width="1.5"/>
 <rect x="0" y="0" width="88" height="86" rx="4" fill="#fbf6ea"/><text x="44" y="22" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="16" fill="#c92a24">오늘의 안주</text>
 <g font-family="Nanum Pen Script, cursive" font-size="17" fill="#2a2420"><text x="8" y="44">오뎅탕</text><text x="8" y="62">닭발</text><text x="8" y="80">계란말이</text></g></g>
 <rect x="-400" y="296" width="1160" height="600" fill="#3e3431"/>
@@ -729,7 +729,6 @@ $('cheerBtn').onclick=()=>{
   tween(o,[{at:0,x:420,y:170,r:0,o:0},{at:.45,x:276,y:238,r:14,o:1},{at:.65,x:276,y:238,r:14,o:1},{at:1,x:420,y:170,r:0,o:0}],1200);
   setTimeout(()=>{popText('짠!');play('clink')},540);
   window.dispatchEvent(new CustomEvent('sulta:cheer'));
-  document.querySelector('.stage').animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:180,delay:540});
 };
 function drink(){
   if(!(S.fill>=.85&&S.cheered))return;
