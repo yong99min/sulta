@@ -602,14 +602,14 @@ body{background:#0b0b0f}
       <!-- bottle -->
       <g transform="translate(104 350)">
         <g id="bottleG">
-          <image id="bottleImg" href="img/bottle.png" x="-30" y="-200" width="60" height="200" preserveAspectRatio="xMidYMax meet"/>
+          <image id="bottleImg" href="img/soju.png" x="-30" y="-200" width="60" height="200" preserveAspectRatio="none"/>
           <g clip-path="url(#bottleIn)">
             <rect id="bottleLiquid" x="-32" y="-120" width="64" height="122" fill="var(--liquid)" opacity="0"/>
             <g id="swirl" opacity="0"><ellipse id="v0" cx="0" cy="-104" rx="24" ry="5" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.5"/><ellipse id="v1" cx="0" cy="-90" rx="17" ry="4.5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/><ellipse id="v2" cx="0" cy="-77" rx="11" ry="4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/><ellipse id="v3" cx="0" cy="-66" rx="6" ry="3" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/><ellipse id="v4" cx="0" cy="-58" rx="2.5" ry="2" fill="#fff" opacity=".7"/><circle id="b0" cx="-10" cy="-20" r="2.5" fill="#fff" opacity=".8"/><circle id="b1" cx="12" cy="-30" r="2" fill="#fff" opacity=".8"/><circle id="b2" cx="4" cy="-12" r="1.8" fill="#fff" opacity=".8"/></g>
           </g>
           <text x="0" y="-55" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="15" fill="var(--labelInk)" id="labelText">소주</text>
           <text x="0" y="-44" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="5" fill="var(--labelInk)" opacity=".7">ONLINE SULTA</text>
-          <rect id="cap" x="-10" y="-200" width="20" height="12" rx="2" fill="url(#capG)" opacity="0"/>
+          <image id="cap" href="img/soju-cap.png" x="-30" y="-200" width="60" height="17.8" preserveAspectRatio="none" style="transform-box:fill-box;transform-origin:50% 50%"/>
         </g>
       </g>
 
@@ -652,9 +652,9 @@ body{background:#0b0b0f}
 {
 const ROOMS=[{id:'tent',n:'포장마차'},{id:'river',n:'한강'},{id:'roof',n:'옥상'},{id:'alone',n:'혼술'}];
 const DRINKS=[
-  {id:'soju',n:'소주',bottle:'#2f8a55',liquid:'#e9f6ef',label:'#f4f1e6',labelInk:'#1d6b40',cap:'#2c6e47',lt:'소주',done:'캬~'},
-  {id:'beer',n:'맥주',bottle:'#6b3a17',liquid:'#f2b233',label:'#f2e3c4',labelInk:'#6b3a17',cap:'#c9a23a',lt:'맥주',tint:'hue-rotate(-95deg) saturate(1.3) brightness(.75)',done:'크~ 시원하다'},
-  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',tint:'saturate(.6) brightness(1.15)',done:'톡 쏜다~'}
+  {id:'soju',n:'소주',bottle:'#2f8a55',liquid:'#e9f6ef',label:'#f4f1e6',labelInk:'#1d6b40',cap:'#2c6e47',lt:'소주',img:'soju',w:60,capH:17.8,labelY:-60,open:'twist',done:'캬~'},
+  {id:'beer',n:'맥주',bottle:'#6b3a17',liquid:'#f2b233',label:'#f2e3c4',labelInk:'#6b3a17',cap:'#c9a23a',lt:'맥주',img:'beer',w:61.3,capH:7,labelY:-63,open:'pop',done:'크~ 시원하다'},
+  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',img:'soju',w:60,capH:17.8,labelY:-60,open:'twist',tint:'saturate(.55) brightness(1.2)',done:'톡 쏜다~'}
 ];
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
 const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.8;
@@ -674,7 +674,7 @@ function tween(el,frames,dur,done){
 }
 
 const root=document.documentElement;
-const S={room:'tent',drink:'soju',fill:0,left:PER_BOTTLE,pouring:false,cheered:false,cheers:0};
+const S={room:'tent',drink:'soju',fill:0,left:PER_BOTTLE,pouring:false,cheered:false,cheers:0,opened:false};
 try{const d=JSON.parse(localStorage.getItem('sulta')||'{}');if(d.day===new Date().toDateString())S.cheers=d.cheers||0;if(d.room)S.room=d.room;if(d.drink)S.drink=d.drink}catch(e){}
 const save=()=>{try{localStorage.setItem('sulta',JSON.stringify({day:new Date().toDateString(),cheers:S.cheers,room:S.room,drink:S.drink}))}catch(e){}};
 
@@ -686,7 +686,7 @@ function applyLook(){
   root.dataset.room=S.room;
   const d=DRINKS.find(x=>x.id===S.drink);
   for(const k of ['bottle','liquid','label','labelInk','cap'])root.style.setProperty('--'+k,d[k]);
-  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);$('bottleImg').style.filter=d.tint||'';
+  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
 }
 function draw(){
   const h=48*S.fill;$('glassLiquid').setAttribute('y',-24-h);$('glassLiquid').setAttribute('height',h);
@@ -699,6 +699,8 @@ function draw(){
   $('shareBtn').hidden=!(S.cheers>0&&!full&&!S.pouring&&!swirling);
   $('swirlBtn').hidden=!(S.fill<.05&&S.left>0&&!S.pouring)||swirling;
   let t='화면을 꾹 누르고 있으면 따라져';
+  if(!S.opened&&S.left>0)t='화면 톡! 뚜껑부터 따자';
+  $('cap').style.opacity=S.opened?0:1;
   if(swirling)t='휘리릭…';
   if(S.pouring)t='쪼르륵…';
   else if(S.left<=0&&S.fill<.05)t='한 병 다 비웠다';
@@ -717,7 +719,22 @@ function tick(ts){
   if(S.fill>=1||S.left<=0)stopPour();
   draw();raf=requestAnimationFrame(tick);
 }
+let opening=false;
+const capSnd={twist:new Audio('sounds/cap-twist.mp3'),pop:new Audio('sounds/cap-pop.mp3')};
+function openCap(){
+  if(opening||S.opened)return;opening=true;
+  const d=DRINKS.find(x=>x.id===S.drink),cp=$('cap');
+  try{const a=capSnd[d.open].cloneNode();a.play().catch(()=>{})}catch(e){}
+  const k=d.open==='twist'
+    ?[{transform:'translate(0,0) rotate(0)'},{transform:'translate(0,0) rotate(-25deg)',offset:.15},{transform:'translate(0,0) rotate(10deg)',offset:.3},{transform:'translate(0,-2px) rotate(-30deg)',offset:.5},{transform:'translate(0,-6px) rotate(15deg)',offset:.65},{transform:'translate(26px,-70px) rotate(220deg)',opacity:1,offset:.85},{transform:'translate(46px,30px) rotate(400deg)',opacity:0}]
+    :[{transform:'translate(0,0) rotate(0)'},{transform:'translate(2px,-4px) rotate(-12deg)',offset:.12},{transform:'translate(30px,-90px) rotate(260deg)',opacity:1,offset:.6},{transform:'translate(56px,40px) rotate(480deg)',opacity:0}];
+  cp.style.opacity=1;
+  cp.animate(k,{duration:d.open==='twist'?1000:800,easing:'ease-out'}).onfinish=()=>{S.opened=true;opening=false;draw()};
+  setTimeout(()=>popText(d.open==='twist'?'딸깍!':'뻥!'),d.open==='twist'?520:120);
+  try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}
+}
 function startPour(){
+  if(!S.opened){if(S.left>0&&!S.cheered)openCap();return}
   if(S.pouring||S.left<=0||S.fill>=1||S.cheered)return;
   S.pouring=true;last=0;$('bottleG').classList.add('pour');
   setTimeout(()=>{if(S.pouring){$('stream').classList.add('on');try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}raf=requestAnimationFrame(tick)}},380);
@@ -766,7 +783,7 @@ function drink(){
 }
 $('drinkBtn').onclick=drink;
 function resetBottle(quiet){
-  S.left=PER_BOTTLE;S.fill=0;S.cheered=false;draw();
+  S.left=PER_BOTTLE;S.fill=0;S.cheered=false;S.opened=false;draw();if(!quiet)popText('새 병!');return;
   if(!quiet){$('cap').animate([{opacity:1},{opacity:1}],{duration:900});$('cap').animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(30px,-90px) rotate(200deg)',opacity:1,offset:.6},{transform:'translate(60px,40px) rotate(400deg)',opacity:0}],{duration:900,easing:'ease-out'});popText('뻥!')}
 }
 $('newBtn').onclick=()=>resetBottle(false);
