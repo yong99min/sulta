@@ -76,11 +76,11 @@ async function start() {
   const isFriend = () => !!room && room.startsWith('f_');
 
   // ---------- 접속 신호 (짧은 요청, 상시 연결 아님)
-  const beat = () => { if (!document.hidden && room) rest(`presence/${room}/${uid}`, 'PUT', { nick, ts: TS }); };
+  const beat = () => (!document.hidden && room) ? rest(`presence/${room}/${uid}`, 'PUT', { nick, ts: TS }) : Promise.resolve();
   const leave = r => { if (r) rest(`presence/${r}/${uid}`, 'DELETE'); };
   setInterval(beat, 60000);
   addEventListener('pagehide', () => leave(room));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(room); else { beat(); refreshCounts(); } syncLive(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(room); else { beat().then(refreshCounts); } syncLive(); });
 
   const countRoom = async r => {
     const d = await rest(`presence/${r}`, 'GET', undefined, `&orderBy=%22ts%22&startAt=${Date.now() - ACTIVE_MS}`);
@@ -148,7 +148,7 @@ async function start() {
     if (r === room) return;
     leave(room);
     room = r;
-    beat(); refreshCounts();
+    beat().then(refreshCounts);
     if (liveRoom) detach();
     syncLive();
   }
@@ -167,7 +167,7 @@ async function start() {
     const v = (prompt('채팅에서 쓸 이름 (12자까지)', nick) || '').trim().slice(0, 12);
     if (!v) return;
     nick = v; store.set('sulta-nick', nick);
-    beat(); refreshCounts();
+    beat().then(refreshCounts);
   };
 
   window.addEventListener('sulta:cheer', () => rest(`cheers/${room}`, 'POST', { uid, nick, ts: TS }));
