@@ -814,11 +814,14 @@ $('shareTop').onclick=invite;
 $('shareBtn').onclick=invite;
 showFriend();
 if(friend) setTimeout(()=>toast('친구 방이야. 여기 채팅은 우리끼리만 보여'),600);
-window.addEventListener('sulta:online',e=>{const n=e.detail; $('sub').textContent=n>1?('지금 '+n+'명이 같이 마시는 중'):'못 마셔도 짠은 같이';});
+let ONLINE=0,TOTAL=0;
+function subLine(){const p=[];if(TOTAL>0)p.push('오늘 다 같이 짠 '+TOTAL.toLocaleString()+'번');if(ONLINE>1)p.push('지금 '+ONLINE+'명');$('sub').textContent=p.length?p.join(' · '):'못 마셔도 짠은 같이';}
+window.addEventListener('sulta:online',e=>{ONLINE=e.detail||0;subLine()});
+window.addEventListener('sulta:total',e=>{const v=Number(e.detail)||0;if(v>=TOTAL){TOTAL=v;subLine()}});
 window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();
 }
 </script>
-<script type="module" src="chat.js?v=7"></script>
+<script type="module" src="chat.js?v=8"></script>
 </body>
 </html>

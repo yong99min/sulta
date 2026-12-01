@@ -95,6 +95,7 @@ async function start() {
     const nums = await Promise.all(PUBLIC.map(countRoom));
     const total = nums.reduce((a, b) => a + b, 0);
     window.dispatchEvent(new CustomEvent('sulta:online', { detail: total }));
+    rest(`stats/${dayKey()}`, 'GET').then(pushTotal).catch(() => {});
     label(isFriend() ? await countRoom(room) : nums[PUBLIC.indexOf(room)]);
   }
   setInterval(refreshCounts, 30000);
@@ -170,7 +171,12 @@ async function start() {
     beat().then(refreshCounts);
   };
 
-  window.addEventListener('sulta:cheer', () => rest(`cheers/${room}`, 'POST', { uid, nick, ts: TS }));
+  const dayKey = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  const pushTotal = n => window.dispatchEvent(new CustomEvent('sulta:total', { detail: n || 0 }));
+  window.addEventListener('sulta:cheer', () => {
+    rest(`cheers/${room}`, 'POST', { uid, nick, ts: TS });
+    rest(`stats/${dayKey()}`, 'PUT', { '.sv': { increment: 1 } }).then(pushTotal).catch(() => {});
+  });
   // 장소를 바꿔도 공개 채팅방은 그대로
   window.addEventListener('sulta:friend', e => enter(e.detail ? 'f_' + e.detail : 'all'));
   form.querySelector('button').disabled = false;

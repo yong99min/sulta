@@ -35,6 +35,13 @@
           "ts"
         ]
       }
+    },
+    "stats": {
+      "$day": {
+        ".read": true,
+        ".write": "auth != null",
+        ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+      }
     }
   }
 }
