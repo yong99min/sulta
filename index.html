@@ -116,7 +116,7 @@ body{background:#0b0b0f}
       <p class="sub" id="sub">못 마셔도 짠은 같이</p>
       <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
-    <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button></div>
+    <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
   </header>
 
   <div class="row" id="rooms" role="group" aria-label="장소"></div>
@@ -638,7 +638,7 @@ body{background:#0b0b0f}
   </div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
-  <p class="credit">배경 사진 Unsplash · Google Flow</p>
+  <p class="credit">배경 사진 Unsplash · Google Flow · 소리 Pixabay</p>
   <nav class="foot"><a href="toasts.html">건배사</a><a href="glasses.html">술잔 이야기</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
@@ -657,7 +657,13 @@ const DRINKS=[
   {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',img:'soju',w:60,capH:17.8,labelY:-60,open:'twist',tint:'saturate(.55) brightness(1.2)',done:'톡 쏜다~'}
 ];
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
-const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.8;
+const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.9;
+const bgm=new Audio('sounds/bgm.mp3');bgm.loop=true;bgm.volume=.32;
+let bgmOn=(()=>{try{return localStorage.getItem('sulta-bgm')!=='off'}catch(e){return true}})();
+function bgmUI(){const b=$('bgmBtn');if(b){b.textContent=bgmOn?'브금 끄기':'브금 켜기';b.setAttribute('aria-pressed',bgmOn)}}
+function bgmPlay(){if(bgmOn&&bgm.paused&&!document.hidden)bgm.play().catch(()=>{})}
+document.addEventListener('pointerdown',bgmPlay,{once:false,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else bgmPlay()});
 const play=(k,v=1)=>{try{const a=SND[k].cloneNode();a.volume=v;a.play().catch(()=>{})}catch(e){}};
 const PER_BOTTLE=7; // 소주 한 병은 보통 7잔 정도
 const $=id=>document.getElementById(id);
@@ -688,7 +694,7 @@ function applyLook(){
   root.dataset.room=S.room;
   const d=DRINKS.find(x=>x.id===S.drink);
   for(const k of ['bottle','liquid','label','labelInk','cap'])root.style.setProperty('--'+k,d[k]);
-  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
+  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const src='sounds/'+(d.id==='beer'?'pour-beer':'pour')+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;}{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
 }
 function draw(){
   const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.fill>.05?Math.min(10,h*.18):0;$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
@@ -819,7 +825,7 @@ function subLine(){const p=[];if(TOTAL>0)p.push('오늘 다 같이 짠 '+TOTAL.t
 window.addEventListener('sulta:online',e=>{ONLINE=e.detail||0;subLine()});
 window.addEventListener('sulta:total',e=>{const v=Number(e.detail)||0;if(v>=TOTAL){TOTAL=v;subLine()}});
 window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
-chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();
+chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();bgmUI();$('bgmBtn').onclick=e=>{e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem('sulta-bgm',bgmOn?'on':'off')}catch(_){};if(bgmOn)bgm.play().catch(()=>{});else bgm.pause();bgmUI()};
 }
 </script>
 <script type="module" src="chat.js?v=8"></script>
