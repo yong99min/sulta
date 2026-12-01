@@ -99,6 +99,19 @@ async function start() {
     label(isFriend() ? await countRoom(room) : nums[PUBLIC.indexOf(room)]);
   }
   setInterval(refreshCounts, 30000);
+  // 메인 화면에 떠다니는 말풍선용: 실시간 연결 없이 20초마다 최근 10분 메시지만 가볍게 가져옴
+  async function pollFloats() {
+    if (document.hidden) return;
+    const since = Date.now() - 600000;
+    const d = await rest(`messages/${room}`, 'GET', undefined, `&orderBy="ts"&startAt=${since}&limitToLast=8`);
+    if (!d) return;
+    const list = Object.entries(d).map(([id, m]) => ({ id, nick: m.nick, text: m.text, ts: m.ts, mine: m.uid === uid }))
+      .sort((a, b) => a.ts - b.ts);
+    window.dispatchEvent(new CustomEvent('sulta:float', { detail: list }));
+  }
+  setTimeout(pollFloats, 2500);
+  setInterval(pollFloats, 20000);
+  window.addEventListener('sulta:friend', () => setTimeout(pollFloats, 1500));
 
   // ---------- 실시간 연결 (채팅창 열었거나 친구 방일 때만)
   let liveRoom = null, liveOff = [], offTimer = 0;
@@ -160,7 +173,7 @@ async function start() {
     if (!text) return;
     if (Date.now() - lastSend < 1500) return;
     lastSend = Date.now();
-    rest(`messages/${room}`, 'POST', { uid, nick, text, ts: TS });
+    rest(`messages/${room}`, 'POST', { uid, nick, text, ts: TS }).then(() => setTimeout(pollFloats, 600));
     input.value = '';
   };
 

@@ -45,6 +45,12 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .chip:focus-visible,.go:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .drinks{padding-top:8px}
 .drinks .chip{height:36px;font-size:14px}
+.floats{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.fb{position:absolute;bottom:40%;max-width:62%;padding:6px 11px;border-radius:14px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:500 13px/1.3 "Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:fbUp 7.5s ease-out forwards}
+.fb b{font-weight:700;font-size:11px;color:rgba(255,255,255,.62);margin-right:6px}
+.fb.mine{background:rgba(255,196,0,.22);border-color:rgba(255,214,90,.35)}
+@keyframes fbUp{0%{opacity:0;transform:translateY(18px) scale(.96)}12%{opacity:.95;transform:translateY(0) scale(1)}75%{opacity:.85}100%{opacity:0;transform:translateY(-150px)}}
+@media (prefers-reduced-motion:reduce){.fb{animation-duration:5s}}
 .stage{position:relative;flex:1;min-height:330px;margin-top:6px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
 .hint{min-height:28px;text-shadow:0 2px 6px rgba(0,0,0,.45);text-align:center;font-weight:700;font-size:18px;margin:0}
@@ -123,6 +129,7 @@ body{background:#0b0b0f}
   <div class="row drinks" id="drinks" role="group" aria-label="마실 것"></div>
 
   <div class="stage" id="stage">
+    <div class="floats" id="floats" aria-hidden="true"></div>
     <svg viewBox="0 110 360 300" aria-label="테이블 위 술병과 잔">
       <defs>
         <radialGradient id="lamp" cx="50%" cy="0%" r="80%">
@@ -822,12 +829,19 @@ showFriend();
 if(friend) setTimeout(()=>toast('친구 방이야. 여기 채팅은 우리끼리만 보여'),600);
 let ONLINE=0,TOTAL=0;
 function subLine(){const p=[];if(TOTAL>0)p.push('오늘 다 같이 짠 '+TOTAL.toLocaleString()+'번');if(ONLINE>1)p.push('지금 '+ONLINE+'명');$('sub').textContent=p.length?p.join(' · '):'못 마셔도 짠은 같이';}
+const SEEN=new Set(),FQ=[];let fbLive=0;
+const BAD=/(https?:|www\.|\.com|\.kr|\.net|discord|텔레|tele|오픈채팅|카톡\s*아이디|시발|씨발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|좃|개새|새끼|ㅅㄲ|썅|니애미|느금|꺼져|섹스|야동|토토|바카라|도박)/i;
+function fbShow(){if(!FQ.length||fbLive>=2||document.hidden)return;const m=FQ.shift();const el=document.createElement('div');el.className='fb'+(m.mine?' mine':'');
+  const t=[...m.text.trim()];el.innerHTML='';const b=document.createElement('b');b.textContent=m.nick;el.appendChild(b);el.appendChild(document.createTextNode(t.length>20?t.slice(0,20).join('')+'…':t.join('')));
+  el.style.right=(3+Math.random()*12)+'%';fbLive++;$('floats').appendChild(el);el.addEventListener('animationend',()=>{el.remove();fbLive--});}
+setInterval(fbShow,3200);
+window.addEventListener('sulta:float',e=>{for(const m of e.detail){if(SEEN.has(m.id))continue;SEEN.add(m.id);if(!m.text||BAD.test(m.text.replace(/\s/g,''))||BAD.test(m.text))continue;FQ.push(m)}while(FQ.length>6)FQ.shift();fbShow()});
 window.addEventListener('sulta:online',e=>{ONLINE=e.detail||0;subLine()});
 window.addEventListener('sulta:total',e=>{const v=Number(e.detail)||0;if(v>=TOTAL){TOTAL=v;subLine()}});
 window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();bgmUI();$('bgmBtn').onclick=e=>{e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem('sulta-bgm',bgmOn?'on':'off')}catch(_){};if(bgmOn)bgm.play().catch(()=>{});else bgm.pause();bgmUI()};
 }
 </script>
-<script type="module" src="chat.js?v=8"></script>
+<script type="module" src="chat.js?v=9"></script>
 </body>
 </html>
