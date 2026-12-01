@@ -103,6 +103,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 @media(max-width:400px){.controls{gap:8px}.go{padding:0 20px;font-size:17px}}
 .ad[hidden]{display:none}
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
+.fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 12px;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;padding:8px 0 4px}
 .foot a{color:var(--soft)}
 body{background:#0b0b0f}
@@ -121,6 +122,7 @@ body{background:#0b0b0f}
     <div>
       <h1>온라인 술타</h1>
       <p class="sub" id="sub">못 마셔도 짠은 같이</p>
+      <a class="fpill" href="fortune.html">오늘의 술운세 뽑기 →</a>
       <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
     <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
@@ -647,7 +649,7 @@ body{background:#0b0b0f}
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
   <p class="credit">배경 사진 Unsplash · Google Flow · 소리 Pixabay</p>
-  <nav class="foot"><a href="toasts.html">건배사</a><a href="glasses.html">술잔 이야기</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
+  <nav class="foot"><a href="fortune.html"><b>오늘의 술운세</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
   <header><p id="chatWho">연결 중…</p><div><button id="chatName" type="button">이름 바꾸기</button><button id="chatClose">닫기</button></div></header>
@@ -808,6 +810,7 @@ const SITE='https://sulta.kr/';
 const toast=msg=>{const t=$('toast');t.textContent=msg;t.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:2600})};
 const cleanCode=c=>(c||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
 let friend=cleanCode(new URLSearchParams(location.search).get('with'));
+{const qp=new URLSearchParams(location.search),qr=qp.get('room'),qd=qp.get('drink');if(qr&&ROOMS.some(r=>r.id===qr)){S.room=qr}if(qd&&DRINKS.some(d=>d.id===qd)){S.drink=qd}if(qr||qd){chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();qp.delete('room');qp.delete('drink');history.replaceState(null,'',location.pathname+(qp.toString()?'?'+qp:''))}}
 window.sultaFriendCode=()=>friend;
 function showFriend(){ $('friendPill').hidden=!friend; $('friendCode').textContent=friend.toUpperCase(); }
 function setFriend(code){

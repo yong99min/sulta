@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 술운세 — 온라인 술타</title>
+<meta name="description" content="출근한 당신을 위한 오늘의 술운세. 카드 한 장 뽑고 오늘의 퇴근 운, 행운의 안주, 오늘의 건배사를 확인해 보세요.">
+<meta property="og:title" content="오늘의 술운세 — 온라인 술타">
+<meta property="og:description" content="카드 한 장 뽑으면 오늘의 퇴근 운, 행운의 안주, 건배사가 나와요.">
+<meta property="og:image" content="https://sulta.kr/og.png">
+<meta property="og:url" content="https://sulta.kr/fortune.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#15101e;--ink:#f6efe2;--soft:#b9adc9;--accent:#ffc857}
+body{background:radial-gradient(120% 70% at 50% 0%,#2b1f3d 0%,#15101e 60%)}
+.back{color:var(--accent)}
+.deck{display:flex;justify-content:center;gap:14px;margin:28px 0 8px;perspective:900px}
+.card{width:96px;height:148px;border:0;padding:0;background:none;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:14px}
+.card .f,.card .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.card .b{background:repeating-linear-gradient(45deg,#3a2a55 0 8px,#33244b 8px 16px);border:2px solid #c9a24a;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.card .b span{width:56px;height:56px;border:2px solid #c9a24a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e8c66a;font:700 13px "Noto Sans KR",sans-serif}
+.card .f{transform:rotateY(180deg);background:#fbf3df;color:#2a1f1a;border:2px solid #c9a24a;padding:8px;font:700 14px/1.35 "Noto Sans KR",sans-serif;flex-direction:column;gap:6px}
+.card .f small{font-weight:400;font-size:11px;color:#7a6a58}
+.card.on{transform:rotateY(180deg) translateY(-6px)}
+.card.off{opacity:.35;transform:scale(.94)}
+.card:not(.on):not(.off):hover{transform:translateY(-6px)}
+.pick{text-align:center;color:var(--soft);margin:6px 0 0}
+.res{margin-top:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 20px 8px;display:none}
+.res.show{display:block;animation:up .6s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.res h2{margin:0 0 4px;font-size:22px;color:var(--accent)}
+.res .desc{color:var(--soft);margin:0 0 14px}
+.row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.row b{color:var(--soft);font-weight:500;font-size:14px}
+.row p{margin:0}
+.stars{color:var(--accent);letter-spacing:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--accent);color:#2a1f1a}
+.btn.sh{background:rgba(255,255,255,.12);color:var(--ink)}
+.note{font-size:13px;color:var(--soft)}
+.more{border-top-color:rgba(255,255,255,.12)}
+.more a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.res.show{animation:none}}
+</style></head>
+<body><main>
+<a class="back" href="./">← 술타로 돌아가기</a>
+<h1>오늘의 술운세</h1>
+<p class="lede">출근한 당신을 위한 오늘의 한 장. 마음 가는 카드를 골라 봐.</p>
+
+<div class="deck" id="deck" role="group" aria-label="운세 카드 세 장">
+  <button class="card" data-i="0" aria-label="첫 번째 카드 뒤집기"><div class="b"><span>술</span></div><div class="f"></div></button>
+  <button class="card" data-i="1" aria-label="두 번째 카드 뒤집기"><div class="b"><span>타</span></div><div class="f"></div></button>
+  <button class="card" data-i="2" aria-label="세 번째 카드 뒤집기"><div class="b"><span>짠</span></div><div class="f"></div></button>
+</div>
+<p class="pick" id="pick">하루에 한 장만 뽑을 수 있어. 자정이 지나면 새 카드가 와.</p>
+
+<section class="res" id="res" aria-live="polite">
+  <h2 id="rName"></h2>
+  <p class="desc" id="rDesc"></p>
+  <div class="row"><b>오늘의 운</b><p><span class="stars" id="rStars"></span></p></div>
+  <div class="row"><b>출근길</b><p id="rWork"></p></div>
+  <div class="row"><b>퇴근 후</b><p id="rAfter"></p></div>
+  <div class="row"><b>행운의 잔</b><p id="rDrink"></p></div>
+  <div class="row"><b>행운의 안주</b><p id="rAnju"></p></div>
+  <div class="row"><b>행운의 장소</b><p id="rPlace"></p></div>
+  <div class="row"><b>오늘의 건배사</b><p id="rToast"></p></div>
+  <div class="row"><b>한 줄 조언</b><p id="rTip"></p></div>
+  <div class="acts">
+    <a class="btn go" id="goBtn" href="./">이 장소에서 짠 하러 가기</a>
+    <button class="btn sh" id="shareBtn" type="button">운세 공유하기</button>
+  </div>
+</section>
+
+<h2>술운세는 이렇게 나와요</h2>
+<p>카드는 날짜와 이 기기를 기준으로 정해져요. 같은 날 같은 기기에서는 같은 카드가 나오고, 자정이 지나면 새 운세가 열려요. 친구에게 링크를 보내면 친구는 친구만의 카드를 뽑게 돼요. 결과는 재미로 보는 운세일 뿐이니, 진짜 술자리에서는 내 몸 상태와 내일 일정이 제일 정확한 점괘예요.</p>
+<h2>오늘 운이 별로라면</h2>
+<p>별이 적게 나온 날은 일찍 들어가 푹 자라는 신호로 받아들여도 좋아요. 술타에서는 진짜 술 없이도 짠을 할 수 있으니, 오늘은 사이다나 물 한 잔으로 짠만 하고 하루를 마무리해 보세요.</p>
+<p class="note">재미로 보는 운세예요. 만 19세 미만은 술 대신 사이다로 함께해요.</p>
+
+<nav class="more"><a href="fortune.html">오늘의 술운세</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+(function(){
+const CARDS=[
+ ['포장마차의 별','오늘 밤 작은 불빛 아래서 좋은 이야기가 오가요.'],
+ ['한강의 달','바람 좀 쐬면 머리가 맑아지는 날이에요.'],
+ ['옥상의 바람','답답했던 일이 한 칸씩 풀리기 시작해요.'],
+ ['칼퇴의 마법사','오늘은 시계가 당신 편이에요.'],
+ ['야근의 탑','버티는 하루지만, 끝나고 마시는 물 한 잔이 달아요.'],
+ ['막잔의 은둔자','혼자만의 시간이 가장 큰 위로가 되는 날.'],
+ ['건배의 연인','오랜만에 연락하고 싶은 사람이 떠올라요.'],
+ ['회식의 황제','오늘은 자리의 주인공이 될 기운이 있어요.'],
+ ['사이다의 바보','계획 없이 웃게 되는 일이 생겨요.'],
+ ['소주의 운명의 수레바퀴','돌고 돌아 결국 좋은 쪽으로 흘러가요.'],
+ ['맥주 거품의 태양','작은 일에도 기분이 확 밝아지는 날.'],
+ ['국물의 절제','천천히, 따뜻하게. 속도 조절이 오늘의 열쇠예요.']];
+const WORK=['지하철 문이 딱 내 앞에서 열려요.','엘리베이터를 기다리지 않아도 되는 행운이 있어요.','오전 회의가 생각보다 빨리 끝나요.','점심 메뉴 고르기가 한 번에 정해져요.','메일함이 평소보다 조용해요.','커피 한 잔이 유난히 맛있는 아침.','누군가 먼저 인사를 건네 와요.','미뤄둔 일 하나를 시원하게 끝낼 수 있어요.','오늘은 실수해도 웃고 넘어가는 분위기예요.','퇴근 시간이 평소보다 빨리 다가오는 느낌.'];
+const AFTER=['짧게 한 잔, 길게 이야기하는 저녁이 좋아요.','오늘은 일찍 들어가 푹 자는 게 최고의 선택.','오랜 친구에게 "한잔하자" 연락 보내 보세요.','혼술이 생각보다 근사하게 풀리는 밤.','2차 대신 산책, 내일의 내가 고마워해요.','동료와 나눈 수다 한 마디가 힘이 돼요.','술 대신 맛있는 저녁 한 끼가 운을 올려요.','오늘의 짠은 한 번이면 충분해요.','집에 가는 길, 좋아하는 노래가 흘러나와요.','오늘 밤은 휴대폰 내려놓고 쉬어 가요.'];
+const DRINK=['소주 한 잔','시원한 맥주 한 잔','사이다 한 잔','물 한 잔','막걸리 한 사발','논알콜 맥주 한 캔'];
+const ANJU=['뜨끈한 어묵탕','바삭한 치킨','노가리와 마요 간장','김치전','두부김치','계란말이','골뱅이무침','감자튀김','오돌뼈','닭발','파전','라면 한 젓가락','과일 한 접시','땅콩 한 줌'];
+const PLACE=[['포장마차','tent'],['한강','river'],['옥상','roof'],['혼술','alone']];
+const TOAST=['"오늘도 / 수고했다!"','"우리 팀 / 오래가자!"','"마감은 지나가고 / 우리는 남는다!"','"칼퇴를 / 위하여!"','"변하지 말자 / 지금처럼!"','"올해도 / 잘 버텼다!"','"건강이 / 최고다!"','"다음 모임은 / 빨리 잡자!"'];
+const TIP=['한 잔에 물 한 잔, 오늘 운을 지키는 비결이에요.','빈속은 피하기. 안주가 곧 행운이에요.','오늘의 양을 미리 정해 두면 내일이 가벼워요.','권하는 술은 웃으며 사양해도 괜찮아요.','마셨다면 운전대는 잡지 않기.','집에 가면 "도착!" 한 마디 남기기.'];
+const pad=n=>String(n).padStart(2,'0');
+const kst=new Date(Date.now()+9*3600e3),day=kst.getUTCFullYear()+pad(kst.getUTCMonth()+1)+pad(kst.getUTCDate());
+let dev;try{dev=localStorage.getItem('sulta-dev');if(!dev){dev=Math.random().toString(36).slice(2,10);localStorage.setItem('sulta-dev',dev)}}catch(e){dev='x'}
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const pickOf=(r,a)=>a[Math.floor(r()*a.length)];
+function fortune(i){const r=rng(day+'|'+dev+'|'+i);const c=pickOf(r,CARDS);return{card:c,stars:1+Math.floor(r()*5),work:pickOf(r,WORK),after:pickOf(r,AFTER),drink:pickOf(r,DRINK),anju:pickOf(r,ANJU),place:pickOf(r,PLACE),toast:pickOf(r,TOAST),tip:pickOf(r,TIP)}}
+const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.card')];
+function show(i,anim){const f=fortune(i);cards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('off',k!==i);c.disabled=true});
+  cards[i].querySelector('.f').innerHTML='';const t=document.createElement('div');t.textContent=f.card[0];const s=document.createElement('small');s.textContent='오늘의 카드';cards[i].querySelector('.f').append(t,s);
+  $('rName').textContent=f.card[0];$('rDesc').textContent=f.card[1];$('rStars').textContent='★'.repeat(f.stars)+'☆'.repeat(5-f.stars);$('rStars').setAttribute('aria-label','5점 만점에 '+f.stars+'점');
+  $('rWork').textContent=f.work;$('rAfter').textContent=f.after;$('rDrink').textContent=f.drink;$('rAnju').textContent=f.anju;$('rPlace').textContent=f.place[0];$('rToast').textContent=f.toast;$('rTip').textContent=f.tip;
+  const dr=/맥주/.test(f.drink)?'beer':/사이다|물|논알콜/.test(f.drink)?'cider':'soju';$('goBtn').href='./?room='+f.place[1]+'&drink='+dr;$('goBtn').textContent=f.place[0]+'에서 짠 하러 가기';
+  $('pick').textContent='오늘의 카드는 이미 뽑았어. 내일 또 와!';
+  setTimeout(()=>{$('res').classList.add('show');if(anim)$('res').scrollIntoView({behavior:'smooth',block:'start'})},anim?650:0);
+  window.__f=f}
+cards.forEach((c,i)=>c.addEventListener('click',()=>{try{localStorage.setItem('sulta-fortune',JSON.stringify({day,i}))}catch(e){}show(i,true)}));
+try{const s=JSON.parse(localStorage.getItem('sulta-fortune')||'{}');if(s.day===day&&s.i>=0&&s.i<3)show(s.i,false)}catch(e){}
+$('shareBtn').addEventListener('click',async()=>{const f=window.__f;if(!f)return;const text='오늘의 술운세: '+f.card[0]+' '+'★'.repeat(f.stars)+'\n퇴근 후: '+f.after+'\n행운의 안주: '+f.anju+'\n너도 한 장 뽑아 봐';const url='https://sulta.kr/fortune.html';
+  try{if(navigator.share){await navigator.share({title:'오늘의 술운세',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);$('shareBtn').textContent='복사했어! 카톡에 붙여넣기'}catch(e){}});
+})();
+</script>
+</body></html>
