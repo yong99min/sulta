@@ -661,7 +661,7 @@ const ROOMS=[{id:'tent',n:'포장마차'},{id:'river',n:'한강'},{id:'roof',n:'
 const DRINKS=[
   {id:'soju',n:'소주',bottle:'#2f8a55',liquid:'#e9f6ef',label:'#f4f1e6',labelInk:'#1d6b40',cap:'#2c6e47',lt:'소주',img:'soju',w:60,capH:17.8,labelY:-60,open:'twist',done:'캬~'},
   {id:'beer',n:'맥주',bottle:'#6b3a17',liquid:'#f2b233',label:'#f2e3c4',labelInk:'#6b3a17',cap:'#c9a23a',lt:'맥주',img:'beer',glass:'beer',w:61.3,capH:7,labelY:-63,open:'pop',done:'크~ 시원하다'},
-  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',img:'soju',w:60,capH:17.8,labelY:-60,open:'twist',tint:'saturate(.55) brightness(1.2)',done:'톡 쏜다~'}
+  {id:'cider',n:'사이다 (논알콜)',bottle:'#7fbf8f',liquid:'#f4fff8',label:'#ffffff',labelInk:'#1f7a47',cap:'#1f7a47',lt:'사이다',img:'cider',w:64.9,h:180,capH:8.4,labelY:-58,open:'pop',glass:'beer',done:'톡 쏜다~'}
 ];
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
 const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.9;
@@ -696,15 +696,15 @@ function chips(el,list,key){
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.id;save();applyLook();chips(el,list,key);if(key==='room')window.dispatchEvent(new CustomEvent('sulta:room',{detail:S.room}));if(key==='drink')resetBottle(true)};
 }
 const GL={shot:{img:'img/glass.png',y:-77,h:81,top:-72,bot:-24,clip:'M-25 -72 L25 -72 L20 -24 L-20 -24 Z',other:[-60,40]},
-  beer:{img:'img/glass-beer.png',y:-122.5,h:126.5,top:-116,bot:-24,clip:'M-26 -118 L26 -118 L22 -24 L-22 -24 Z',other:[-95,72],foam:true}};
+  beer:{img:'img/glass-beer.png',y:-113,h:117,top:-106,bot:-21,clip:'M-28 -108 L28 -108 L23 -20 L-23 -20 Z',other:[-80,58],foam:true}};
 function applyLook(){
   root.dataset.room=S.room;
   const d=DRINKS.find(x=>x.id===S.drink);
   for(const k of ['bottle','liquid','label','labelInk','cap'])root.style.setProperty('--'+k,d[k]);
-  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const src='sounds/'+(d.id==='beer'?'pour-beer':'pour')+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;}{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
+  $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');const BH=d.h||200;bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.setAttribute('height',BH);bi.setAttribute('y',-BH);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.setAttribute('y',-BH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const src='sounds/'+(d.id==='soju'?'pour':'pour-beer')+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;}{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
 }
 function draw(){
-  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.fill>.05?Math.min(10,h*.18):0;$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
+  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.drink==='beer'&&S.fill>.05?Math.min(10,h*.18):0;$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
   const bh=110*(S.left/PER_BOTTLE);$('bottleLiquid').setAttribute('y',-bh);$('bottleLiquid').setAttribute('height',bh+2);
   $('cheers').textContent=S.cheers;
   const full=S.fill>=.85;
