@@ -103,7 +103,8 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 @media(max-width:400px){.controls{gap:8px}.go{padding:0 20px;font-size:17px}}
 .ad[hidden]{display:none}
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
-.fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 12px;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
+.fpills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}.sharebtn{white-space:nowrap}.fpills .fpill{margin-top:0}
+.fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 11px;white-space:nowrap;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;padding:8px 0 4px}
 .foot a{color:var(--soft)}
 body{background:#0b0b0f}
@@ -125,7 +126,7 @@ body{background:#0b0b0f}
     <div>
       <h1>온라인 술타</h1>
       <p class="sub" id="sub">못 마셔도 짠은 같이</p>
-      <a class="fpill" href="fortune.html">오늘의 술운세 뽑기 →</a>
+      <span class="fpills"><a class="fpill" href="fortune.html">술운세</a><a class="fpill" href="sulbti.html">술BTI</a><a class="fpill" href="toastmaker.html">건배사</a></span>
       <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
     <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
@@ -652,7 +653,7 @@ body{background:#0b0b0f}
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅 연결 중…</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
   <p class="credit">퇴근 후 온라인 술타임, 술타 · 배경 사진 Unsplash · Google Flow · 소리 Pixabay</p>
-  <nav class="foot"><a href="fortune.html"><b>오늘의 술운세</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
+  <nav class="foot"><a href="fortune.html"><b>오늘의 술운세</b></a><a href="sulbti.html"><b>술BTI</b></a><a href="toastmaker.html"><b>건배사 생성기</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
   <header><p id="chatWho">연결 중…</p><div><button id="chatName" type="button">이름 바꾸기</button><button id="chatClose">닫기</button></div></header>

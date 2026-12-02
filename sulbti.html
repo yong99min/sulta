@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>술BTI — 나의 술자리 성향 테스트 | 온라인 술타</title>
+<meta name="description" content="12개 질문으로 알아보는 나의 술자리 유형. 분위기 메이커인지 리스너인지, 포장마차파인지 옥상파인지 16가지 술BTI로 확인해 보세요.">
+<meta property="og:title" content="술BTI — 나의 술자리 성향 테스트">
+<meta property="og:description" content="12문항으로 알아보는 16가지 술자리 유형. 너는 어떤 술친구야?">
+<meta property="og:image" content="https://sulta.kr/og.png">
+<meta property="og:url" content="https://sulta.kr/sulbti.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#10131c;--ink:#f3efe6;--soft:#aeb3c6;--accent:#7fd1ff;--y:#ffc857}
+body{background:radial-gradient(120% 60% at 50% 0%,#1d2a45 0%,#10131c 62%)}
+.back{color:var(--accent)}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin:22px 0}
+.start{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--y);color:#2a1f1a;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qn{color:var(--soft);font-size:14px;margin:0 0 6px}
+.q{font:800 21px/1.4 "Noto Sans KR",sans-serif;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;margin:0 0 10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:var(--ink);font:500 16px/1.45 "Noto Sans KR",sans-serif;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none;background:rgba(127,209,255,.1)}
+.card p,.card span,.card h2{color:#2a1f1a}
+.card{background:linear-gradient(160deg,#fbf3df,#f3e3c0);color:#2a1f1a;border-radius:20px;padding:22px;animation:up .5s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card .code{color:#b8431c}.card .tag{color:#6a5a48}
+.code{font:900 14px "Noto Sans KR",sans-serif;letter-spacing:3px;color:#b8431c;margin:0}
+.name{font:900 28px/1.25 "Noto Sans KR",sans-serif;margin:6px 0 6px}
+.tag{margin:0 0 14px;color:#6a5a48}
+.axes{display:grid;gap:8px;margin:14px 0}
+.ax{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;font-size:12px;color:#6a5a48}
+.ax span:last-child{text-align:right}
+.ax .t{height:8px;border-radius:999px;background:#e5d6b6;position:relative}
+.ax .t b{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#b8431c;transform:translateX(-50%)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:9px 0;border-top:1px solid #e2d3b2;font-size:15px}
+.kv b{color:#7a6a58;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.p{background:#2a1f1a;color:#fbf3df}.btn.s{background:rgba(42,31,26,.1);color:#2a1f1a}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+.types a{display:block;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.08)}
+.types a small{display:block;color:var(--soft);letter-spacing:2px;font-size:11px}
+.more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style></head>
+<body><main>
+<a class="back" href="./">← 술타로 돌아가기</a>
+<h1>술BTI</h1>
+<p class="lede">12개 질문으로 알아보는 나의 술자리 유형. 정답은 없어, 그냥 끌리는 쪽으로.</p>
+
+<section class="panel" id="app" aria-live="polite">
+  <p>분위기를 띄우는 쪽일까, 들어주는 쪽일까. 1차에서 끝내는 편일까, 흘러가는 대로 가는 편일까. 술자리에서의 나를 16가지 유형으로 알려 줄게. 술을 안 마시는 사람도 할 수 있어.</p>
+  <button class="start" id="start" type="button">테스트 시작 (1분)</button>
+</section>
+
+<h2>16가지 술BTI 유형</h2>
+<div class="types" id="types"></div>
+
+<h2>네 가지 축은 이런 뜻이에요</h2>
+<p><b>M / L</b>은 술자리에서의 역할이에요. M은 분위기를 이끄는 메이커, L은 이야기를 들어주는 리스너예요. <b>P / F</b>는 술자리를 대하는 방식이에요. P는 미리 정한 만큼 즐기고 들어가는 계획형, F는 분위기 따라 흘러가는 자유형이에요. <b>K / B</b>는 취향이에요. K는 국물과 소주의 깊은 맛, B는 바삭한 안주와 시원한 맥주의 청량함을 좋아해요. <b>W / A</b>는 좋아하는 공간이에요. W는 왁자지껄한 곳, A는 아늑하고 조용한 곳을 좋아해요.</p>
+<p class="note">재미로 보는 테스트예요. 어떤 유형이든 술은 내 속도대로, 못 마시는 날엔 음료로 짠!</p>
+
+<nav class="more"><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+(function(){
+const Q=[
+ ['M','술자리에 도착했는데 아직 어색하다.',['내가 먼저 아무 말이나 던진다','누가 말 꺼낼 때까지 웃으며 기다린다']],
+ ['P','오늘 몇 시까지 마실지',['대충 정해 두고 나온다','그때 분위기 보고 정한다']],
+ ['K','추운 겨울밤, 끌리는 건',['뜨끈한 어묵탕에 소주 한 잔','바삭한 치킨에 시원한 맥주']],
+ ['W','더 끌리는 술집은',['시끌벅적한 노포 포장마차','조용히 대화되는 작은 바']],
+ ['M','건배사 차례가 나한테 왔다.',['오히려 좋아, 준비한 멘트 간다','짧게 "건배!"만 하고 넘긴다']],
+ ['P','1차가 끝났다. 2차 가자는 말에',['내일 일정 생각하고 판단한다','일단 따라가 보고 생각한다']],
+ ['K','안주 하나만 고르라면',['얼큰한 국물 요리','바삭하고 짭짤한 튀김']],
+ ['W','혼자 마시고 싶은 날 가고 싶은 곳은',['사람 소리 들리는 동네 술집','창밖 보이는 내 방이나 옥상']],
+ ['M','친구가 고민 상담을 시작했다.',['분위기 풀어 주려고 농담부터 던진다','끝까지 들어주고 조용히 한마디 한다']],
+ ['P','술자리 약속은 보통',['날짜랑 장소 미리 정해서 만난다','"지금 나와" 번개가 더 좋다']],
+ ['K','둘 중 하나만 평생 마신다면',['소주','맥주']],
+ ['W','최고의 술자리 배경음은',['옆 테이블 웃음소리와 노래','빗소리나 잔잔한 음악']]];
+const AX=[['M','L','메이커','리스너'],['P','F','계획형','자유형'],['K','B','국물파','튀김파'],['W','A','북적파','아늑파']];
+const TY={
+MPKW:['포장마차 반장','처음 온 사람도 챙기고, 정해진 시간엔 깔끔하게 마무리하는 든든한 리더.'],
+MPKA:['국물 지킴이 맏형','조용한 노포에서 뜨끈한 국물 끓여 가며 모두를 챙기는 따뜻한 사회자.'],
+MPBW:['치맥 사회자','치킨 오기 전부터 분위기를 데우고, 막차 전엔 다 같이 보내는 진행 담당.'],
+MPBA:['칼퇴 치맥 요정','퇴근하자마자 맥주 한 캔으로 하루를 정리하는 깔끔한 즐거움 전도사.'],
+MFKW:['끝까지 남는 의리파','모두가 웃을 때까지 자리를 지키지만 집엔 꼭 같이 데려다주는 의리왕.'],
+MFKA:['새벽 감성 포차 시인','늦은 밤 국물 앞에서 갑자기 명언을 남기는 낭만 메이커.'],
+MFBW:['맥주 축제 파티장','어디서든 축제를 만드는 사람. 맥주잔 부딪히는 소리가 제일 큰 테이블의 주인공.'],
+MFBA:['즉흥 한강 피크닉러','"지금 한강 갈래?" 한마디로 평범한 저녁을 피크닉으로 바꾸는 사람.'],
+LPKW:['조용한 분위기 관리자','말은 적어도 빈 잔과 빈 접시를 제일 먼저 알아채는 센스쟁이.'],
+LPKA:['혼술 장인','나만의 속도와 안주 조합을 아는 사람. 혼자서도 완벽한 술자리를 만든다.'],
+LPBW:['리액션 담당 웃음 요정','모두의 얘기에 제일 크게 웃어 주는 사람. 덕분에 자리가 편해진다.'],
+LPBA:['맥주 한 캔 힐러','소파에 기대 맥주 한 캔, 그거면 충분하다는 걸 아는 평화주의자.'],
+LFKW:['끝까지 들어주는 상담소장','시끌벅적한 자리에서도 옆 사람 고민을 끝까지 들어주는 마음 넓은 사람.'],
+LFKA:['비 오는 날 막걸리 철학자','빗소리와 전 부치는 소리에 깊은 생각에 잠기는 감성파.'],
+LFBW:['어디든 함께하는 프로참석러','불러만 주면 어디든 가서 묵묵히 자리를 빛내는 고마운 친구.'],
+LFBA:['옥상 별 보는 낭만파','맥주 한 잔 들고 조용히 하늘 보는 시간을 제일 좋아하는 사람.']};
+const ANJU={K:['어묵탕','닭발','오돌뼈','김치찌개','두부김치'],B:['후라이드 치킨','감자튀김','노가리','골뱅이무침','나초']};
+const TIP={P:'정해 둔 만큼만 즐기는 당신, 내일의 당신이 고마워해요.',F:'흘러가는 대로도 좋지만 한 잔에 물 한 잔은 꼭 챙기기.'};
+const PLACE={KW:['포장마차','tent'],BW:['한강','river'],KA:['혼술','alone'],BA:['옥상','roof']};
+const $=id=>document.getElementById(id),app=$('app');
+function typesList(){const el=$('types');el.innerHTML='';Object.entries(TY).forEach(([c,[n]])=>{const a=document.createElement('a');a.href='?r='+c;const s=document.createElement('small');s.textContent=c;a.append(s,n);el.appendChild(a)})}
+typesList();
+let i=0,score={};
+function start(){i=0;score={M:0,L:0,P:0,F:0,K:0,B:0,W:0,A:0};ask()}
+function ask(){const [ax,q,opts]=Q[i];app.innerHTML='';const bar=document.createElement('div');bar.className='bar';const bi=document.createElement('i');bi.style.width=(i/Q.length*100)+'%';bar.appendChild(bi);
+  const qn=document.createElement('p');qn.className='qn';qn.textContent='Q'+(i+1)+' / '+Q.length;const qq=document.createElement('p');qq.className='q';qq.textContent=q;app.append(bar,qn,qq);
+  const pair=AX.find(a=>a[0]===ax);opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>{score[pair[k]]++;i++;if(i<Q.length)ask();else finish()};app.appendChild(b)});
+  const first=app.querySelector('.opt');if(first&&i>0)first.focus({preventScroll:true})}
+function codeOf(s){return AX.map(([a,b])=>s[a]>=s[b]?a:b).join('')}
+function finish(){const c=codeOf(score);try{localStorage.setItem('sulta-bti',c)}catch(e){}history.replaceState(null,'','?r='+c);result(c,true)}
+function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
+  const mate=(c[0]==='M'?'L':'M')+c.slice(1);const pl=PLACE[kb+wa];const an=ANJU[kb][c.charCodeAt(0)%5];
+  app.innerHTML='';const d=document.createElement('div');d.className='card';
+  const html=[];
+  const p=(cls,txt,tag='p')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;d.appendChild(e);return e};
+  p('code',c);p('name',name,'h2');p('tag',desc);
+  const axes=document.createElement('div');axes.className='axes';
+  AX.forEach(([a,b,na,nb])=>{const r=document.createElement('div');r.className='ax';const l=document.createElement('span');l.textContent=na;const t=document.createElement('div');t.className='t';const dot=document.createElement('b');
+    let pos;if(mine&&score[a]+score[b]>0){pos=score[b]/(score[a]+score[b])*100}else{pos=c.includes(a)?22:78}dot.style.left=Math.min(92,Math.max(8,pos))+'%';t.appendChild(dot);const rr=document.createElement('span');rr.textContent=nb;r.append(l,t,rr);axes.appendChild(r)});
+  d.appendChild(axes);
+  [['찰떡 술친구',TY[mate][0]+' ('+mate+')'],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주 한 잔'],['추천 안주',an],['딱 맞는 장소',pl[0]],['한 줄 조언',TIP[pf]]].forEach(([k,v])=>{const r=document.createElement('div');r.className='kv';const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;r.append(b,s);d.appendChild(r)});
+  const acts=document.createElement('div');acts.className='acts';
+  const go=document.createElement('a');go.className='btn p';go.href='./?room='+pl[1]+'&drink='+(kb==='K'?'soju':'beer');go.textContent=pl[0]+'에서 짠 하러 가기';
+  const sh=document.createElement('button');sh.type='button';sh.className='btn s';sh.textContent=mine?'결과 공유하기':'나도 테스트하기';
+  sh.onclick=async()=>{if(!mine){start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/sulbti.html?r='+c;
+    try{if(navigator.share){await navigator.share({title:'술BTI',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sh.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};
+  acts.append(go,sh);
+  if(mine){const re=document.createElement('button');re.type='button';re.className='btn s';re.textContent='다시 하기';re.onclick=start;acts.appendChild(re)}
+  d.appendChild(acts);app.appendChild(d);
+  if(!mine){const n=document.createElement('p');n.style.marginTop='14px';n.textContent='친구가 보낸 결과야. 너도 해 보고 찰떡인지 확인해 봐!';app.appendChild(n)}
+  app.scrollIntoView({behavior:'smooth',block:'start'})}
+$('start').onclick=start;
+const q=new URLSearchParams(location.search).get('r');
+if(q&&TY[q]){let mine=false;try{mine=localStorage.getItem('sulta-bti')===q}catch(e){}result(q,false);if(mine){}}
+})();
+</script>
+</body></html>

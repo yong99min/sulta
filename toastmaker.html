@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송년회 건배사 생성기 — 회식·동창회 맞춤 건배사 추천 | 온라인 술타</title>
+<meta name="description" content="상황과 분위기만 고르면 송년회, 회식, 동창회, 가족 모임에 딱 맞는 건배사를 바로 추천해 드려요. 이름을 넣으면 주인공 맞춤 건배사까지.">
+<meta property="og:title" content="송년회 건배사 생성기 — 온라인 술타">
+<meta property="og:description" content="상황만 고르면 딱 맞는 건배사가 나와요. 회식·송년회·동창회 맞춤.">
+<meta property="og:image" content="https://sulta.kr/og.png">
+<meta property="og:url" content="https://sulta.kr/toastmaker.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#14121a;--ink:#f6efe2;--soft:#b8afc4;--accent:#ffc857}
+body{background:radial-gradient(120% 60% at 50% 0%,#3a2418 0%,#14121a 62%)}
+.back{color:var(--accent)}
+.box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;margin:22px 0}
+.lab{font-weight:700;font-size:14px;color:var(--soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:#2a1f1a;border-color:var(--accent);font-weight:700}
+.inrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.inrow label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.inrow input{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);padding:0 12px;font:16px "Noto Sans KR",sans-serif}
+.go{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:#2a1f1a;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
+.out{display:grid;gap:12px;margin-top:18px}
+.t{background:#fbf3df;color:#2a1f1a;border-radius:16px;padding:16px;animation:up .45s ease-out both}
+.t .lead{margin:0 0 8px;color:#6a5a48;font-size:15px}
+.t p{color:#2a1f1a}
+.t .call{margin:0;color:#2a1f1a;font:800 21px/1.35 "Noto Sans KR",sans-serif}
+.t .call em{font-style:normal;color:#b8431c}
+.t .how{margin:8px 0 0;font-size:13px;color:#7a6a58}
+.t .cp{margin-top:10px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #d8c9a8;background:#fff;color:#2a1f1a;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sh{background:rgba(255,255,255,.12);color:var(--ink)}
+.btn.y{background:var(--accent);color:#2a1f1a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 6px;border-top:1px solid rgba(255,255,255,.1);vertical-align:top}
+td:first-child{font-weight:800;color:var(--accent);white-space:nowrap}
+.more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.t{animation:none}}
+</style></head>
+<body><main>
+<a class="back" href="./">← 술타로 돌아가기</a>
+<h1>송년회 건배사 생성기</h1>
+<p class="lede">상황이랑 분위기만 골라. 잔 들기 전에 딱 맞는 한마디를 뽑아 줄게.</p>
+
+<div class="box">
+  <p class="lab">어떤 자리야?</p>
+  <div class="chips" id="sit"></div>
+  <p class="lab">분위기는?</p>
+  <div class="chips" id="tone"></div>
+  <div class="inrow">
+    <label>주인공 이름 (선택)<input id="who" maxlength="8" placeholder="예: 김부장" autocomplete="off"></label>
+    <label>우리 모임 이름 (선택)<input id="team" maxlength="10" placeholder="예: 마케팅팀" autocomplete="off"></label>
+  </div>
+  <button class="go" id="gen" type="button">건배사 뽑기</button>
+  <div class="out" id="out" aria-live="polite"></div>
+  <div class="acts" id="acts" hidden>
+    <button class="btn sh" id="again" type="button">다른 걸로 다시</button>
+    <button class="btn sh" id="share" type="button">친구한테 보내기</button>
+    <a class="btn y" href="./">술타에서 짠 연습하기</a>
+  </div>
+</div>
+
+<h2>건배사, 이렇게 하면 실패 없어요</h2>
+<p>건배사는 길면 길수록 잔이 무거워져요. 소감은 두세 문장, 외치는 말은 다섯 글자 안쪽이 가장 좋아요. 선창하는 사람이 앞부분을 외치면 모두가 뒷부분을 따라 외치는 방식으로 미리 알려 주면, 처음 듣는 사람도 쉽게 함께할 수 있어요. 그 자리의 주인공 이름을 넣으면 그것만으로도 기억에 남는 건배사가 돼요. 그리고 건배는 꼭 술이 아니어도 괜찮아요. 물이나 음료로 잔을 드는 사람도 함께 외칠 수 있도록 챙겨 주세요.</p>
+
+<h2>자주 쓰는 줄임말 건배사</h2>
+<table>
+<tr><td>청바지</td><td>청춘은 바로 지금!</td></tr>
+<tr><td>당나귀</td><td>당신과 나의 귀한 만남을 위하여!</td></tr>
+<tr><td>오징어</td><td>오래도록 징그럽게 어울리자!</td></tr>
+<tr><td>소화제</td><td>소통과 화합이 제일!</td></tr>
+<tr><td>변사또</td><td>변치 말고, 사랑하고, 또 만나자!</td></tr>
+<tr><td>나가자</td><td>나를 위해, 가정을 위해, 자신 있게!</td></tr>
+<tr><td>마무리</td><td>마음먹은 대로, 무엇이든, 이루자!</td></tr>
+<tr><td>재건축</td><td>재미있고 건강하게, 축복받으며 살자!</td></tr>
+</table>
+
+<h2>상황별 건배사 고르는 법</h2>
+<p><b>회사 송년회</b>에서는 한 해 수고를 짚어 주는 말이 가장 반응이 좋아요. "올해도 잘 버텼다"처럼 모두가 공감하는 문장을 고르세요. <b>동창회</b>는 추억과 다음 만남을 약속하는 말이, <b>가족 모임</b>에서는 건강과 감사를 담은 말이 어울려요. <b>연인</b>끼리라면 짧고 다정한 한마디면 충분하고, <b>혼자</b> 마시는 날에도 오늘 하루를 버틴 나에게 건배사 한 줄 건네 보세요.</p>
+<p class="note">함께 보면 좋은 글: <a href="toasts.html" style="color:var(--accent)">건배사 모음</a> · <a href="manners.html" style="color:var(--accent)">술자리 매너</a></p>
+
+<nav class="more"><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+(function(){
+const SIT=[['work','회식'],['year','송년회'],['school','동창회'],['family','가족 모임'],['love','연인'],['solo','혼술']];
+const TONE=[['fun','웃기게'],['warm','감동'],['short','짧고 굵게']];
+// lead: 소감 한 문장 / a: 선창 / b: 후창
+const T={
+work:{fun:[['오늘 회식비는 법인카드가, 내일 아침은 커피가 책임집니다.','칼퇴를','위하여!'],['{team} 단톡방 알림보다 우리 잔 부딪히는 소리가 더 크길 바라며.','회의는 짧게','회식은 즐겁게!'],['오늘만큼은 결재 말고 잔을 올립시다.','결재는 내일','건배는 지금!']],
+ warm:[['{team} 덕분에 힘든 날도 버틸 수 있었습니다.','우리 팀','오래가자!'],['{who}님, 늘 앞에서 챙겨 주셔서 감사합니다.','{who}님을','위하여!'],['같이 일해서 다행인 사람들과 한잔합니다.','함께라서','든든하다!']],
+ short:[['','오늘도','수고했다!'],['','{team}','파이팅!'],['','마감 끝','건배!']]},
+year:{fun:[['올해 우리는 살아남았습니다. 그것만으로도 대단합니다.','올해도','잘 버텼다!'],['내년 목표는 하나, 연봉보다 웃음을 더 올리는 겁니다.','내년엔','더 웃자!'],['송년회 잘 마치고 내일 출근도 무사히 합시다.','송년은 즐겁게','출근은 무사히!']],
+ warm:[['{team}와 함께한 한 해라 더 고마웠습니다.','고마웠다','{team}!'],['{who}님 덕분에 올해 많이 웃었습니다.','{who}님','고맙습니다!'],['좋은 사람들 곁에서 한 해를 마무리합니다.','올 한 해','고마웠다!']],
+ short:[['','올해도','잘 버텼다!'],['','내년엔','대박나자!'],['','다 같이','새해 복!']]},
+school:{fun:[['얼굴은 변했어도 우리 수다는 그대로네.','우리','아직 안 늙었다!'],['단톡방에서만 보지 말고 이렇게 자주 보자.','다음 모임은','빨리 잡자!'],['그때 그 시절 흑역사는 오늘 밤 여기 두고 가자.','흑역사는 묻고','추억만 남기자!']],
+ warm:[['몇 년이 지나도 이렇게 모이는 게 고맙다.','변하지 말자','지금처럼!'],['{who}, 오늘 모이자고 해 줘서 고마워.','{who}','고맙다!'],['어디서 뭘 하든 우리는 우리다.','우정이','영원하길!']],
+ short:[['','청바지!','청춘은 바로 지금!'],['','오징어!','오래도록 징그럽게 어울리자!'],['','우리','또 보자!']]},
+family:{fun:[['오늘 설거지는 막내가... 아니 다 같이 합시다.','설거지는 다 같이','건강은 오래오래!'],['잔소리는 줄이고 칭찬은 늘리는 한 해 되길.','잔소리는 조금','사랑은 많이!']],
+ warm:[['{who}, 늘 건강하게 우리 곁에 있어 주세요.','{who}','건강하세요!'],['이렇게 모일 수 있어 감사합니다.','우리 가족','건강하자!'],['함께 밥 먹는 날이 제일 행복합니다.','가족이','최고다!']],
+ short:[['','건강이','최고다!'],['','재건축!','재미있고 건강하게 축복받으며!'],['','다 같이','행복하자!']]},
+love:{fun:[['오늘 메뉴 고르느라 고생했어. 그게 제일 어려운 일이잖아.','메뉴 고른 너를','위하여!'],['싸워도 금방 웃게 되는 우리를 위해.','오늘도','우리 편!']],
+ warm:[['{who}, 오늘도 같이 있어 줘서 고마워.','{who}','고마워!'],['당신과 나의 귀한 만남에.','당나귀!','당신과 나의 귀한 만남!'],['평범한 오늘이 너라서 특별했어.','오늘도','함께라서!']],
+ short:[['','변사또!','변치 말고 사랑하고 또 만나자!'],['','우리','오래가자!']]},
+solo:{fun:[['오늘 하루 버틴 나, 칭찬해. 아무도 안 해 주니까 내가 한다.','나 자신','칭찬해!'],['상사도 없고 눈치도 없다. 혼술의 자유를 위하여.','혼자라서','편하다!']],
+ warm:[['오늘도 애썼다. 내일은 조금 더 가볍게.','오늘도','고생했다!'],['잘하고 있어. 진짜로.','나를','위하여!']],
+ short:[['','오늘도','버텼다!'],['','내일은','더 좋다!']]}};
+let st={sit:'year',tone:'fun',seed:0};
+function chips(el,list,key){el.innerHTML='';list.forEach(([id,n])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',st[key]===id);b.onclick=()=>{st[key]=id;st.seed=0;chips(el,list,key)};el.appendChild(b)})}
+chips(document.getElementById('sit'),SIT,'sit');chips(document.getElementById('tone'),TONE,'tone');
+const clean=s=>s.replace(/[<>&"']/g,'').trim();
+function fill(s,who,team){return s.replace(/\{who\}/g,who||'우리 주인공').replace(/\{team\}/g,team||'우리')}
+function pool(){const who=clean(document.getElementById('who').value),team=clean(document.getElementById('team').value);
+  let p=T[st.sit][st.tone].slice();if(!who)p=p.filter(x=>!x.join('').includes('{who}'));if(!p.length)p=T[st.sit][st.tone].slice();
+  const other=Object.keys(T[st.sit]).filter(k=>k!==st.tone).flatMap(k=>T[st.sit][k]).filter(x=>who||!x.join('').includes('{who}'));
+  return{p,other,who,team}}
+let last=[];
+function gen(){const {p,other,who,team}=pool();const arr=[...p.sort(()=>Math.random()-.5),...other.sort(()=>Math.random()-.5)];
+  const pick=[];for(const x of arr){if(pick.length>=3)break;const k=x.join('|');if(last.includes(k)&&arr.length>6)continue;pick.push(x)}
+  last=pick.map(x=>x.join('|'));
+  const out=document.getElementById('out');out.innerHTML='';
+  pick.forEach((x,i)=>{const [lead,a,b]=x.map(s=>fill(s,who,team));const d=document.createElement('div');d.className='t';d.style.animationDelay=(i*90)+'ms';
+    if(lead){const l=document.createElement('p');l.className='lead';l.textContent=lead;d.appendChild(l)}
+    const c=document.createElement('p');c.className='call';c.append(a+' ');const em=document.createElement('em');em.textContent=b;c.appendChild(em);d.appendChild(c);
+    const h=document.createElement('p');h.className='how';h.textContent='선창 "'+a+'" → 다 같이 "'+b+'"';d.appendChild(h);
+    const cp=document.createElement('button');cp.type='button';cp.className='cp';cp.textContent='복사';cp.onclick=async()=>{try{await navigator.clipboard.writeText((lead?lead+'\n':'')+a+' / '+b);cp.textContent='복사했어!'}catch(e){}};d.appendChild(cp);
+    out.appendChild(d)});
+  document.getElementById('acts').hidden=false;window.__t=pick.map(x=>x.map(s=>fill(s,who,team)))}
+document.getElementById('gen').onclick=gen;document.getElementById('again').onclick=gen;
+document.getElementById('share').onclick=async()=>{const t=window.__t;if(!t)return;const text='오늘 건배사 이걸로 간다\n"'+t[0][1]+' / '+t[0][2]+'"\n너도 뽑아 봐';const url='https://sulta.kr/toastmaker.html';
+  try{if(navigator.share){await navigator.share({title:'건배사 생성기',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);document.getElementById('share').textContent='링크 복사했어!'}catch(e){}};
+})();
+</script>
+</body></html>
