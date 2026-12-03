@@ -126,10 +126,32 @@ function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
   sh.onclick=async()=>{if(!mine){start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/sulbti.html?r='+c;
     try{if(navigator.share){await navigator.share({title:'술BTI',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sh.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};
   acts.append(go,sh);
+  if(mine){const st=document.createElement('button');st.type='button';st.className='btn p';st.textContent='📸 인스타 스토리용 이미지';st.onclick=()=>story(c,name,desc,mate,an,pl,kb,st);acts.insertBefore(st,go)}
   if(mine){const re=document.createElement('button');re.type='button';re.className='btn s';re.textContent='다시 하기';re.onclick=start;acts.appendChild(re)}
   d.appendChild(acts);app.appendChild(d);
   if(!mine){const n=document.createElement('p');n.style.marginTop='14px';n.textContent='친구가 보낸 결과야. 너도 해 보고 찰떡인지 확인해 봐!';app.appendChild(n)}
   app.scrollIntoView({behavior:'smooth',block:'start'})}
+function story(c,name,desc,mate,an,pl,kb,btn){
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const wrap=(t,mx,y,lh,maxW)=>{let line='';const out=[];for(const ch of t){if(x.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,mx,y+k*lh));return y+out.length*lh};
+  const draw=bg=>{
+    if(bg){const s=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*s)/2,(H-bg.height*s)/2,bg.width*s,bg.height*s)}else{x.fillStyle='#1d2a45';x.fillRect(0,0,W,H)}
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,12,20,.55)');g.addColorStop(1,'rgba(10,12,20,.85)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.textAlign='center';x.fillStyle='#ffc857';x.font='800 46px '+F;const cx=90,cy=400,cw=W-180,ch=1110;x.fillText('나의 술BTI',W/2,cy-80);x.fillStyle='#fbf3df';x.beginPath();x.roundRect(cx,cy,cw,ch,48);x.fill();
+    x.fillStyle='#b8431c';x.font='900 64px '+F;x.fillText(c.split('').join(' '),W/2,cy+140);
+    x.fillStyle='#2a1f1a';x.font='900 88px '+F;let y=wrap(name,W/2,cy+270,104,cw-100);
+    x.fillStyle='#6a5a48';x.font='500 40px '+F;y=wrap(desc,W/2,y+30,60,cw-140);
+    x.textAlign='left';y+=50;
+    [['찰떡 술친구',TY[mate][0]],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주 한 잔'],['추천 안주',an],['딱 맞는 장소',pl[0]]].forEach(([k,v])=>{
+      x.strokeStyle='#e2d3b2';x.lineWidth=3;x.beginPath();x.moveTo(cx+60,y);x.lineTo(cx+cw-60,y);x.stroke();
+      x.fillStyle='#7a6a58';x.font='500 38px '+F;x.fillText(k,cx+70,y+72);x.fillStyle='#2a1f1a';x.font='800 42px '+F;x.fillText(v,cx+360,y+72);y+=112});
+    x.textAlign='center';x.fillStyle='#ffffff';x.font='800 52px '+F;x.fillText('너는 어떤 술친구야?',W/2,1660);
+    x.fillStyle='#7fd1ff';x.font='700 44px '+F;x.fillText('sulta.kr/sulbti',W/2,1735);
+    cv.toBlob(async b=>{const f=new File([b],'sulbti-'+c+'.png',{type:'image/png'});
+      try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();btn.textContent='저장했어! 인스타 스토리에 올려 봐'},'image/png')};
+  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='img/bg-'+pl[1]+'.jpg'}
 $('start').onclick=start;
 const q=new URLSearchParams(location.search).get('r');
 if(q&&TY[q]){let mine=false;try{mine=localStorage.getItem('sulta-bti')===q}catch(e){}result(q,false);if(mine){}}
