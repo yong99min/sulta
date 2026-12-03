@@ -67,6 +67,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 #bottleG{transform-box:fill-box;transform-origin:50% 60%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
 #bottleG.pour{transform:translate(40px,-78px) rotate(122deg)}
 #glassG{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+#foamUp,#spoon{transform-box:fill-box;transform-origin:50% 100%}
 #stream{opacity:0;transition:opacity .15s}
 #stream.on{opacity:1}
 #scene .sc{display:none}
@@ -637,7 +638,10 @@ body{background:#0b0b0f}
       <g id="glassG" transform="translate(258 352)">
         <g clip-path="url(#glassIn)"><rect id="glassLiquid" x="-30" y="-24" width="60" height="0" fill="var(--liquid)" opacity=".6"/><rect id="foam" x="-30" y="-24" width="60" height="0" fill="#fffaf0" opacity=".92"/></g>
         <image class="glassImg" href="img/glass.png" x="-31" y="-77" width="62" height="81"/>
+        <g id="foamUp" opacity="0" fill="#fffaf0"><ellipse cx="0" cy="-104" rx="29" ry="7"/><ellipse cx="-12" cy="-109" rx="10" ry="6"/><ellipse cx="6" cy="-111" rx="12" ry="7"/><ellipse cx="19" cy="-108" rx="8" ry="5"/><path d="M27 -104 Q31 -96 29 -88 Q26 -94 24 -102 Z"/><path d="M-27 -104 Q-30 -98 -28 -92 Q-25 -97 -24 -102 Z"/></g>
+        <g id="spoon" opacity="0"><path d="M-2 -190 L2 -190 L2 -112 L-2 -112 Z" fill="#cfd4da" stroke="#8d949c" stroke-width=".8"/><ellipse cx="0" cy="-104" rx="7" ry="10" fill="#dfe3e8" stroke="#8d949c" stroke-width="1"/></g>
       </g>
+      <g id="shotG" transform="translate(320 200)" opacity="0"><rect x="-14" y="-30" width="28" height="22" fill="#e9f6ef" opacity=".7"/><image href="img/glass.png" x="-19" y="-48" width="38" height="50"/></g>
     </svg>
     <div class="pop" id="pop">짠!</div>
   </div>
@@ -645,6 +649,7 @@ body{background:#0b0b0f}
   <p class="hint" id="hint">화면을 꾹 누르고 있으면 따라져</p>
   <div class="controls">
     <button class="go light" id="swirlBtn">회오리</button>
+    <button class="go light" id="somaekBtn" hidden>🥃 소주 타기</button>
     <button class="go" id="cheerBtn" hidden>짠!</button>
     <button class="go light" id="drinkBtn" hidden>마시기</button>
     <button class="go share" id="shareBtn" hidden>친구 불러서 짠</button>
@@ -694,7 +699,8 @@ function tween(el,frames,dur,done){
 }
 
 const root=document.documentElement;
-const S={room:'tent',drink:'soju',fill:0,left:PER_BOTTLE,pouring:false,cheered:false,cheers:0,opened:false};
+let mixing='';
+const S={room:'tent',drink:'soju',fill:0,left:PER_BOTTLE,pouring:false,cheered:false,cheers:0,opened:false,mix:0};
 try{const d=JSON.parse(localStorage.getItem('sulta')||'{}');if(d.day===new Date().toDateString())S.cheers=d.cheers||0;if(d.room)S.room=d.room;if(d.drink)S.drink=d.drink}catch(e){}
 const save=()=>{try{localStorage.setItem('sulta',JSON.stringify({day:new Date().toDateString(),cheers:S.cheers,room:S.room,drink:S.drink}))}catch(e){}};
 
@@ -711,7 +717,7 @@ function applyLook(){
   $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');const BH=d.h||200;bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.setAttribute('height',BH);bi.setAttribute('y',-BH);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.setAttribute('y',-BH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const src='sounds/'+(d.id==='soju'?'pour':'pour-beer')+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;}{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
 }
 function draw(){
-  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.drink==='beer'&&S.fill>.05?Math.min(10,h*.18):0;$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
+  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.drink==='beer'&&S.fill>.05?Math.min(S.mix===2?18:10,h*(S.mix===2?.28:.18)):0;$('glassLiquid').setAttribute('fill',S.mix>0?'#f6d77e':'var(--liquid)');$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
   const bh=110*(S.left/PER_BOTTLE);$('bottleLiquid').setAttribute('y',-bh);$('bottleLiquid').setAttribute('height',bh+2);
   $('cheers').textContent=S.cheers;
   const full=S.fill>=.85;
@@ -719,7 +725,9 @@ function draw(){
   $('drinkBtn').hidden=!(full&&S.cheered);
   $('newBtn').hidden=!(S.left<=0&&S.fill<.05);
   $('shareBtn').hidden=!(S.cheers>0&&!full&&!S.pouring&&!swirling);
-  $('swirlBtn').hidden=!(S.fill<.05&&S.left>0&&!S.pouring)||swirling;
+  $('swirlBtn').hidden=!(S.drink==='soju'&&!S.opened&&S.left>0&&!S.pouring)||swirling;
+  const canMix=S.drink==='beer'&&S.opened&&!S.pouring&&!S.cheered&&!mixing&&((S.mix===0&&S.fill>=.3&&S.fill<.85)||S.mix===1);
+  $('somaekBtn').hidden=!canMix;$('somaekBtn').textContent=S.mix===1?'🥄 숟가락으로 빡!':'🥃 소주 타기';
   let t='화면을 꾹 누르고 있으면 따라져';
   if(!S.opened&&S.left>0)t='화면 톡! 뚜껑부터 따자';
   $('cap').style.opacity=S.opened?0:1;
@@ -729,6 +737,9 @@ function draw(){
   else if(full&&!S.cheered)t='가득 찼다! 짠 하자';
   else if(full&&S.cheered)t='화면 톡 하면 마시기';
   else if(S.fill>0)t='조금 더 따라';
+  if(S.drink==='beer'&&S.mix===0&&S.fill>=.3&&S.fill<.85&&!S.pouring)t='소주 타서 소맥 말아 볼까? 그냥 더 따라도 돼';
+  if(S.mix===1&&!mixing)t='숟가락으로 빡! 쳐서 섞자';
+  if(mixing)t=mixing;
   $('hint').textContent=t;
 }
 let raf=0,last=0;
@@ -757,7 +768,7 @@ function openCap(){
 }
 function startPour(){
   if(!S.opened){if(S.left>0&&!S.cheered)openCap();return}
-  if(S.pouring||S.left<=0||S.fill>=1||S.cheered)return;
+  if(S.pouring||S.left<=0||S.fill>=1||S.cheered||mixing||S.mix===1)return;
   S.pouring=true;last=0;$('bottleG').classList.add('pour');
   setTimeout(()=>{if(S.pouring){$('stream').classList.add('on');try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}raf=requestAnimationFrame(tick)}},380);
   draw();
@@ -767,7 +778,7 @@ function stopPour(){
   $('stream').classList.remove('on');$('bottleG').classList.remove('pour');draw();
 }
 const bottle=$('bottleG'),stage=$('stage');
-stage.addEventListener('pointerdown',e=>{e.preventDefault();if(swirling)return;if(S.fill>=.85&&S.cheered){drink();return}startPour()});
+stage.addEventListener('pointerdown',e=>{e.preventDefault();if(swirling||mixing)return;if(S.fill>=.85&&S.cheered){drink();return}startPour()});
 for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,stopPour);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 let swirling=false;
@@ -800,16 +811,33 @@ function drink(){
   const d=DRINKS.find(x=>x.id===S.drink);
   tween($('glassG'),[{at:0,x:258,y:352,r:0},{at:.4,x:236,y:250,r:-55},{at:.7,x:236,y:250,r:-55},{at:1,x:258,y:352,r:0}],1300);
   const start=performance.now(),f0=S.fill;
-  const step=t=>{const k=Math.min(1,(t-start-350)/600);if(k>0){S.fill=f0*(1-k);draw()}if(k<1)requestAnimationFrame(step);else{S.fill=0;S.cheered=false;draw();popText(d.done);setTimeout(()=>play('down',.8),300)}};
+  const step=t=>{const k=Math.min(1,(t-start-350)/600);if(k>0){S.fill=f0*(1-k);draw()}if(k<1)requestAnimationFrame(step);else{S.fill=0;S.cheered=false;S.mix=0;draw();popText(d.done);setTimeout(()=>play('down',.8),300)}};
   requestAnimationFrame(step);
 }
 $('drinkBtn').onclick=drink;
 function resetBottle(quiet){
-  S.left=PER_BOTTLE;S.fill=0;S.cheered=false;S.opened=false;draw();if(!quiet)popText('새 병!');return;
+  S.left=PER_BOTTLE;S.fill=0;S.cheered=false;S.opened=false;S.mix=0;draw();if(!quiet)popText('새 병!');return;
   if(!quiet){$('cap').animate([{opacity:1},{opacity:1}],{duration:900});$('cap').animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(30px,-90px) rotate(200deg)',opacity:1,offset:.6},{transform:'translate(60px,40px) rotate(400deg)',opacity:0}],{duration:900,easing:'ease-out'});popText('뻥!')}
 }
 $('newBtn').onclick=()=>resetBottle(false);
 $('swirlBtn').onclick=swirl;
+function somaek(){
+  if(mixing)return;
+  if(S.mix===0){mixing='소주 한 잔 넣는 중…';draw();
+    const sh=$('shotG');
+    tween(sh,[{at:0,x:330,y:180,r:0,o:0},{at:.25,x:286,y:228,r:0,o:1},{at:.55,x:276,y:236,r:-115,o:1},{at:.8,x:276,y:236,r:-115,o:1},{at:1,x:330,y:180,r:0,o:0}],1500);
+    setTimeout(()=>{try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);S.fill=Math.min(.9,f0+.14*k);draw();if(k<1)requestAnimationFrame(st);else{try{pourSnd.pause()}catch(e){}}};requestAnimationFrame(st)},780);
+    setTimeout(()=>{S.mix=1;mixing='';popText('소주 퐁당!');draw()},1550);
+  }else if(S.mix===1){mixing='빡!';draw();
+    const sp=$('spoon'),fu=$('foamUp');
+    sp.setAttribute('opacity',1);
+    sp.animate([{transform:'translate(0,-40px) rotate(-8deg)'},{transform:'translate(0,-46px) rotate(-8deg)',offset:.35},{transform:'translate(0,6px) rotate(0deg)',offset:.5},{transform:'translate(0,0) rotate(2deg)',offset:.6},{transform:'translate(0,-30px) rotate(10deg)',opacity:1,offset:.85},{transform:'translate(10px,-80px) rotate(20deg)',opacity:0}],{duration:1300,easing:'ease-in-out'}).onfinish=()=>sp.setAttribute('opacity',0);
+    setTimeout(()=>{play('clink',1);popText('빡!');try{navigator.vibrate&&navigator.vibrate([30,30,60])}catch(e){}
+      S.mix=2;S.fill=Math.max(S.fill,.9);draw();
+      fu.setAttribute('opacity',1);fu.animate([{transform:'translateY(10px) scaleY(.3)',opacity:.6},{transform:'translateY(-3px) scale(1.12,1.25)',opacity:1,offset:.22},{transform:'translateY(0) scale(1.05,1.1)',opacity:1,offset:.55},{transform:'translateY(4px) scaleY(.6)',opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>{fu.setAttribute('opacity',0);mixing='';popText('소맥 완성!');draw()}},650);
+  }
+}
+$('somaekBtn').onclick=somaek;
 const SITE='https://sulta.kr/';
 const toast=msg=>{const t=$('toast');t.textContent=msg;t.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:2600})};
 const cleanCode=c=>(c||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
