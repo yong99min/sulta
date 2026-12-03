@@ -67,8 +67,8 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2b1f3d 0%,#15101e 60%)}
   <div class="row"><b>한 줄 조언</b><p id="rTip"></p></div>
   <div class="acts">
     <a class="btn go" id="goBtn" href="./">이 장소에서 짠 하러 가기</a>
-    <button class="btn go" id="storyBtn" type="button">📸 인스타 스토리에 공유</button>
-    <button class="btn sh" id="shareBtn" type="button">운세 공유하기</button>
+    <button class="btn go" id="storyBtn" type="button">📸 이미지로 공유 (스토리·DM)</button>
+    <button class="btn sh" id="shareBtn" type="button">링크 공유하기</button>
   </div>
 </section>
 
@@ -148,7 +148,7 @@ function storyOverlay(file){const u=URL.createObjectURL(file);const o=document.c
   const t=document.createElement('p');t.style.cssText='color:#fff;text-align:center;margin:0;font-weight:700';t.textContent='이미지를 꾹 눌러서 저장한 뒤 인스타 스토리에 올려 줘';
   const c=document.createElement('button');c.type='button';c.className='btn s';c.style.background='#fff';c.textContent='닫기';c.onclick=()=>o.remove();o.append(im,t,c);document.body.appendChild(o)}
 function shareStory(file,title){if(!file)return;try{if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title}).catch(e=>{if(e.name!=='AbortError')storyOverlay(file)});return}}catch(e){}storyOverlay(file)}
-$('storyBtn').addEventListener('click',()=>{const b=$('storyBtn');if(sf)shareStory(sf,'오늘의 술운세');else if(ready){b.textContent='이미지 만드는 중…';ready.then(()=>{b.textContent='📸 인스타 스토리에 공유';storyOverlay(sf)})}});
+$('storyBtn').addEventListener('click',()=>{const b=$('storyBtn');if(sf)shareStory(sf,'오늘의 술운세');else if(ready){b.textContent='이미지 만드는 중…';ready.then(()=>{b.textContent='📸 이미지로 공유 (스토리·DM)';storyOverlay(sf)})}});
 $('shareBtn').addEventListener('click',async()=>{const f=window.__f;if(!f)return;const text='오늘의 술운세: '+f.card[0]+' '+'★'.repeat(f.stars)+'\n퇴근 후: '+f.after+'\n행운의 안주: '+f.anju+'\n너도 한 장 뽑아 봐';const url='https://sulta.kr/fortune.html';
   try{if(navigator.share){await navigator.share({title:'오늘의 술운세',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);$('shareBtn').textContent='복사했어! 카톡에 붙여넣기'}catch(e){}});
 })();

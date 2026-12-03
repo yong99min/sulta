@@ -122,11 +122,11 @@ function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
   [['찰떡 술친구',TY[mate][0]+' ('+mate+')'],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주 한 잔'],['추천 안주',an],['딱 맞는 장소',pl[0]],['한 줄 조언',TIP[pf]]].forEach(([k,v])=>{const r=document.createElement('div');r.className='kv';const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;r.append(b,s);d.appendChild(r)});
   const acts=document.createElement('div');acts.className='acts';
   const go=document.createElement('a');go.className='btn p';go.href='./?room='+pl[1]+'&drink='+(kb==='K'?'soju':'beer');go.textContent=pl[0]+'에서 짠 하러 가기';
-  const sh=document.createElement('button');sh.type='button';sh.className='btn s';sh.textContent=mine?'결과 공유하기':'나도 테스트하기';
+  const sh=document.createElement('button');sh.type='button';sh.className='btn s';sh.textContent=mine?'링크 공유하기':'나도 테스트하기';
   sh.onclick=async()=>{if(!mine){start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/sulbti.html?r='+c;
     try{if(navigator.share){await navigator.share({title:'술BTI',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sh.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};
   acts.append(go,sh);
-  if(mine){const st=document.createElement('button');st.type='button';st.className='btn p';st.textContent='📸 인스타 스토리에 공유';let sf=null;const ready=story(c,name,desc,mate,an,pl,kb).then(f=>sf=f);st.onclick=()=>{if(sf)shareStory(sf,'술BTI');else{st.textContent='이미지 만드는 중…';ready.then(()=>{st.textContent='📸 인스타 스토리에 공유';storyOverlay(sf)})}};acts.insertBefore(st,go)}
+  if(mine){const st=document.createElement('button');st.type='button';st.className='btn p';st.textContent='📸 이미지로 공유 (스토리·DM)';let sf=null;const ready=story(c,name,desc,mate,an,pl,kb).then(f=>sf=f);st.onclick=()=>{if(sf)shareStory(sf,'술BTI');else{st.textContent='이미지 만드는 중…';ready.then(()=>{st.textContent='📸 이미지로 공유 (스토리·DM)';storyOverlay(sf)})}};acts.insertBefore(st,go)}
   if(mine){const re=document.createElement('button');re.type='button';re.className='btn s';re.textContent='다시 하기';re.onclick=start;acts.appendChild(re)}
   d.appendChild(acts);app.appendChild(d);
   if(!mine){const n=document.createElement('p');n.style.marginTop='14px';n.textContent='친구가 보낸 결과야. 너도 해 보고 찰떡인지 확인해 봐!';app.appendChild(n)}
