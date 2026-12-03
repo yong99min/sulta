@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>스트레스 슬랑이 때리기 — 퇴근 후 스트레스 해소 | 온라인 술타</title>
+<meta name="description" content="오늘 짜증 난 일을 슬랑이에 적고 마음껏 찰싹! 때릴수록 점점 홀쭉해지는 말랑 슬랑이로 퇴근 후 스트레스를 풀어 보세요.">
+<meta property="og:title" content="스트레스 슬랑이 때리기 — 온라인 술타">
+<meta property="og:description" content="오늘의 스트레스를 적고 찰싹찰싹. 다 때리면 납작해져요.">
+<meta property="og:image" content="https://sulta.kr/og.png">
+<meta property="og:url" content="https://sulta.kr/squish.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#171226;--ink:#f6f0ff;--soft:#b9b0cf;--accent:#ff9ecb;--y:#ffd36e}
+body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
+.back{color:var(--accent)}
+.stage{position:relative;margin:18px 0 10px;border-radius:22px;background:radial-gradient(80% 70% at 50% 60%,#3b2a5c,#211833);border:1px solid rgba(255,255,255,.1);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{display:block;width:100%;height:440px;cursor:grab}
+#cv:active{cursor:grabbing}
+.hud{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:space-between;padding:0 16px;font-weight:800;font-size:15px;pointer-events:none}
+.hud .hp{color:var(--y)}
+.msg{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:800;color:#fff;pointer-events:none;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.words button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);font:600 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.words button.on{background:var(--accent);color:#2a1630;border-color:var(--accent)}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);padding:0 14px;font:500 16px "Noto Sans KR",sans-serif}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.p{background:var(--accent);color:#2a1630}.btn.s{background:rgba(255,255,255,.1);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
+</style></head>
+<body><main>
+<a class="back" href="./">← 술타로 돌아가기</a>
+<h1>스트레스 슬랑이</h1>
+<p class="lede">오늘 짜증 난 걸 슬랑이에 붙이고 마음껏 찰싹. 때릴수록 홀쭉해져요.</p>
+
+<div class="words" id="words"></div>
+<div class="row"><input id="word" maxlength="8" placeholder="직접 적기 (8자까지)" aria-label="스트레스 단어 직접 적기"><button class="btn s" id="setWord" type="button">붙이기</button></div>
+
+<div class="stage">
+  <canvas id="cv" aria-label="탭하면 찰싹, 잡아당기면 쭉 늘어나는 슬랑이"></canvas>
+  <div class="hud"><span id="cnt">0대</span><span class="hp" id="hp">말랑 100%</span></div>
+  <div class="msg" id="msg">탭해서 찰싹! 잡아당겨서 쭉~</div>
+</div>
+<div class="acts">
+  <button class="btn p" id="storyBtn" type="button">📸 이미지로 공유 (스토리·DM)</button>
+  <button class="btn s" id="newBtn" type="button">새 슬랑이</button>
+  <button class="btn s" id="sndBtn" type="button" aria-pressed="true">🔊 소리 켬</button>
+  <a class="btn s" href="./">짠 하러 가기</a>
+</div>
+
+<h2>슬랑이가 뭐예요?</h2>
+<p>슬랑이는 손으로 누르고 늘리는 말랑한 스퀴시 장난감이에요. 꾹 누르면 천천히 돌아오는 촉감 덕분에 손이 심심할 때나 스트레스 받을 때 많이 찾죠. 여기서는 화면 속 슬랑이에 오늘의 스트레스를 붙이고, 탭으로 찰싹 때리거나 잡아당겨서 풀 수 있어요.</p>
+<h2>이렇게 놀아요</h2>
+<p>위에서 오늘 나를 괴롭힌 단어를 고르거나 직접 적어 붙여요. 슬랑이를 탭하면 찰싹 눌렸다가 출렁이며 돌아오고, 손가락으로 잡아당기면 쭉 늘어나요. 때릴 때마다 조금씩 홀쭉해지다가 끝까지 때리면 납작해져요. 그럼 오늘의 스트레스는 처리 완료! 몇 대 때렸는지 이미지로 저장해서 친구한테 자랑할 수도 있어요.</p>
+<h2>스트레스 풀고 나서는</h2>
+<p>손으로 실컷 풀었다면 이제 마음을 쉬게 할 차례예요. 따뜻한 물 한 잔, 짧은 산책, 일찍 잠들기가 생각보다 큰 도움이 돼요. 술타에서 친구랑 짠 한 번 하고 하루를 마무리해도 좋고요. 스트레스가 오래 이어진다면 혼자 버티지 말고 가까운 사람이나 전문가와 이야기해 보세요.</p>
+<p class="note">사람이 아니라 '일'을 때리는 장난감이에요. 화난 마음은 슬랑이한테만!</p>
+
+<nav class="more"><a href="squish.html">스트레스 슬랑이</a><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const PRESET=['야근','월요일','보고서','회의','지옥철','마감','잔소리','숙취'];
+const COL=[['#ffb3d4','#ff7eb6'],['#b8e3ff','#6cc3ff'],['#c9f5b8','#7fdc6a'],['#ffe1a8','#ffbf4d'],['#d9c8ff','#a98bff']];
+let word=PRESET[0],hits=0,maxHits=120,col=COL[0],sound=true,done=false;
+const wEl=$('words');PRESET.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w;if(!i)b.className='on';b.onclick=()=>{word=w;[...wEl.children].forEach(x=>x.classList.toggle('on',x===b));msg('"'+w+'" 붙였다. 패자!')};wEl.appendChild(b)});
+$('setWord').onclick=()=>{const v=$('word').value.trim().slice(0,8);if(!v)return;word=v;[...wEl.children].forEach(x=>x.classList.remove('on'));msg('"'+v+'" 붙였다. 패자!');$('word').blur()};
+$('word').addEventListener('keydown',e=>{if(e.key==='Enter')$('setWord').click()});
+const msgEl=$('msg');let msgT;function msg(t){msgEl.textContent=t;clearTimeout(msgT)}
+
+// canvas
+const cv=$('cv'),x=cv.getContext('2d');let W=0,H=0,DPR=1;
+function fit(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+fit();addEventListener('resize',fit);
+
+// soft body: radial offsets
+const N=48;const r=new Float32Array(N),v=new Float32Array(N);
+let sx=1,sy=1,vsx=0,vsy=0;let R0=0,R=0,Rt=0;let cx=0,cy=0,ox=0,oy=0,vox=0,voy=0;
+function baseR(){return Math.min(W,H)*0.3}
+function reset(){hits=0;done=false;r.fill(0);v.fill(0);sx=sy=1;vsx=vsy=0;R0=baseR();R=Rt=R0;col=COL[Math.floor(Math.random()*COL.length)];upd();msg('탭해서 찰싹! 잡아당겨서 쭉~')}
+function thin(){return Math.min(1,hits/maxHits)}
+function upd(){$('cnt').textContent=hits+'대';$('hp').textContent=done?'납작 0%':'말랑 '+Math.max(1,Math.round(100*(1-thin())))+'%'}
+
+// audio
+let ac=null;function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function slap(power){if(!sound)return;const a=ctx();if(!a)return;const t=a.currentTime;
+  const len=0.12,buf=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const n=a.createBufferSource();n.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800-thin()*700;f.Q.value=0.8;const g=a.createGain();g.gain.value=0.5+power*0.4;n.connect(f).connect(g).connect(a.destination);n.start(t);
+  const o=a.createOscillator(),og=a.createGain();o.type='sine';const base=260+thin()*220;o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*0.45,t+0.22);og.gain.setValueAtTime(0.35,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.25);o.connect(og).connect(a.destination);o.start(t);o.stop(t+0.26)}
+function boing(){if(!sound)return;const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(520,t+0.12);o.frequency.exponentialRampToValueAtTime(240,t+0.3);g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);o.connect(g).connect(a.destination);o.start(t);o.stop(t+0.33)}
+function flat(){if(!sound)return;const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(60,t+0.7);g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.75);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+0.76)}
+$('sndBtn').onclick=()=>{sound=!sound;$('sndBtn').textContent=sound?'🔊 소리 켬':'🔇 소리 끔';$('sndBtn').setAttribute('aria-pressed',sound)};
+
+// sparks & text pops
+const pops=[];
+const LINES=['찰싹!','퍽!','뿌잉','아야','으악','말랑','쫀득','철퍼덕'];
+function hit(px,py,power){if(done)return;ctx();
+  const a=Math.atan2((py-cy)/sy,(px-cx)/sx);
+  for(let i=0;i<N;i++){const ai=i/N*Math.PI*2;let d=Math.abs(ai-a);d=Math.min(d,Math.PI*2-d);const w=Math.exp(-d*d/0.35);v[i]-=R*0.9*power*w;v[(i+N/2)%N]+=R*0.15*power*w}
+  const dx=(px-cx),dy=(py-cy);const m=Math.hypot(dx,dy)||1;vsx+=0.9*power*Math.abs(dy/m)+0.3*power;vsy-=0.9*power*Math.abs(dy/m)+0.2*power;vox-=dx/m*6*power;voy-=dy/m*6*power;
+  hits++;Rt=R0*(1-0.6*thin());
+  pops.push({x:px,y:py,t:0,s:LINES[Math.floor(Math.random()*LINES.length)]});
+  slap(power);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  const th=thin();if(th>=1){done=true;flat();msg('"'+word+'" 납작해졌다! 오늘 스트레스 처리 완료 🎉');vsy-=1.4;vsx+=1.2}
+  else if(hits%15===0){const T=['슬슬 홀쭉해지는 중…','"'+word+'" 많이 약해졌다','조금만 더!','거의 다 왔어!','이제 거의 납작'];msg(T[Math.min(T.length-1,Math.floor(th*T.length))])}
+  upd()}
+
+// pointer
+let drag=null,downAt=0,moved=0;
+function pos(e){const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const[px,py]=pos(e);downAt=performance.now();moved=0;
+  const a=Math.atan2((py-cy)/sy,(px-cx)/sx);let k=Math.round((a<0?a+Math.PI*2:a)/(Math.PI*2)*N)%N;drag={k,px,py,sx0:px,sy0:py}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[px,py]=pos(e);moved=Math.max(moved,Math.hypot(px-drag.sx0,py-drag.sy0));drag.px=px;drag.py=py});
+function up(e){if(!drag)return;const d=drag;drag=null;if(moved<12){const p=Math.min(1.4,0.8+(performance.now()-downAt<120?0.4:0));hit(d.px,d.py,p)}else{boing();if(!done&&moved>60){hits++;Rt=R0*(1-0.6*thin());upd()}}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+// loop
+function step(){
+  if(!R0)reset();
+  const floor=H*0.5+R0*0.95;cx=W/2+ox;cy=floor-R*sy*(1+0.08*thin())-R*0.1*thin()+oy;
+  // springs
+  for(let i=0;i<N;i++){const l=r[(i+N-1)%N],rr=r[(i+1)%N];v[i]+=(-0.16*r[i]+0.22*(l+rr-2*r[i]));v[i]*=0.86}
+  if(drag&&moved>=12){const k=drag.k;const ak=k/N*Math.PI*2;const dist=Math.hypot((drag.px-cx)/sx,(drag.py-cy)/sy);const want=Math.min(R*1.9,dist)-R;
+    for(let j=-6;j<=6;j++){const i=(k+j+N)%N;const w=Math.exp(-j*j/10);r[i]+=(want*w-r[i])*0.35;v[i]*=0.5}}
+  for(let i=0;i<N;i++){r[i]+=v[i];r[i]=Math.max(-R*0.75,Math.min(R*1.2,r[i]))}
+  const tx=done?1.7:1,ty=done?0.28:1;vsx+=(tx-sx)*0.18;vsy+=(ty-sy)*0.18;vsx*=0.78;vsy*=0.78;sx+=vsx;sy+=vsy;sx=Math.max(0.4,Math.min(2.2,sx));sy=Math.max(0.2,Math.min(1.8,sy));
+  vox+=-ox*0.2;voy+=-oy*0.2;vox*=0.7;voy*=0.7;ox+=vox;oy+=voy;
+  R+=(Rt-R)*0.08;
+  draw();requestAnimationFrame(step)}
+
+function draw(){x.clearRect(0,0,W,H);const th=thin();
+  // shadow
+  x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(W/2,H*0.5+R0*0.95+10,Math.max(20,R*sx*(1-0.2*th)),12,0,0,Math.PI*2);x.fill();
+  // body path
+  const pts=[];const wob=performance.now()/600;
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2;const rr=R+r[i]+Math.sin(a*3+wob)*R*0.012;
+    // thinner: narrow horizontally, droopy bottom
+    const tx=Math.cos(a)*rr*sx*(1-0.25*th),ty=Math.sin(a)*rr*sy*(1+0.08*th)+(Math.sin(a)>0?Math.sin(a)*R*0.1*th:0);pts.push([cx+tx,cy+ty])}
+  x.beginPath();for(let i=0;i<N;i++){const p=pts[i],n=pts[(i+1)%N];const mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2;if(!i)x.moveTo(mx,my);else x.quadraticCurveTo(p[0],p[1],mx,my)}
+  {const p=pts[0],n=pts[1];x.quadraticCurveTo(p[0],p[1],(p[0]+n[0])/2,(p[1]+n[1])/2)}x.closePath();
+  const g=x.createRadialGradient(cx-R*0.35*sx,cy-R*0.45*sy,R*0.1,cx,cy,R*1.3*Math.max(sx,sy));
+g.addColorStop(0,'#fff');g.addColorStop(0.25,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.fill();
+  x.save();x.clip();x.fillStyle='rgba(0,0,0,'+(0.12*th)+')';x.fillRect(0,0,W,H);x.restore();
+  // shine
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(cx-R*0.38*sx*(1-0.25*th),cy-R*0.5*sy,R*0.16*sx,R*0.09*sy,-0.5,0,Math.PI*2);x.fill();
+  // face
+  const fy=cy-R*0.08*sy,ex=R*0.28*sx*(1-0.25*th),es=Math.max(4,R*0.07);x.strokeStyle='#3a2340';x.fillStyle='#3a2340';x.lineWidth=Math.max(3,R*0.035);x.lineCap='round';
+  const stage=done?4:th<0.25?0:th<0.5?1:th<0.8?2:3;
+  [-1,1].forEach(s=>{const ex0=cx+s*ex;x.beginPath();
+    if(stage===0){x.arc(ex0,fy,es,Math.PI*1.1,Math.PI*1.9);x.stroke()}
+    else if(stage===1){x.moveTo(ex0+s*es,fy-es*0.6);x.lineTo(ex0-s*es*0.4,fy);x.lineTo(ex0+s*es,fy+es*0.6);x.stroke()}
+    else if(stage===2){x.arc(ex0,fy,es*0.9,0,Math.PI*2);x.stroke();x.beginPath();x.arc(ex0,fy,es*0.35,0,Math.PI*2);x.fill()}
+    else if(stage===3){x.moveTo(ex0-es,fy-es);x.lineTo(ex0+es,fy+es);x.moveTo(ex0+es,fy-es);x.lineTo(ex0-es,fy+es);x.stroke()}
+    else{x.moveTo(ex0-es,fy);x.lineTo(ex0+es,fy);x.stroke()}});
+  // tears when thin
+  if(stage>=2&&!done){x.fillStyle='rgba(120,200,255,.85)';[-1,1].forEach(s=>{const tx=cx+s*ex,ty=fy+es*1.6+((performance.now()/9)%(R*0.3));x.beginPath();x.ellipse(tx,ty,es*0.35,es*0.55,0,0,Math.PI*2);x.fill()})}
+  // mouth
+  const my=fy+R*0.22*sy;x.beginPath();x.strokeStyle='#3a2340';
+  if(stage===0){x.arc(cx,my-R*0.04,R*0.09,0.15*Math.PI,0.85*Math.PI)}else if(stage===1){x.moveTo(cx-R*0.07,my);x.lineTo(cx+R*0.07,my)}else if(stage===2||stage===3){x.ellipse(cx,my,R*0.05,R*0.07*sy,0,0,Math.PI*2)}else{x.moveTo(cx-R*0.1,my);x.quadraticCurveTo(cx,my-R*0.05,cx+R*0.1,my)}x.stroke();
+  // cheeks
+  if(stage<2){x.fillStyle='rgba(255,90,140,.35)';[-1,1].forEach(s=>{x.beginPath();x.ellipse(cx+s*ex*1.35,fy+R*0.14,R*0.07,R*0.04,0,0,Math.PI*2);x.fill()})}
+  // label (sticker)
+  const ly=cy+R*0.52*sy;if(ly<H){x.save();x.translate(cx,ly);x.rotate(-0.05);x.scale(sx*(1-0.25*th),Math.max(0.3,sy));const fs=Math.max(14,Math.min(30,R*0.2));x.font='900 '+fs+'px "Noto Sans KR","Apple SD Gothic Neo",sans-serif';const tw=x.measureText(word).width+fs;
+    x.fillStyle='rgba(255,255,255,.92)';x.beginPath();x.roundRect(-tw/2,-fs*0.85,tw,fs*1.6,8);x.fill();x.fillStyle='#2a1630';x.textAlign='center';x.textBaseline='middle';x.fillText(word,0,0);x.restore()}
+  // pops
+  for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.t+=1;const a=1-p.t/40;if(a<=0){pops.splice(i,1);continue}x.globalAlpha=a;x.fillStyle='#ffd36e';x.font='900 '+(20+p.t*0.3)+'px "Noto Sans KR",sans-serif';x.textAlign='center';x.fillText(p.s,p.x,p.y-p.t*1.6);x.globalAlpha=1}
+}
+requestAnimationFrame(step);
+$('newBtn').onclick=()=>{reset();boing()};
+
+// story share
+function makeStory(){return new Promise(res=>{const SW=1080,SH=1920,c=document.createElement('canvas');c.width=SW;c.height=SH;const g=c.getContext('2d');const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const bg=g.createLinearGradient(0,0,0,SH);bg.addColorStop(0,'#3b2a5c');bg.addColorStop(1,'#171226');g.fillStyle=bg;g.fillRect(0,0,SW,SH);
+  g.textAlign='center';g.fillStyle='#ffd36e';g.font='800 50px '+F;g.fillText('오늘의 스트레스 슬랑이',SW/2,300);
+  g.drawImage(cv,0,0,cv.width,cv.height,40,420,SW-80,(SW-80)*cv.height/cv.width);
+  g.fillStyle='#fff';g.font='900 92px '+F;g.fillText('"'+word+'"',SW/2,1420);
+  g.font='800 64px '+F;g.fillStyle='#ff9ecb';g.fillText(done?hits+'대 때려서 납작 완료!':hits+'대 때림',SW/2,1530);
+  g.fillStyle='#fff';g.font='800 52px '+F;g.fillText('너도 한 대 때려 봐',SW/2,1700);g.fillStyle='#7fd1ff';g.font='700 44px '+F;g.fillText('sulta.kr/squish',SW/2,1775);
+  c.toBlob(b=>res(new File([b],'sulta-squish.png',{type:'image/png'})),'image/png')})}
+function storyOverlay(file){const u=URL.createObjectURL(file);const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px';
+  const im=document.createElement('img');im.src=u;im.alt='스토리 이미지';im.style.cssText='max-height:72vh;max-width:100%;border-radius:14px';
+  const t=document.createElement('p');t.style.cssText='color:#fff;text-align:center;margin:0;font-weight:700';t.textContent='이미지를 꾹 눌러서 저장한 뒤 인스타 스토리에 올려 줘';
+  const c=document.createElement('button');c.type='button';c.className='btn s';c.textContent='닫기';c.onclick=()=>o.remove();o.append(im,t,c);document.body.appendChild(o)}
+// pre-render on each change so the share call stays inside the tap
+let sf=null,lastKey='';setInterval(()=>{const k=hits+'|'+word+'|'+done;if(k!==lastKey&&!drag){lastKey=k;makeStory().then(f=>sf=f)}},700);
+$('storyBtn').onclick=()=>{if(!sf){msg('이미지 만드는 중… 다시 눌러 줘');return}try{if(navigator.canShare&&navigator.canShare({files:[sf]})){navigator.share({files:[sf],title:'스트레스 슬랑이'}).catch(e=>{if(e.name!=='AbortError')storyOverlay(sf)});return}}catch(e){}storyOverlay(sf)};
+})();
+</script>
+</body></html>
