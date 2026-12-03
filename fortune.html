@@ -67,6 +67,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2b1f3d 0%,#15101e 60%)}
   <div class="row"><b>한 줄 조언</b><p id="rTip"></p></div>
   <div class="acts">
     <a class="btn go" id="goBtn" href="./">이 장소에서 짠 하러 가기</a>
+    <button class="btn go" id="storyBtn" type="button">📸 인스타 스토리용 이미지</button>
     <button class="btn sh" id="shareBtn" type="button">운세 공유하기</button>
   </div>
 </section>
@@ -118,6 +119,31 @@ function show(i,anim){const f=fortune(i);cards.forEach((c,k)=>{c.classList.toggl
   window.__f=f}
 cards.forEach((c,i)=>c.addEventListener('click',()=>{try{localStorage.setItem('sulta-fortune',JSON.stringify({day,i}))}catch(e){}show(i,true)}));
 try{const s=JSON.parse(localStorage.getItem('sulta-fortune')||'{}');if(s.day===day&&s.i>=0&&s.i<3)show(s.i,false)}catch(e){}
+$('storyBtn').addEventListener('click',()=>{const f=window.__f;if(!f)return;const btn=$('storyBtn');
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const wrap=(t,mx,y,lh,maxW)=>{let line='';const out=[];for(const ch of t){if(x.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,mx,y+k*lh));return y+out.length*lh};
+  const draw=bg=>{
+    if(bg){const s=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*s)/2,(H-bg.height*s)/2,bg.width*s,bg.height*s)}else{x.fillStyle='#1a1430';x.fillRect(0,0,W,H)}
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(20,12,40,.6)');g.addColorStop(1,'rgba(10,8,22,.88)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const cx=90,cy=360,cw=W-180,ch=1180;x.textAlign='center';
+    x.fillStyle='#ffc857';x.font='800 46px '+F;x.fillText('오늘의 술운세',W/2,cy-110);
+    x.fillStyle='rgba(255,255,255,.7)';x.font='500 34px '+F;x.fillText(day.slice(0,4)+'.'+day.slice(4,6)+'.'+day.slice(6),W/2,cy-50);
+    x.fillStyle='#fbf3df';x.beginPath();x.roundRect(cx,cy,cw,ch,48);x.fill();
+    x.strokeStyle='#d9b46a';x.lineWidth=4;x.beginPath();x.roundRect(cx+24,cy+24,cw-48,ch-48,32);x.stroke();
+    x.fillStyle='#b8431c';x.font='700 48px '+F;x.fillText('★'.repeat(f.stars)+'☆'.repeat(5-f.stars),W/2,cy+130);
+    x.fillStyle='#2a1f1a';x.font='900 80px '+F;let y=wrap(f.card[0],W/2,cy+250,96,cw-120);
+    x.fillStyle='#6a5a48';x.font='500 40px '+F;y=wrap(f.card[1],W/2,y+20,58,cw-160);
+    x.textAlign='left';y+=40;
+    [['퇴근 후',f.after],['행운의 잔',f.drink],['행운의 안주',f.anju],['행운의 장소',f.place[0]],['오늘의 건배사',f.toast]].forEach(([k,v])=>{
+      x.strokeStyle='#e2d3b2';x.lineWidth=3;x.beginPath();x.moveTo(cx+60,y);x.lineTo(cx+cw-60,y);x.stroke();
+      x.fillStyle='#7a6a58';x.font='500 36px '+F;x.fillText(k,cx+70,y+66);x.fillStyle='#2a1f1a';x.font='800 40px '+F;const ny=wrap(v,cx+330,y+66,54,cw-400);y=Math.max(y+112,ny-4)});
+    x.textAlign='center';x.fillStyle='#ffffff';x.font='800 52px '+F;x.fillText('너도 한 장 뽑아 봐',W/2,1680);
+    x.fillStyle='#7fd1ff';x.font='700 44px '+F;x.fillText('sulta.kr/fortune',W/2,1755);
+    cv.toBlob(async b=>{const fl=new File([b],'sulta-fortune-'+day+'.png',{type:'image/png'});
+      try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}}catch(e){if(e.name==='AbortError')return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fl.name;a.click();btn.textContent='저장했어! 인스타 스토리에 올려 봐'},'image/png')};
+  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='img/bg-'+f.place[1]+'.jpg'});
 $('shareBtn').addEventListener('click',async()=>{const f=window.__f;if(!f)return;const text='오늘의 술운세: '+f.card[0]+' '+'★'.repeat(f.stars)+'\n퇴근 후: '+f.after+'\n행운의 안주: '+f.anju+'\n너도 한 장 뽑아 봐';const url='https://sulta.kr/fortune.html';
   try{if(navigator.share){await navigator.share({title:'오늘의 술운세',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);$('shareBtn').textContent='복사했어! 카톡에 붙여넣기'}catch(e){}});
 })();
