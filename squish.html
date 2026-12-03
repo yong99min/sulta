@@ -26,6 +26,7 @@ body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
 .btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn.p{background:var(--accent);color:#2a1630}.btn.s{background:rgba(255,255,255,.1);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.again{white-space:nowrap;position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:17px;min-height:52px;padding:0 24px}
 .more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
 </style></head>
 <body><main>
@@ -40,10 +41,11 @@ body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
   <canvas id="cv" aria-label="탭하면 찰싹, 잡아당기면 쭉 늘어나는 슬랑이"></canvas>
   <div class="hud"><span id="cnt">0대</span><span class="hp" id="hp">말랑 100%</span></div>
   <div class="msg" id="msg">탭해서 찰싹! 잡아당겨서 쭉~</div>
+  <button class="btn p again" id="againBtn" type="button" hidden>🔄 새 슬랑이 부르기</button>
 </div>
 <div class="acts">
   <button class="btn p" id="storyBtn" type="button">📸 이미지로 공유 (스토리·DM)</button>
-  <button class="btn s" id="newBtn" type="button">새 슬랑이</button>
+  <button class="btn s" id="newBtn" type="button">🔄 새 슬랑이</button>
   <button class="btn s" id="sndBtn" type="button" aria-pressed="true">🔊 소리 켬</button>
   <a class="btn s" href="./">짠 하러 가기</a>
 </div>
@@ -78,7 +80,7 @@ fit();addEventListener('resize',fit);
 const N=48;const r=new Float32Array(N),v=new Float32Array(N);
 let sx=1,sy=1,vsx=0,vsy=0;let R0=0,R=0,Rt=0;let cx=0,cy=0,ox=0,oy=0,vox=0,voy=0;
 function baseR(){return Math.min(W,H)*0.3}
-function reset(){hits=0;done=false;r.fill(0);v.fill(0);sx=sy=1;vsx=vsy=0;R0=baseR();R=Rt=R0;col=COL[Math.floor(Math.random()*COL.length)];upd();msg('탭해서 찰싹! 잡아당겨서 쭉~')}
+function reset(){hits=0;done=false;r.fill(0);v.fill(0);sx=sy=1;vsx=vsy=0;R0=baseR();R=Rt=R0;col=COL[Math.floor(Math.random()*COL.length)];upd();msg('탭해서 찰싹! 잡아당겨서 쭉~');$('againBtn').hidden=true}
 function thin(){return Math.min(1,hits/maxHits)}
 function upd(){$('cnt').textContent=hits+'대';$('hp').textContent=done?'납작 0%':'말랑 '+Math.max(1,Math.round(100*(1-thin())))+'%'}
 
@@ -102,7 +104,7 @@ function hit(px,py,power){if(done)return;ctx();
   hits++;Rt=R0*(1-0.6*thin());
   pops.push({x:px,y:py,t:0,s:LINES[Math.floor(Math.random()*LINES.length)]});
   slap(power);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-  const th=thin();if(th>=1){done=true;flat();msg('"'+word+'" 납작해졌다! 오늘 스트레스 처리 완료 🎉');vsy-=1.4;vsx+=1.2}
+  const th=thin();if(th>=1){done=true;flat();setTimeout(()=>{if(done)$('againBtn').hidden=false},900);msg('"'+word+'" 납작해졌다! 오늘 스트레스 처리 완료 🎉');vsy-=1.4;vsx+=1.2}
   else if(hits%15===0){const T=['슬슬 홀쭉해지는 중…','"'+word+'" 많이 약해졌다','조금만 더!','거의 다 왔어!','이제 거의 납작'];msg(T[Math.min(T.length-1,Math.floor(th*T.length))])}
   upd()}
 
@@ -167,7 +169,7 @@ g.addColorStop(0,'#fff');g.addColorStop(0.25,col[0]);g.addColorStop(1,col[1]);x.
   for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.t+=1;const a=1-p.t/40;if(a<=0){pops.splice(i,1);continue}x.globalAlpha=a;x.fillStyle='#ffd36e';x.font='900 '+(20+p.t*0.3)+'px "Noto Sans KR",sans-serif';x.textAlign='center';x.fillText(p.s,p.x,p.y-p.t*1.6);x.globalAlpha=1}
 }
 requestAnimationFrame(step);
-$('newBtn').onclick=()=>{reset();boing()};
+$('newBtn').onclick=()=>{reset();boing()};$('againBtn').onclick=()=>{reset();boing()};
 
 // story share
 function makeStory(){return new Promise(res=>{const SW=1080,SH=1920,c=document.createElement('canvas');c.width=SW;c.height=SH;const g=c.getContext('2d');const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
