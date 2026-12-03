@@ -67,7 +67,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2b1f3d 0%,#15101e 60%)}
   <div class="row"><b>한 줄 조언</b><p id="rTip"></p></div>
   <div class="acts">
     <a class="btn go" id="goBtn" href="./">이 장소에서 짠 하러 가기</a>
-    <button class="btn go" id="storyBtn" type="button">📸 인스타 스토리용 이미지</button>
+    <button class="btn go" id="storyBtn" type="button">📸 인스타 스토리에 공유</button>
     <button class="btn sh" id="shareBtn" type="button">운세 공유하기</button>
   </div>
 </section>
@@ -109,6 +109,7 @@ function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h
 const pickOf=(r,a)=>a[Math.floor(r()*a.length)];
 function fortune(i){const r=rng(day+'|'+dev+'|'+i);const c=pickOf(r,CARDS);return{card:c,stars:1+Math.floor(r()*5),work:pickOf(r,WORK),after:pickOf(r,AFTER),drink:pickOf(r,DRINK),anju:pickOf(r,ANJU),place:pickOf(r,PLACE),toast:pickOf(r,TOAST),tip:pickOf(r,TIP)}}
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.card')];
+let sf=null,ready=null;
 function show(i,anim){const f=fortune(i);cards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('off',k!==i);c.disabled=true});
   cards[i].querySelector('.f').innerHTML='';const t=document.createElement('div');t.textContent=f.card[0];const s=document.createElement('small');s.textContent='오늘의 카드';cards[i].querySelector('.f').append(t,s);
   $('rName').textContent=f.card[0];$('rDesc').textContent=f.card[1];$('rStars').textContent='★'.repeat(f.stars)+'☆'.repeat(5-f.stars);$('rStars').setAttribute('aria-label','5점 만점에 '+f.stars+'점');
@@ -116,10 +117,10 @@ function show(i,anim){const f=fortune(i);cards.forEach((c,k)=>{c.classList.toggl
   const dr=/맥주/.test(f.drink)?'beer':/사이다|물|논알콜/.test(f.drink)?'cider':'soju';$('goBtn').href='./?room='+f.place[1]+'&drink='+dr;$('goBtn').textContent=f.place[0]+'에서 짠 하러 가기';
   $('pick').textContent='오늘의 카드는 이미 뽑았어. 내일 또 와!';
   setTimeout(()=>{$('res').classList.add('show');if(anim)$('res').scrollIntoView({behavior:'smooth',block:'start'})},anim?650:0);
-  window.__f=f}
+  window.__f=f;ready=makeStory(f).then(x=>sf=x)}
 cards.forEach((c,i)=>c.addEventListener('click',()=>{try{localStorage.setItem('sulta-fortune',JSON.stringify({day,i}))}catch(e){}show(i,true)}));
 try{const s=JSON.parse(localStorage.getItem('sulta-fortune')||'{}');if(s.day===day&&s.i>=0&&s.i<3)show(s.i,false)}catch(e){}
-$('storyBtn').addEventListener('click',()=>{const f=window.__f;if(!f)return;const btn=$('storyBtn');
+function makeStory(f){return new Promise(res=>{
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   const wrap=(t,mx,y,lh,maxW)=>{let line='';const out=[];for(const ch of t){if(x.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,mx,y+k*lh));return y+out.length*lh};
@@ -140,10 +141,14 @@ $('storyBtn').addEventListener('click',()=>{const f=window.__f;if(!f)return;cons
       x.fillStyle='#7a6a58';x.font='500 36px '+F;x.fillText(k,cx+70,y+66);x.fillStyle='#2a1f1a';x.font='800 40px '+F;const ny=wrap(v,cx+330,y+66,54,cw-400);y=Math.max(y+112,ny-4)});
     x.textAlign='center';x.fillStyle='#ffffff';x.font='800 52px '+F;x.fillText('너도 한 장 뽑아 봐',W/2,1680);
     x.fillStyle='#7fd1ff';x.font='700 44px '+F;x.fillText('sulta.kr/fortune',W/2,1755);
-    cv.toBlob(async b=>{const fl=new File([b],'sulta-fortune-'+day+'.png',{type:'image/png'});
-      try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}}catch(e){if(e.name==='AbortError')return}
-      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fl.name;a.click();btn.textContent='저장했어! 인스타 스토리에 올려 봐'},'image/png')};
-  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='img/bg-'+f.place[1]+'.jpg'});
+    cv.toBlob(b=>res(new File([b],'sulta-fortune-'+day+'.png',{type:'image/png'})),'image/png')};
+  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='img/bg-'+f.place[1]+'.jpg'})}
+function storyOverlay(file){const u=URL.createObjectURL(file);const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px';
+  const im=document.createElement('img');im.src=u;im.alt='스토리 이미지';im.style.cssText='max-height:72vh;max-width:100%;border-radius:14px';
+  const t=document.createElement('p');t.style.cssText='color:#fff;text-align:center;margin:0;font-weight:700';t.textContent='이미지를 꾹 눌러서 저장한 뒤 인스타 스토리에 올려 줘';
+  const c=document.createElement('button');c.type='button';c.className='btn s';c.style.background='#fff';c.textContent='닫기';c.onclick=()=>o.remove();o.append(im,t,c);document.body.appendChild(o)}
+function shareStory(file,title){if(!file)return;try{if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title}).catch(e=>{if(e.name!=='AbortError')storyOverlay(file)});return}}catch(e){}storyOverlay(file)}
+$('storyBtn').addEventListener('click',()=>{const b=$('storyBtn');if(sf)shareStory(sf,'오늘의 술운세');else if(ready){b.textContent='이미지 만드는 중…';ready.then(()=>{b.textContent='📸 인스타 스토리에 공유';storyOverlay(sf)})}});
 $('shareBtn').addEventListener('click',async()=>{const f=window.__f;if(!f)return;const text='오늘의 술운세: '+f.card[0]+' '+'★'.repeat(f.stars)+'\n퇴근 후: '+f.after+'\n행운의 안주: '+f.anju+'\n너도 한 장 뽑아 봐';const url='https://sulta.kr/fortune.html';
   try{if(navigator.share){await navigator.share({title:'오늘의 술운세',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);$('shareBtn').textContent='복사했어! 카톡에 붙여넣기'}catch(e){}});
 })();
