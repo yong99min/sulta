@@ -22,11 +22,13 @@ body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
 .words button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);font:600 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .words button.on{background:var(--accent);color:#2a1630;border-color:var(--accent)}
 .row{display:flex;gap:8px}
+.row .btn{white-space:nowrap;flex:none}
 .row input{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);padding:0 14px;font:500 16px "Noto Sans KR",sans-serif}
 .btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn.p{background:var(--accent);color:#2a1630}.btn.s{background:rgba(255,255,255,.1);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.again{white-space:nowrap;position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:17px;min-height:52px;padding:0 24px}
+.again[hidden]{display:none}
+.again{white-space:nowrap;position:absolute;left:50%;bottom:58px;transform:translateX(-50%);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:17px;min-height:52px;padding:0 24px}
 .more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
 </style></head>
 <body><main>
