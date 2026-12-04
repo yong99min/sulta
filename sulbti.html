@@ -91,7 +91,7 @@ main{padding-top:0}
 <p><b>M / L</b>은 술자리에서의 역할이에요. M은 분위기를 이끄는 메이커, L은 이야기를 들어주는 리스너예요. <b>P / F</b>는 술자리를 대하는 방식이에요. P는 미리 정한 만큼 즐기고 들어가는 계획형, F는 분위기 따라 흘러가는 자유형이에요. <b>K / B</b>는 취향이에요. K는 국물과 소주의 깊은 맛, B는 바삭한 안주와 시원한 맥주의 청량함을 좋아해요. <b>W / A</b>는 좋아하는 공간이에요. W는 왁자지껄한 곳, A는 아늑하고 조용한 곳을 좋아해요.</p>
 <p class="note">재미로 보는 테스트예요. 어떤 유형이든 술은 내 속도대로, 못 마시는 날엔 음료로 짠!</p>
 
-<nav class="more"><a href="squish.html">스트레스 슬랑이</a><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+<nav class="more"><a href="squish.html">스트레스 슬랑이</a><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a></nav>
 </main>
 <script>
 (function(){
@@ -170,23 +170,35 @@ function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
   app.scrollIntoView({behavior:'smooth',block:'start'})}
 function story(c,name,desc,mate,an,pl,kb){return new Promise(res=>{
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const S='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',D='"Black Han Sans",'+S,M='"Nanum Gothic Coding",ui-monospace,monospace';
   const wrap=(t,mx,y,lh,maxW)=>{let line='';const out=[];for(const ch of t){if(x.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,mx,y+k*lh));return y+out.length*lh};
-  const draw=bg=>{
-    if(bg){const s=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*s)/2,(H-bg.height*s)/2,bg.width*s,bg.height*s)}else{x.fillStyle='#1d2a45';x.fillRect(0,0,W,H)}
-    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,12,20,.55)');g.addColorStop(1,'rgba(10,12,20,.85)');x.fillStyle=g;x.fillRect(0,0,W,H);
-    x.textAlign='center';x.fillStyle='#ffc857';x.font='800 46px '+F;const cx=90,cy=400,cw=W-180,ch=1110;x.fillText('나의 술BTI',W/2,cy-80);x.fillStyle='#fbf3df';x.beginPath();x.roundRect(cx,cy,cw,ch,48);x.fill();
-    x.fillStyle='#b8431c';x.font='900 64px '+F;x.fillText(c.split('').join(' '),W/2,cy+140);
-    x.fillStyle='#2a1f1a';x.font='900 88px '+F;let y=wrap(name,W/2,cy+270,104,cw-100);
-    x.fillStyle='#6a5a48';x.font='500 40px '+F;y=wrap(desc,W/2,y+30,60,cw-140);
-    x.textAlign='left';y+=50;
-    [['찰떡 술친구',TY[mate][0]],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주 한 잔'],['추천 안주',an],['딱 맞는 장소',pl[0]]].forEach(([k,v])=>{
-      x.strokeStyle='#e2d3b2';x.lineWidth=3;x.beginPath();x.moveTo(cx+60,y);x.lineTo(cx+cw-60,y);x.stroke();
-      x.fillStyle='#7a6a58';x.font='500 38px '+F;x.fillText(k,cx+70,y+72);x.fillStyle='#2a1f1a';x.font='800 42px '+F;x.fillText(v,cx+360,y+72);y+=112});
-    x.textAlign='center';x.fillStyle='#ffffff';x.font='800 52px '+F;x.fillText('너는 어떤 술친구야?',W/2,1660);
-    x.fillStyle='#7fd1ff';x.font='700 44px '+F;x.fillText('sulta.kr/sulbti',W/2,1735);
+  const dash=(x0,x1,y)=>{x.save();x.strokeStyle='#c9c6bd';x.lineWidth=4;x.setLineDash([14,10]);x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke();x.restore()};
+  const go=()=>{
+    x.fillStyle='#121a33';x.fillRect(0,0,W,H);
+    // tent valance
+    x.fillStyle='#f26a1b';x.fillRect(0,0,W,70);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(0,64,W,6);x.fillStyle='#f26a1b';for(let cx=30;cx<W+60;cx+=60){x.beginPath();x.arc(cx,70,30,0,Math.PI);x.fill()}
+    x.textAlign='center';x.fillStyle='#f26a1b';x.font='700 40px '+S;x.fillText('온라인 술타 포장마차',W/2,210);
+    x.save();x.shadowColor='rgba(242,106,27,.8)';x.shadowBlur=36;x.fillStyle='#fff';x.font='130px '+D;x.fillText('술BTI',W/2,350);x.restore();
+    // receipt
+    const rx=110,rw=W-220,ry=420;let y=ry+90;
+    const body=[];// measure later; draw paper big then content
+    const rh=1170;x.fillStyle='#faf8f2';x.beginPath();x.moveTo(rx,ry);x.lineTo(rx+rw,ry);x.lineTo(rx+rw,ry+rh);for(let zx=rx+rw;zx>rx;zx-=36){x.lineTo(zx-18,ry+rh+18);x.lineTo(zx-36,ry+rh)}x.closePath();x.fill();
+    const L=rx+60,R=rx+rw-60;x.fillStyle='#1e1e1e';x.font='700 36px '+M;x.fillText('손님 성향 주문서',W/2,y);y+=40;dash(L,R,y);y+=70;
+    x.textAlign='left';x.fillStyle='#7d7f86';x.font='32px '+M;x.fillText('오늘의 손님',L,y);y+=92;
+    x.fillStyle='#1e1e1e';x.font='84px '+D;y=wrap(name,L,y,100,R-L)+6;
+    x.fillStyle='#45464b';x.font='36px '+S;y=wrap(desc,L,y,56,R-L);y+=10;dash(L,R,y);y+=72;
+    [['찰떡 술친구',TY[mate][0]],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주'],['추천 안주',an],['딱 맞는 장소',pl[0]]].forEach(([k,v])=>{
+      x.textAlign='left';x.fillStyle='#7d7f86';x.font='34px '+M;x.fillText(k,L,y);const kw=x.measureText(k).width;
+      x.textAlign='right';x.fillStyle='#1e1e1e';x.font='700 38px '+M;x.fillText(v,R,y);const vw=x.measureText(v).width;
+      x.save();x.strokeStyle='#c9c6bd';x.lineWidth=4;x.setLineDash([3,9]);x.beginPath();x.moveTo(L+kw+16,y-10);x.lineTo(R-vw-16,y-10);x.stroke();x.restore();y+=74});
+    y+=0;dash(L,R,y);y+=50;
+    // barcode
+    let bx=W/2-200,seed=0;for(const ch of c+name)seed=(seed*31+ch.charCodeAt(0))%9973;x.fillStyle='#1e1e1e';while(bx<W/2+200){seed=(seed*57+13)%9973;const w=(1+seed%3)*4;x.fillRect(bx,y,w,110);bx+=w+4+((seed>>3)%3)*4}
+    x.textAlign='center';x.font='700 40px '+M;x.fillText(c.split('').join('  '),W/2,y+170);
+    x.fillStyle='#fff';x.font='800 54px '+S;x.fillText('너는 어떤 술친구야?',W/2,1745);x.fillStyle='#f26a1b';x.font='700 44px '+S;x.fillText('sulta.kr/sulbti',W/2,1820);
     cv.toBlob(b=>res(new File([b],'sulbti-'+c+'.png',{type:'image/png'})),'image/png')};
-  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='img/bg-'+pl[1]+'.jpg'})}
+  const fs=document.fonts?Promise.all(['130px "Black Han Sans"','36px "Nanum Gothic Coding"','700 36px "Nanum Gothic Coding"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
+  Promise.race([fs,new Promise(r=>setTimeout(r,2500))]).then(go)})}
 function storyOverlay(file){const u=URL.createObjectURL(file);const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px';
   const im=document.createElement('img');im.src=u;im.alt='스토리 이미지';im.style.cssText='max-height:72vh;max-width:100%;border-radius:14px';
   const t=document.createElement('p');t.style.cssText='color:#fff;text-align:center;margin:0;font-weight:700';t.textContent='이미지를 꾹 눌러서 저장한 뒤 인스타 스토리에 올려 줘';
