@@ -106,15 +106,15 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
 .fpills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}.sharebtn{white-space:nowrap}.fpills .fpill{margin-top:0}
 .fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 11px;white-space:nowrap;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
-.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;padding:8px 0 4px}
-.foot a{color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px;padding:10px 0 6px}
+.foot a{color:var(--soft);text-decoration:none;padding:4px 0}.foot a:hover{color:#f26a1b}.foot a b{color:#f2f0ea;font-weight:700}
 body{background:#0b0b0f}
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0b0b0f}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 :root:not([data-room]) .bg .tent,:root[data-room=tent] .bg .tent,:root[data-room=river] .bg .river,:root[data-room=roof] .bg .roof,:root[data-room=alone] .bg .alone{opacity:1}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.1) 26%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.85))}
 #scene{display:none}
-.credit{font-size:10px;color:rgba(255,255,255,.45);text-align:center;margin:0 0 2px}
+.credit{font-size:11px;color:rgba(255,255,255,.62);text-align:center;margin:0 0 4px}
 
 ::selection{background:rgba(242,106,27,.85);color:#fff}
 html,body{overflow-x:clip}

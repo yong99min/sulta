@@ -9,35 +9,31 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
 <meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
 <style>
-:root{--bg:#14121a;--ink:#f6efe2;--soft:#b8afc4;--accent:#ffc857}
-body{background:radial-gradient(120% 60% at 50% 0%,#3a2418 0%,#14121a 62%)}
-.back{color:var(--accent)}
 .box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;margin:22px 0}
 .lab{font-weight:700;font-size:14px;color:var(--soft);margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);color:#2a1f1a;border-color:var(--accent);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
 .inrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .inrow label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
 .inrow input{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);padding:0 12px;font:16px "Noto Sans KR",sans-serif}
-.go{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:#2a1f1a;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
+.go{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
 .out{display:grid;gap:12px;margin-top:18px}
-.t{background:#fbf3df;color:#2a1f1a;border-radius:16px;padding:16px;animation:up .45s ease-out both}
-.t .lead{margin:0 0 8px;color:#6a5a48;font-size:15px}
-.t p{color:#2a1f1a}
-.t .call{margin:0;color:#2a1f1a;font:800 21px/1.35 "Noto Sans KR",sans-serif}
-.t .call em{font-style:normal;color:#b8431c}
-.t .how{margin:8px 0 0;font-size:13px;color:#7a6a58}
-.t .cp{margin-top:10px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #d8c9a8;background:#fff;color:#2a1f1a;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.t{background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:18px;animation:up .45s ease-out both}
+.t .lead{margin:0 0 10px;color:#55575e;font-size:15px}
+.t p{color:#1e1e1e}
+.t .a{margin:0;font:500 17px/1.4 var(--body)}
+.t .b{margin:2px 0 0;font:400 30px/1.25 var(--sign);color:#1e1e1e}
+.t .how{margin:10px 0 0;font-size:13px;color:#6b6d74}
+.t .cp{margin-top:12px;min-height:40px;padding:0 16px;border-radius:12px;border:2px solid #d9d6cc;background:transparent;color:#1e1e1e;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.sh{background:rgba(255,255,255,.12);color:var(--ink)}
-.btn.y{background:var(--accent);color:#2a1f1a}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sh{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.2)}
+.btn.y{background:var(--accent);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:9px 6px;border-top:1px solid rgba(255,255,255,.1);vertical-align:top}
 td:first-child{font-weight:800;color:var(--accent);white-space:nowrap}
-.more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.t{animation:none}}
 </style></head>
 <body><main>
@@ -124,8 +120,8 @@ function gen(){const {p,other,who,team}=pool();const arr=[...p.sort(()=>Math.ran
   const out=document.getElementById('out');out.innerHTML='';
   pick.forEach((x,i)=>{const [lead,a,b]=x.map(s=>fill(s,who,team));const d=document.createElement('div');d.className='t';d.style.animationDelay=(i*90)+'ms';
     if(lead){const l=document.createElement('p');l.className='lead';l.textContent=lead;d.appendChild(l)}
-    const c=document.createElement('p');c.className='call';c.append(a+' ');const em=document.createElement('em');em.textContent=b;c.appendChild(em);d.appendChild(c);
-    const h=document.createElement('p');h.className='how';h.textContent='선창 "'+a+'" → 다 같이 "'+b+'"';d.appendChild(h);
+    const ca=document.createElement('p');ca.className='a';ca.textContent=a;const cb=document.createElement('p');cb.className='b';cb.textContent=b;d.append(ca,cb);
+    const h=document.createElement('p');h.className='how';h.textContent='내가 "'+a+'" 외치면 다 같이 "'+b+'"';d.appendChild(h);
     const cp=document.createElement('button');cp.type='button';cp.className='cp';cp.textContent='복사';cp.onclick=async()=>{try{await navigator.clipboard.writeText((lead?lead+'\n':'')+a+' / '+b);cp.textContent='복사했어!'}catch(e){}};d.appendChild(cp);
     out.appendChild(d)});
   document.getElementById('acts').hidden=false;window.__t=pick.map(x=>x.map(s=>fill(s,who,team)))}
