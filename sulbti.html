@@ -6,55 +6,86 @@
 <meta property="og:description" content="12문항으로 알아보는 16가지 술자리 유형. 너는 어떤 술친구야?">
 <meta property="og:image" content="https://sulta.kr/og.png">
 <meta property="og:url" content="https://sulta.kr/sulbti.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
 <style>
-:root{--bg:#10131c;--ink:#f3efe6;--soft:#aeb3c6;--accent:#7fd1ff;--y:#ffc857}
-body{background:radial-gradient(120% 60% at 50% 0%,#1d2a45 0%,#10131c 62%)}
-.back{color:var(--accent)}
-.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin:22px 0}
-.start{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--y);color:#2a1f1a;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
-.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
-.qn{color:var(--soft);font-size:14px;margin:0 0 6px}
-.q{font:800 21px/1.4 "Noto Sans KR",sans-serif;margin:0 0 16px}
-.opt{display:block;width:100%;text-align:left;min-height:56px;margin:0 0 10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:var(--ink);font:500 16px/1.45 "Noto Sans KR",sans-serif;cursor:pointer}
-.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none;background:rgba(127,209,255,.1)}
-.card p,.card span,.card h2{color:#2a1f1a}
-.card{background:linear-gradient(160deg,#fbf3df,#f3e3c0);color:#2a1f1a;border-radius:20px;padding:22px;animation:up .5s ease-out}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.card .code{color:#b8431c}.card .tag{color:#6a5a48}
-.code{font:900 14px "Noto Sans KR",sans-serif;letter-spacing:3px;color:#b8431c;margin:0}
-.name{font:900 28px/1.25 "Noto Sans KR",sans-serif;margin:6px 0 6px}
-.tag{margin:0 0 14px;color:#6a5a48}
-.axes{display:grid;gap:8px;margin:14px 0}
-.ax{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;font-size:12px;color:#6a5a48}
+:root{--bg:#121a33;--ink:#f2f0ea;--soft:#a3a9bb;--tent:#f26a1b;--soju:#2e9e5b;--paper:#faf8f2;--mk:#1e1e1e;--dim:#7d7f86}
+body{background:var(--bg)}
+main{padding-top:0}
+.back{display:inline-block;margin:18px 0 0;color:var(--soft);font-size:14px}
+.sign{margin:14px -20px 0;position:relative}
+.tent{height:16px;background:var(--tent);box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
+.tent+.sc{height:14px;background:radial-gradient(circle at 50% 0,var(--tent) 13px,transparent 13.5px) 0 0/28px 14px repeat-x}
+.board{padding:22px 20px 6px}
+.board .sub{margin:0;color:var(--tent);font-weight:700;font-size:14px}
+.board h1{font:400 76px/1 "Black Han Sans",sans-serif;margin:6px 0 10px;color:#fff;text-shadow:0 0 18px rgba(242,106,27,.55),0 0 2px rgba(255,190,140,.9);letter-spacing:1px}
+.board .lede{font-size:17px;color:var(--ink);margin:0}
+#app{margin:26px 0 30px}
+.intro p{color:var(--soft);margin:0 0 18px}
+.start{width:100%;min-height:58px;border:0;border-radius:12px;background:var(--soju);color:#fff;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 4px 0 #1f6e3f}
+.start:active{transform:translateY(2px);box-shadow:0 2px 0 #1f6e3f}
+.glasses{display:flex;gap:6px;margin:0 0 8px}
+.glasses i{flex:1;max-width:20px;height:22px;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);background:rgba(255,255,255,.14)}
+.glasses i.f{background:linear-gradient(rgba(255,255,255,.14) 22%,#d6f2e2 22%)}
+.qn{color:var(--soft);font-size:14px;margin:0 0 14px}
+.q{font:700 23px/1.45 "Noto Sans KR",sans-serif;margin:0 0 20px;color:#fff}
+.opt{display:block;width:100%;text-align:left;min-height:60px;margin:0 0 12px;padding:14px 18px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:transparent;color:var(--ink);font:500 17px/1.45 "Noto Sans KR",sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--tent)}
+.opt:focus-visible{outline:3px solid var(--tent);outline-offset:2px}
+.opt:active{background:rgba(242,106,27,.15)}
+.rcpt{--m:"Nanum Gothic Coding",ui-monospace,monospace;background:var(--paper);color:var(--mk);padding:26px 22px 34px;max-width:420px;margin:0 auto;font:15px/1.6 var(--m);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x;
+  animation:print .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.rcpt p{margin:0;color:var(--mk)}
+.rcpt .rh{text-align:center;font-weight:700}
+.rcpt .rs,.rcpt .who{color:var(--dim)!important}
+.rcpt .rs{text-align:center;font-size:13px}
+.rcpt hr{border:0;border-top:2px dashed #c9c6bd;margin:14px 0}
+.rcpt .who{color:var(--dim);font-size:13px}
+.rcpt .name{font:400 34px/1.2 "Black Han Sans",sans-serif;margin:4px 0 8px;color:var(--mk)}
+.rcpt .tag{font:15px/1.65 "Noto Sans KR",sans-serif;color:#45464b}
+.ax{display:grid;grid-template-columns:4.5em 1fr 4.5em;align-items:center;font-size:13px;margin:4px 0}
 .ax span:last-child{text-align:right}
-.ax .t{height:8px;border-radius:999px;background:#e5d6b6;position:relative}
-.ax .t b{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#b8431c;transform:translateX(-50%)}
-.kv{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:9px 0;border-top:1px solid #e2d3b2;font-size:15px}
-.kv b{color:#7a6a58;font-weight:500}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.p{background:#2a1f1a;color:#fbf3df}.btn.s{background:rgba(42,31,26,.1);color:#2a1f1a}
-.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
-.types a{display:block;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.08)}
-.types a small{display:block;color:var(--soft);letter-spacing:2px;font-size:11px}
+.ax .t{display:flex;justify-content:center;gap:5px}
+.ax .t b{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mk)}
+.ax .t b.on{background:var(--tent);border-color:var(--tent)}
+.li{display:flex;gap:6px;align-items:baseline;margin:6px 0}
+.li b{font-weight:400;color:var(--dim);white-space:nowrap}
+.li i{flex:1;border-bottom:2px dotted #c9c6bd;transform:translateY(-4px);min-width:12px}
+.li span{font-weight:700;text-align:right}
+.tip{font:14px/1.6 "Noto Sans KR",sans-serif;color:#45464b}
+.bc{height:46px;margin:16px auto 4px;max-width:240px}
+.bcn{text-align:center;letter-spacing:6px;font-weight:700}
+.acts{display:flex;flex-direction:column;gap:10px;margin:22px auto 0;max-width:420px}
+.btn{min-height:52px;padding:0 18px;border-radius:12px;border:0;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.p{background:var(--tent);color:#fff}.btn.g{background:var(--soju);color:#fff}.btn.s{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.2)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.friend{text-align:center;color:var(--soft);margin:14px 0 0}
+.menu{list-style:none;padding:0;margin:10px 0 0;columns:2;column-gap:28px}
+.menu li{break-inside:avoid}
+.menu a{display:flex;gap:6px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;font-size:15px}
+.menu a i{flex:1;border-bottom:2px dotted rgba(255,255,255,.18);transform:translateY(-4px);min-width:8px}
+.menu a small{font:13px "Nanum Gothic Coding",monospace;color:var(--tent)}
+.menu a:hover span{color:var(--tent)}
+@media (max-width:520px){.menu{columns:1}}
 .more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
-@media (prefers-reduced-motion:reduce){.card{animation:none}}
+@media (prefers-reduced-motion:reduce){.rcpt{animation:none}}
 </style></head>
 <body><main>
 <a class="back" href="./">← 술타로 돌아가기</a>
-<h1>술BTI</h1>
-<p class="lede">12개 질문으로 알아보는 나의 술자리 유형. 정답은 없어, 그냥 끌리는 쪽으로.</p>
+<header class="sign"><div class="tent"></div><div class="sc"></div>
+  <div class="board"><p class="sub">온라인 술타 포장마차</p><h1>술BTI</h1><p class="lede">나는 술자리에서 어떤 사람일까</p></div>
+</header>
 
-<section class="panel" id="app" aria-live="polite">
-  <p>분위기를 띄우는 쪽일까, 들어주는 쪽일까. 1차에서 끝내는 편일까, 흘러가는 대로 가는 편일까. 술자리에서의 나를 16가지 유형으로 알려 줄게. 술을 안 마시는 사람도 할 수 있어.</p>
-  <button class="start" id="start" type="button">테스트 시작 (1분)</button>
+<section id="app" aria-live="polite">
+  <div class="intro"><p>12개 질문에 끌리는 쪽만 고르면 16가지 유형 중 내 술자리 성향이 나와. 정답은 없고, 술을 안 마셔도 할 수 있어.</p>
+  <button class="start" id="start" type="button">12문항 시작하기</button></div>
 </section>
 
-<h2>16가지 술BTI 유형</h2>
-<div class="types" id="types"></div>
+<h2>오늘의 메뉴, 16가지 손님</h2>
+<ul class="menu" id="types"></ul>
 
 <h2>네 가지 축은 이런 뜻이에요</h2>
 <p><b>M / L</b>은 술자리에서의 역할이에요. M은 분위기를 이끄는 메이커, L은 이야기를 들어주는 리스너예요. <b>P / F</b>는 술자리를 대하는 방식이에요. P는 미리 정한 만큼 즐기고 들어가는 계획형, F는 분위기 따라 흘러가는 자유형이에요. <b>K / B</b>는 취향이에요. K는 국물과 소주의 깊은 맛, B는 바삭한 안주와 시원한 맥주의 청량함을 좋아해요. <b>W / A</b>는 좋아하는 공간이에요. W는 왁자지껄한 곳, A는 아늑하고 조용한 곳을 좋아해요.</p>
@@ -99,37 +130,43 @@ const ANJU={K:['어묵탕','닭발','오돌뼈','김치찌개','두부김치'],B
 const TIP={P:'정해 둔 만큼만 즐기는 당신, 내일의 당신이 고마워해요.',F:'흘러가는 대로도 좋지만 한 잔에 물 한 잔은 꼭 챙기기.'};
 const PLACE={KW:['포장마차','tent'],BW:['한강','river'],KA:['혼술','alone'],BA:['옥상','roof']};
 const $=id=>document.getElementById(id),app=$('app');
-function typesList(){const el=$('types');el.innerHTML='';Object.entries(TY).forEach(([c,[n]])=>{const a=document.createElement('a');a.href='?r='+c;const s=document.createElement('small');s.textContent=c;a.append(s,n);el.appendChild(a)})}
+function typesList(){const el=$('types');el.innerHTML='';Object.entries(TY).forEach(([c,[n]])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='?r='+c;const sp=document.createElement('span');sp.textContent=n;const s=document.createElement('small');s.textContent=c;a.append(sp,document.createElement('i'),s);li.appendChild(a);el.appendChild(li)})}
 typesList();
 let i=0,score={};
 function start(){i=0;score={M:0,L:0,P:0,F:0,K:0,B:0,W:0,A:0};ask()}
-function ask(){const [ax,q,opts]=Q[i];app.innerHTML='';const bar=document.createElement('div');bar.className='bar';const bi=document.createElement('i');bi.style.width=(i/Q.length*100)+'%';bar.appendChild(bi);
-  const qn=document.createElement('p');qn.className='qn';qn.textContent='Q'+(i+1)+' / '+Q.length;const qq=document.createElement('p');qq.className='q';qq.textContent=q;app.append(bar,qn,qq);
+function ask(){const [ax,q,opts]=Q[i];app.innerHTML='';const gl=document.createElement('div');gl.className='glasses';gl.setAttribute('aria-hidden','true');for(let k=0;k<Q.length;k++){const g=document.createElement('i');if(k<i)g.className='f';gl.appendChild(g)}
+  const qn=document.createElement('p');qn.className='qn';qn.textContent=Q.length+'잔 중 '+(i+1)+'잔째';const qq=document.createElement('p');qq.className='q';qq.textContent=q;app.append(gl,qn,qq);
   const pair=AX.find(a=>a[0]===ax);opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>{score[pair[k]]++;i++;if(i<Q.length)ask();else finish()};app.appendChild(b)});
   const first=app.querySelector('.opt');if(first&&i>0)first.focus({preventScroll:true})}
 function codeOf(s){return AX.map(([a,b])=>s[a]>=s[b]?a:b).join('')}
 function finish(){const c=codeOf(score);try{localStorage.setItem('sulta-bti',c)}catch(e){}history.replaceState(null,'','?r='+c);result(c,true)}
 function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
   const mate=(c[0]==='M'?'L':'M')+c.slice(1);const pl=PLACE[kb+wa];const an=ANJU[kb][c.charCodeAt(0)%5];
-  app.innerHTML='';const d=document.createElement('div');d.className='card';
-  const html=[];
-  const p=(cls,txt,tag='p')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;d.appendChild(e);return e};
-  p('code',c);p('name',name,'h2');p('tag',desc);
-  const axes=document.createElement('div');axes.className='axes';
-  AX.forEach(([a,b,na,nb])=>{const r=document.createElement('div');r.className='ax';const l=document.createElement('span');l.textContent=na;const t=document.createElement('div');t.className='t';const dot=document.createElement('b');
-    let pos;if(mine&&score[a]+score[b]>0){pos=score[b]/(score[a]+score[b])*100}else{pos=c.includes(a)?22:78}dot.style.left=Math.min(92,Math.max(8,pos))+'%';t.appendChild(dot);const rr=document.createElement('span');rr.textContent=nb;r.append(l,t,rr);axes.appendChild(r)});
-  d.appendChild(axes);
-  [['찰떡 술친구',TY[mate][0]+' ('+mate+')'],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주 한 잔'],['추천 안주',an],['딱 맞는 장소',pl[0]],['한 줄 조언',TIP[pf]]].forEach(([k,v])=>{const r=document.createElement('div');r.className='kv';const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;r.append(b,s);d.appendChild(r)});
+  app.innerHTML='';const d=document.createElement('div');d.className='rcpt';
+  const p=(cls,txt,tag='p')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;d.appendChild(e);return e};const hr=()=>d.appendChild(document.createElement('hr'));
+  p('rh','온라인 술타 포장마차');p('rs','손님 성향 주문서 · sulta.kr');hr();
+  p('who','오늘의 손님');p('name',name,'h2');p('tag',desc);hr();
+  AX.forEach(([a,b,na,nb])=>{const r=document.createElement('div');r.className='ax';const l=document.createElement('span');l.textContent=na;const t=document.createElement('div');t.className='t';
+    let pos;if(mine&&score[a]+score[b]>0){pos=score[b]/(score[a]+score[b])}else{pos=c.includes(a)?.15:.85}const on=Math.min(4,Math.round(pos*4));
+    for(let k=0;k<5;k++){const dot=document.createElement('b');if(k===on)dot.className='on';t.appendChild(dot)}
+    t.setAttribute('aria-label',(pos<.5?na:nb)+' 쪽');const rr=document.createElement('span');rr.textContent=nb;r.append(l,t,rr);d.appendChild(r)});
+  hr();
+  [['찰떡 술친구',TY[mate][0]],['어울리는 술',kb==='K'?'소주 한 잔':'시원한 맥주'],['추천 안주',an],['딱 맞는 장소',pl[0]]].forEach(([k,v])=>{const r=document.createElement('div');r.className='li';const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;r.append(b,document.createElement('i'),s);d.appendChild(r)});
+  hr();p('tip','※ '+TIP[pf]);
+  const bc=document.createElementNS('http://www.w3.org/2000/svg','svg');bc.setAttribute('class','bc');bc.setAttribute('viewBox','0 0 120 30');bc.setAttribute('preserveAspectRatio','none');bc.setAttribute('aria-hidden','true');
+  {let x=0,seed=0;for(const ch of c+name)seed=(seed*31+ch.charCodeAt(0))%9973;while(x<118){seed=(seed*57+13)%9973;const w=1+seed%3;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',x);r.setAttribute('y',0);r.setAttribute('width',w);r.setAttribute('height',30);r.setAttribute('fill','#1e1e1e');bc.appendChild(r);x+=w+1+(seed>>3)%3}}
+  d.appendChild(bc);p('bcn',c);
+  app.appendChild(d);
   const acts=document.createElement('div');acts.className='acts';
-  const go=document.createElement('a');go.className='btn p';go.href='./?room='+pl[1]+'&drink='+(kb==='K'?'soju':'beer');go.textContent=pl[0]+'에서 짠 하러 가기';
-  const sh=document.createElement('button');sh.type='button';sh.className='btn s';sh.textContent=mine?'링크 공유하기':'나도 테스트하기';
+  const go=document.createElement('a');go.className='btn g';go.href='./?room='+pl[1]+'&drink='+(kb==='K'?'soju':'beer');go.textContent=pl[0]+'에서 짠 하러 가기';
+  const sh=document.createElement('button');sh.type='button';sh.className=mine?'btn s':'btn p';sh.textContent=mine?'링크 공유하기':'나도 테스트하기';
   sh.onclick=async()=>{if(!mine){start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/sulbti.html?r='+c;
     try{if(navigator.share){await navigator.share({title:'술BTI',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sh.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};
-  acts.append(go,sh);
+  if(mine)acts.append(go,sh);else acts.append(sh,go);
   if(mine){const st=document.createElement('button');st.type='button';st.className='btn p';st.textContent='📸 이미지로 공유 (스토리·DM)';let sf=null;const ready=story(c,name,desc,mate,an,pl,kb).then(f=>sf=f);st.onclick=()=>{if(sf)shareStory(sf,'술BTI');else{st.textContent='이미지 만드는 중…';ready.then(()=>{st.textContent='📸 이미지로 공유 (스토리·DM)';storyOverlay(sf)})}};acts.insertBefore(st,go)}
   if(mine){const re=document.createElement('button');re.type='button';re.className='btn s';re.textContent='다시 하기';re.onclick=start;acts.appendChild(re)}
-  d.appendChild(acts);app.appendChild(d);
-  if(!mine){const n=document.createElement('p');n.style.marginTop='14px';n.textContent='친구가 보낸 결과야. 너도 해 보고 찰떡인지 확인해 봐!';app.appendChild(n)}
+  app.appendChild(acts);
+  if(!mine){const n=document.createElement('p');n.className='friend';n.textContent='친구가 보낸 결과야. 너도 해 보고 찰떡인지 확인해 봐!';app.appendChild(n)}
   app.scrollIntoView({behavior:'smooth',block:'start'})}
 function story(c,name,desc,mate,an,pl,kb){return new Promise(res=>{
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
