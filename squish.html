@@ -32,7 +32,7 @@ body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
 .more{border-top-color:rgba(255,255,255,.12)}.more a{color:var(--soft)}
 </style></head>
 <body><main>
-<a class="back" href="./">← 술타로 돌아가기</a>
+<a class="back" href="./">술타로 돌아가기</a>
 <h1>스트레스 슬랑이</h1>
 <p class="lede">오늘 짜증 난 걸 슬랑이에 붙이고 마음껏 찰싹. 때릴수록 홀쭉해져요.</p>
 
@@ -43,12 +43,12 @@ body{background:radial-gradient(120% 60% at 50% 0%,#33224f 0%,#171226 62%)}
   <canvas id="cv" aria-label="탭하면 찰싹, 잡아당기면 쭉 늘어나는 슬랑이"></canvas>
   <div class="hud"><span id="cnt">0대</span><span class="hp" id="hp">말랑 100%</span></div>
   <div class="msg" id="msg">탭해서 찰싹! 잡아당겨서 쭉~</div>
-  <button class="btn p again" id="againBtn" type="button" hidden>🔄 새 슬랑이 부르기</button>
+  <button class="btn p again" id="againBtn" type="button" hidden>새 슬랑이 부르기</button>
 </div>
 <div class="acts">
-  <button class="btn p" id="storyBtn" type="button">📸 이미지로 공유 (스토리·DM)</button>
-  <button class="btn s" id="newBtn" type="button">🔄 새 슬랑이</button>
-  <button class="btn s" id="sndBtn" type="button" aria-pressed="true">🔊 소리 켬</button>
+  <button class="btn p" id="storyBtn" type="button">이미지로 공유하기 (스토리, DM)</button>
+  <button class="btn s" id="newBtn" type="button">새 슬랑이</button>
+  <button class="btn s" id="sndBtn" type="button" aria-pressed="true">소리 끄기</button>
   <a class="btn s" href="./">짠 하러 가기</a>
 </div>
 
@@ -94,7 +94,7 @@ function slap(power){if(!sound)return;const a=ctx();if(!a)return;const t=a.curre
   const o=a.createOscillator(),og=a.createGain();o.type='sine';const base=260+thin()*220;o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*0.45,t+0.22);og.gain.setValueAtTime(0.35,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.25);o.connect(og).connect(a.destination);o.start(t);o.stop(t+0.26)}
 function boing(){if(!sound)return;const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(520,t+0.12);o.frequency.exponentialRampToValueAtTime(240,t+0.3);g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.32);o.connect(g).connect(a.destination);o.start(t);o.stop(t+0.33)}
 function flat(){if(!sound)return;const a=ctx();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(60,t+0.7);g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.75);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+0.76)}
-$('sndBtn').onclick=()=>{sound=!sound;$('sndBtn').textContent=sound?'🔊 소리 켬':'🔇 소리 끔';$('sndBtn').setAttribute('aria-pressed',sound)};
+$('sndBtn').onclick=()=>{sound=!sound;$('sndBtn').textContent=sound?'소리 끄기':'소리 켜기';$('sndBtn').setAttribute('aria-pressed',sound)};
 
 // sparks & text pops
 const pops=[];
@@ -106,7 +106,7 @@ function hit(px,py,power){if(done)return;ctx();
   hits++;Rt=R0*(1-0.6*thin());
   pops.push({x:px,y:py,t:0,s:LINES[Math.floor(Math.random()*LINES.length)]});
   slap(power);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-  const th=thin();if(th>=1){done=true;flat();setTimeout(()=>{if(done)$('againBtn').hidden=false},900);msg('"'+word+'" 납작해졌다! 오늘 스트레스 처리 완료 🎉');vsy-=1.4;vsx+=1.2}
+  const th=thin();if(th>=1){done=true;flat();setTimeout(()=>{if(done)$('againBtn').hidden=false},900);msg('"'+word+'" 납작해졌다! 오늘 스트레스 처리 완료!');vsy-=1.4;vsx+=1.2}
   else if(hits%15===0){const T=['슬슬 홀쭉해지는 중…','"'+word+'" 많이 약해졌다','조금만 더!','거의 다 왔어!','이제 거의 납작'];msg(T[Math.min(T.length-1,Math.floor(th*T.length))])}
   upd()}
 
