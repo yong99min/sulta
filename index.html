@@ -640,7 +640,7 @@ html,body{overflow-x:clip}
 
       <!-- my glass -->
       <g id="glassG" transform="translate(258 352)">
-        <g clip-path="url(#glassIn)"><g id="lvl"><rect id="glassLiquid" x="-60" y="-24" width="120" height="0" fill="var(--liquid)" opacity=".6"/><rect id="foam" x="-60" y="-24" width="120" height="0" fill="#fffaf0" opacity=".92"/></g><g id="fizz" fill="#fff" opacity="0"><circle r="1.6"/><circle r="1.2"/><circle r="2"/><circle r="1.4"/><circle r="1.1"/><circle r="1.8"/><circle r="1.3"/><circle r="1.5"/><circle r="1.2"/><circle r="1.7"/></g></g>
+        <g clip-path="url(#glassIn)"><g id="lvl"><path id="glassLiquid" d="" fill="var(--liquid)" opacity=".6"/><path id="foam" d="" fill="#fffaf0" opacity=".92"/></g><g id="fizz" fill="#fff" opacity="0"><circle r="1.6"/><circle r="1.2"/><circle r="2"/><circle r="1.4"/><circle r="1.1"/><circle r="1.8"/><circle r="1.3"/><circle r="1.5"/><circle r="1.2"/><circle r="1.7"/></g></g>
         <image class="glassImg" href="img/glass.png" x="-31" y="-77" width="62" height="81"/>
         <g id="foamUp" opacity="0" fill="#fffaf0"><ellipse cx="0" cy="-104" rx="29" ry="7"/><ellipse cx="-12" cy="-109" rx="10" ry="6"/><ellipse cx="6" cy="-111" rx="12" ry="7"/><ellipse cx="19" cy="-108" rx="8" ry="5"/><path d="M27 -104 Q31 -96 29 -88 Q26 -94 24 -102 Z"/><path d="M-27 -104 Q-30 -98 -28 -92 Q-25 -97 -24 -102 Z"/></g>
         <g id="spoon" opacity="0"><path d="M-2 -190 L2 -190 L2 -112 L-2 -112 Z" fill="#cfd4da" stroke="#8d949c" stroke-width=".8"/><ellipse cx="0" cy="-104" rx="7" ry="10" fill="#dfe3e8" stroke="#8d949c" stroke-width="1"/></g>
@@ -721,7 +721,7 @@ function applyLook(){
   $('labelText').textContent=d.lt;$('labelText').setAttribute('font-size',d.lt.length>2?11:15);const bi=$('bottleImg'),cp=$('cap');bi.setAttribute('href','img/'+d.img+'.png');const BH=d.h||200;bi.setAttribute('width',d.w);bi.setAttribute('x',-d.w/2);bi.setAttribute('height',BH);bi.setAttribute('y',-BH);bi.style.filter=d.tint||'';cp.setAttribute('href','img/'+d.img+'-cap.png');cp.setAttribute('width',d.w);cp.setAttribute('x',-d.w/2);cp.setAttribute('height',d.capH);cp.setAttribute('y',-BH);cp.style.filter=d.tint||'';$('labelText').setAttribute('y',d.labelY);{const src='sounds/'+(d.id==='soju'?'pour':'pour-beer')+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;}{const G=GL[d.glass||'shot'];document.querySelectorAll('.glassImg').forEach(g=>{g.setAttribute('href',G.img);g.setAttribute('y',G.y);g.setAttribute('height',G.h)});$('glassInPath').setAttribute('d',G.clip);$('otherLiquid').setAttribute('y',G.other[0]);$('otherLiquid').setAttribute('height',G.other[1]);}$('labelText').nextElementSibling.setAttribute('y',d.labelY+11);
 }
 function draw(){
-  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;$('glassLiquid').setAttribute('y',G.bot-h);$('glassLiquid').setAttribute('height',h);const fh=G.foam&&S.drink==='beer'&&S.fill>.05?Math.min(S.mix===2?26:22,h*(S.mix===2?.32:.27)):0;$('glassLiquid').setAttribute('fill',S.mix>0?'#f6d77e':'var(--liquid)');$('foam').setAttribute('y',G.bot-h);$('foam').setAttribute('height',fh);
+  const G=GL[(DRINKS.find(x=>x.id===S.drink)||{}).glass||'shot'];const h=(G.bot-G.top)*S.fill;LQ.top=G.bot-h;LQ.bot=G.bot;LQ.h=h;const fh=G.foam&&S.drink==='beer'&&S.fill>.05?Math.min(S.mix===2?26:22,h*(S.mix===2?.32:.27)):0;$('glassLiquid').setAttribute('fill',S.mix>0?'#f6d77e':'var(--liquid)');LQ.fh=fh;renderLiquid();
   const bh=110*(S.left/PER_BOTTLE);$('bottleLiquid').setAttribute('y',-bh);$('bottleLiquid').setAttribute('height',bh+2);
   $('cheers').textContent=S.cheers;
   const full=S.fill>=.85;
@@ -776,10 +776,20 @@ function openCap(){
   setTimeout(()=>popText(d.open==='twist'?'딸깍!':'뻥!'),d.open==='twist'?520:120);
   try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}
 }
+const LQ={top:0,bot:0,h:0,fh:0,amp:0,ph:0,run:false};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function waveY(x){return LQ.top+(LQ.h>1?LQ.amp*Math.sin(x*.16+LQ.ph)+LQ.amp*.45*Math.sin(x*.31-LQ.ph*1.7):0)}
+function renderLiquid(){if(LQ.h<=0){$('glassLiquid').setAttribute('d','');$('foam').setAttribute('d','');return}
+  let top='',ft='';for(let x=-60;x<=60;x+=6){const y=Math.min(LQ.bot,waveY(x));top+=(x===-60?'M':'L')+x+' '+y.toFixed(2)+' ';ft+=(x===-60?'M':'L')+x+' '+(Math.min(LQ.bot,y)).toFixed(2)+' '}
+  $('glassLiquid').setAttribute('d',top+'L60 '+LQ.bot+' L-60 '+LQ.bot+' Z');
+  if(LQ.fh>0){let back='';for(let x=60;x>=-60;x-=6){back+='L'+x+' '+Math.min(LQ.bot,waveY(x)+LQ.fh).toFixed(2)+' '}$('foam').setAttribute('d',ft+back+'Z')}else $('foam').setAttribute('d','')}
+function slosh(a){if(RM)return;LQ.amp=Math.max(LQ.amp,a);if(!LQ.run){LQ.run=true;let t0=performance.now();const f=t=>{const dt=Math.min(50,t-t0);t0=t;LQ.ph+=dt*.012;
+    if(S.pouring)LQ.amp=Math.max(LQ.amp,1.6);else LQ.amp*=Math.pow(.993,dt);renderLiquid();
+    if(LQ.amp>.05||S.pouring)requestAnimationFrame(f);else{LQ.amp=0;LQ.run=false;renderLiquid()}};requestAnimationFrame(f)}}
 function startPour(){
   if(!S.opened){if(S.left>0&&!S.cheered)openCap();return}
   if(S.pouring||S.left<=0||S.fill>=1||S.cheered||mixing||S.mix===1)return;
-  S.pouring=true;last=0;$('bottleG').classList.add('pour');
+  S.pouring=true;last=0;slosh(1.6);$('bottleG').classList.add('pour');
   setTimeout(()=>{if(S.pouring){$('stream').classList.add('on');try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}raf=requestAnimationFrame(tick)}},380);
   draw();
 }
@@ -821,7 +831,7 @@ $('cheerBtn').onclick=()=>{
   tween(o,[{at:0,x:420,y:170,r:0,o:0},{at:.45,x:276,y:238,r:14,o:1},{at:.65,x:276,y:238,r:14,o:1},{at:1,x:420,y:170,r:0,o:0}],1200);
   const TOASTS=['짠!','짠!','위하여!','지화자!','오늘도 버텼다!','건강하자!','퇴근 축하해!','우리 행복하자!','내일은 내일의 해가!','고생했어 오늘도!'];
   setTimeout(()=>{popText(TOASTS[Math.floor(Math.random()*TOASTS.length)]);play('clink');try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}},540);
-  window.dispatchEvent(new CustomEvent('sulta:cheer'));
+  window.dispatchEvent(new CustomEvent('sulta:cheer'));slosh(3.2);
 };
 function drink(){
   if(!(S.fill>=.85&&S.cheered))return;
@@ -844,12 +854,12 @@ function somaek(){
     const sh=$('shotG');
     tween(sh,[{at:0,x:330,y:180,r:0,o:0},{at:.25,x:286,y:228,r:0,o:1},{at:.55,x:276,y:236,r:-115,o:1},{at:.8,x:276,y:236,r:-115,o:1},{at:1,x:330,y:180,r:0,o:0}],1500);
     setTimeout(()=>{try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);S.fill=Math.min(.9,f0+.14*k);draw();if(k<1)requestAnimationFrame(st);else{try{pourSnd.pause()}catch(e){}}};requestAnimationFrame(st)},780);
-    setTimeout(()=>{S.mix=1;mixing='';popText('소주 퐁당!');draw()},1550);
+    setTimeout(()=>{S.mix=1;mixing='';popText('소주 퐁당!');slosh(2.5);draw()},1550);
   }else if(S.mix===1){mixing='빡!';draw();
     const sp=$('spoon'),fu=$('foamUp');
     sp.setAttribute('opacity',1);
     sp.animate([{transform:'translate(0,-40px) rotate(-8deg)'},{transform:'translate(0,-46px) rotate(-8deg)',offset:.35},{transform:'translate(0,6px) rotate(0deg)',offset:.5},{transform:'translate(0,0) rotate(2deg)',offset:.6},{transform:'translate(0,-30px) rotate(10deg)',opacity:1,offset:.85},{transform:'translate(10px,-80px) rotate(20deg)',opacity:0}],{duration:1300,easing:'ease-in-out'}).onfinish=()=>sp.setAttribute('opacity',0);
-    setTimeout(()=>{play('clink',1);popText('빡!');try{navigator.vibrate&&navigator.vibrate([30,30,60])}catch(e){}
+    setTimeout(()=>{play('clink',1);popText('빡!');slosh(4);try{navigator.vibrate&&navigator.vibrate([30,30,60])}catch(e){}
       S.mix=2;S.fill=Math.max(S.fill,.9);draw();
       fu.setAttribute('opacity',1);fu.animate([{transform:'translateY(10px) scaleY(.3)',opacity:.6},{transform:'translateY(-3px) scale(1.12,1.25)',opacity:1,offset:.22},{transform:'translateY(0) scale(1.05,1.1)',opacity:1,offset:.55},{transform:'translateY(4px) scaleY(.6)',opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>{fu.setAttribute('opacity',0);mixing='';popText('소맥 완성!');draw()}},650);
   }
