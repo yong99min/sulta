@@ -190,6 +190,12 @@ async function start() {
     rest(`cheers/${room}`, 'POST', { uid, nick, ts: TS });
     rest(`stats/${dayKey()}`, 'PUT', { '.sv': { increment: 1 } }).then(pushTotal).catch(() => {});
   });
+  // 9시 다 같이 짠: 9시~9시 2분에 처음 든 잔만 한 번 센다 (stats/날짜n9)
+  const nineKey = () => `stats/${dayKey()}n9`;
+  const pushNine = n => window.dispatchEvent(new CustomEvent('sulta:nine', { detail: n || 0 }));
+  window.addEventListener('sulta:nineCheer', () => { rest(nineKey(), 'PUT', { '.sv': { increment: 1 } }).then(pushNine).catch(() => {}); });
+  const pollNine = () => { const ph = window.ninePhase ? window.ninePhase()[0] : 'before'; if (ph !== 'before' && !document.hidden) rest(nineKey(), 'GET').then(pushNine).catch(() => {}); };
+  pollNine(); setInterval(() => { const ph = window.ninePhase ? window.ninePhase()[0] : 'before'; if (ph === 'live' || Math.random() < .1) pollNine(); }, 8000);
   // 장소를 바꿔도 공개 채팅방은 그대로
   window.addEventListener('sulta:friend', e => enter(e.detail ? 'f_' + e.detail : 'all'));
   form.querySelector('button').disabled = false;

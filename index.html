@@ -116,6 +116,14 @@ body{background:#0b0b0f}
 #scene{display:none}
 .credit{font-size:11px;color:rgba(255,255,255,.62);text-align:center;margin:0 0 4px}
 
+.nine{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:10px 14px;border-radius:12px;background:rgba(18,26,51,.72);border:1.5px solid rgba(242,106,27,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nine .nt{font-weight:700;font-size:15px;color:#f2f0ea;font-variant-numeric:tabular-nums}
+.nine .nt b{color:#f26a1b}
+.nine .nal{flex:none;font-size:13px;color:#a9afc0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.nine.live{background:#f26a1b;border-color:#f26a1b;animation:ninepulse 1.2s ease-in-out infinite}
+.nine.live .nt,.nine.live .nt b{color:#fff}.nine.live .nal{display:none}
+@keyframes ninepulse{50%{box-shadow:0 0 0 6px rgba(242,106,27,.28)}}
+@media (prefers-reduced-motion:reduce){.nine.live{animation:none}}
 ::selection{background:rgba(242,106,27,.85);color:#fff}
 html,body{overflow-x:clip}
 :focus-visible{outline:3px solid #f26a1b;outline-offset:3px}
@@ -137,6 +145,7 @@ html,body{overflow-x:clip}
     <div class="hright"><div class="count"><b id="cheers">0</b>오늘 짠</div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
   </header>
 
+  <div class="nine" id="nine" aria-live="polite"><span class="nt" id="nineText">오늘 밤 9시, 다 같이 짠</span><a class="nal" id="nineCal" href="#" download="sulta-9pm.ics">매일 9시 알림</a></div>
   <div class="row" id="rooms" role="group" aria-label="장소"></div>
   <div class="row drinks" id="drinks" role="group" aria-label="마실 것"></div>
 
@@ -890,7 +899,25 @@ $('shareTop').onclick=invite;
 $('shareBtn').onclick=invite;
 showFriend();
 if(friend) setTimeout(()=>toast('친구 방이야. 여기 채팅은 우리끼리만 보여'),600);
-let ONLINE=0,TOTAL=0;
+let ONLINE=0,TOTAL=0,NINE=0;
+const KST=()=>new Date(Date.now()+9*3600e3);
+const NINE_TEST=new URLSearchParams(location.search).get('nine');
+function ninePhase(){if(NINE_TEST==='now')return['live',0];if(NINE_TEST==='after')return['after',0];
+  const d=KST(),sec=d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds(),T=21*3600;
+  if(sec<T)return['before',T-sec];if(sec<T+120)return['live',T+120-sec];return['after',0]}
+window.ninePhase=ninePhase;
+let nineDone=false;try{nineDone=localStorage.getItem('sulta-n9')===KST().toISOString().slice(0,10)}catch(e){}
+function nineTick(){const [ph,left]=ninePhase(),el=$('nine'),t=$('nineText');el.classList.toggle('live',ph==='live');
+  if(ph==='before'){const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s2=left%60;
+    t.innerHTML='오늘 밤 9시 다 같이 짠까지 <b>'+(h>0?h+'시간 '+m+'분':m+'분 '+String(s2).padStart(2,'0')+'초')+'</b>'}
+  else if(ph==='live'){t.textContent=nineDone?('짠 완료! 지금 '+Math.max(NINE,1).toLocaleString()+'명이 같이 들었어'):('지금 다 같이 짠! 잔 들어'+(NINE>0?' · '+NINE.toLocaleString()+'명 참여 중':''))}
+  else{t.innerHTML=NINE>0?'오늘 밤 9시엔 <b>'+NINE.toLocaleString()+'명</b>이 같이 짠했어. 내일 9시에 또 만나':'내일 밤 9시, 다 같이 짠'}}
+setInterval(nineTick,1000);nineTick();
+window.addEventListener('sulta:nine',e=>{const v=Number(e.detail)||0;if(v>=NINE){NINE=v;nineTick()}});
+window.addEventListener('sulta:cheer',()=>{if(ninePhase()[0]==='live'&&!nineDone){nineDone=true;try{localStorage.setItem('sulta-n9',KST().toISOString().slice(0,10))}catch(e){}
+  NINE=Math.max(NINE,0)+1;setTimeout(()=>popText('9시 짠!'),350);try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){}window.dispatchEvent(new CustomEvent('sulta:nineCheer'));nineTick()}});
+(function(){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sulta.kr//9pm//KO','BEGIN:VEVENT','UID:sulta-9pm@sulta.kr','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Seoul:20261206T210000','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:온라인 술타 9시 다 같이 짠','DESCRIPTION:https://sulta.kr','URL:https://sulta.kr','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:5분 뒤 다 같이 짠','TRIGGER:-PT5M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('nineCal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)})();
 function subLine(){const p=[];if(TOTAL>0)p.push('오늘 다 같이 짠 '+TOTAL.toLocaleString()+'번');if(ONLINE>1)p.push('지금 '+ONLINE+'명');$('sub').textContent=p.length?p.join(', '):'못 마셔도 짠은 같이';}
 const SEEN=new Set(),FQ=[];let fbLive=0;
 const BAD=/(https?:|www\.|\.com|\.kr|\.net|discord|텔레|tele|오픈채팅|카톡\s*아이디|시발|씨발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|좃|개새|새끼|ㅅㄲ|썅|니애미|느금|꺼져|섹스|야동|토토|바카라|도박)/i;
@@ -905,6 +932,6 @@ window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textConten
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();bgmUI();$('bgmBtn').onclick=e=>{e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem('sulta-bgm',bgmOn?'on':'off')}catch(_){};if(bgmOn)bgm.play().catch(()=>{});else bgm.pause();bgmUI()};
 }
 </script>
-<script type="module" src="chat.js?v=9"></script>
+<script type="module" src="chat.js?v=10"></script>
 </body>
 </html>
