@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>술BTI — 나의 술자리 성향 테스트 | 온라인 술타</title>
-<meta name="description" content="12개 질문으로 알아보는 나의 술자리 유형. 분위기 메이커인지 리스너인지, 포장마차파인지 옥상파인지 16가지 술BTI로 확인해 보세요.">
+<title>술BTI 테스트 — 로그인 없이 1분, 나의 술자리 성향 | 온라인 술타</title>
+<meta name="description" content="로그인 없이 1분, 무료 술BTI 테스트. 12개 질문으로 알아보는 나의 술자리 유형과 친구와의 술 궁합. 분위기 메이커인지 리스너인지, 포장마차파인지 옥상파인지 16가지 술BTI로 확인해 보세요.">
 <meta property="og:title" content="술BTI — 나의 술자리 성향 테스트">
-<meta property="og:description" content="12문항으로 알아보는 16가지 술자리 유형. 너는 어떤 술친구야?">
+<meta property="og:description" content="로그인 없이 1분. 16가지 술자리 유형과 친구와의 술 궁합까지. 너는 어떤 술친구야?">
 <meta property="og:image" content="https://sulta.kr/og.png">
 <meta property="og:url" content="https://sulta.kr/sulbti.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
@@ -62,6 +62,12 @@ main{padding-top:0}
 .btn{min-height:52px;padding:0 18px;border-radius:12px;border:0;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
 .btn.p{background:var(--tent);color:#fff}.btn.g{background:var(--soju);color:#fff}.btn.s{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.2)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.match{max-width:420px;margin:0 auto 18px;padding:20px 22px;border:2px solid var(--tent);border-radius:12px;text-align:center}
+.match .mh{margin:0;color:var(--soft);font-size:15px}
+.match .ms{margin:4px 0 2px;font:400 64px/1.1 "Black Han Sans",sans-serif;color:var(--tent)}
+.match .mt{margin:0 0 10px;font-weight:700;font-size:18px;color:#fff}
+.match .mp{margin:0;color:var(--ink);font-size:15px}
+.match .btn{margin-top:14px;width:100%}
 .friend{text-align:center;color:var(--soft);margin:14px 0 0}
 .menu{list-style:none;padding:0;margin:10px 0 0;columns:2;column-gap:28px}
 .menu li{break-inside:avoid}
@@ -80,7 +86,7 @@ main{padding-top:0}
 </header>
 
 <section id="app" aria-live="polite">
-  <div class="intro"><p>12개 질문에 끌리는 쪽만 고르면 16가지 유형 중 내 술자리 성향이 나와. 정답은 없고, 술을 안 마셔도 할 수 있어.</p>
+  <div class="intro"><p>로그인 없이 1분이면 끝나. 12개 질문에 끌리는 쪽만 고르면 16가지 유형 중 내 술자리 성향이 나와. 친구 결과 링크로 들어와서 하면 둘의 술 궁합도 나와. 술을 안 마셔도 할 수 있어.</p>
   <button class="start" id="start" type="button">12문항 시작하기</button></div>
 </section>
 
@@ -132,16 +138,24 @@ const PLACE={KW:['포장마차','tent'],BW:['한강','river'],KA:['혼술','alon
 const $=id=>document.getElementById(id),app=$('app');
 function typesList(){const el=$('types');el.innerHTML='';Object.entries(TY).forEach(([c,[n]])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='?r='+c;const sp=document.createElement('span');sp.textContent=n;const s=document.createElement('small');s.textContent=c;a.append(sp,document.createElement('i'),s);li.appendChild(a);el.appendChild(li)})}
 typesList();
-let i=0,score={};
+let i=0,score={};let FRIEND=null;try{FRIEND=sessionStorage.getItem('sulta-bti-friend')}catch(e){}
+const MATE=c=>(c[0]==='M'?'L':'M')+c.slice(1);
+function compat(me,fr){if(fr===MATE(me))return[99,'찰떡 술친구! 둘이 앉으면 시간 가는 줄 몰라'];const same=[...me].filter((x,k)=>x===fr[k]).length;
+  return [[66,'정반대라서 오히려 재밌는 조합'],[72,'서로 몰랐던 술자리를 알려 줄 사이'],[79,'반은 통하고 반은 새로운 술친구'],[88,'말 안 해도 다음 잔이 통하는 사이'],[95,'거울 보는 것 같은 술친구']][same]}
+function matchBlock(me,fr){const [sc,msg]=compat(me,fr);const [x1,x2]=[me,fr].sort();const pl=PLACE[x1[2]+x2[3]];const m=document.createElement('div');m.className='match';
+  const a=document.createElement('p');a.className='mh';a.textContent=TY[fr][0]+' 친구와 나('+TY[me][0]+')의 술 궁합';const b=document.createElement('p');b.className='ms';b.textContent=sc+'점';
+  const t=document.createElement('p');t.className='mt';t.textContent=msg;const pp=document.createElement('p');pp.className='mp';pp.textContent='둘이 가면 딱 좋은 곳: '+pl[0];m.append(a,b,t,pp);
+  const sb=document.createElement('button');sb.type='button';sb.className='btn p';sb.textContent='궁합 결과 친구한테 보내기';sb.onclick=async()=>{const text='우리 술 궁합 '+sc+'점! '+msg+'\n나는 '+TY[me][0]+', 너는 '+TY[fr][0];const url='https://sulta.kr/b/'+me+'.html?f='+fr;
+    try{if(navigator.share){await navigator.share({title:'술BTI 궁합',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sb.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};m.appendChild(sb);return m}
 function start(){i=0;score={M:0,L:0,P:0,F:0,K:0,B:0,W:0,A:0};ask()}
 function ask(){const [ax,q,opts]=Q[i];app.innerHTML='';const gl=document.createElement('div');gl.className='glasses';gl.setAttribute('aria-hidden','true');for(let k=0;k<Q.length;k++){const g=document.createElement('i');if(k<i)g.className='f';gl.appendChild(g)}
   const qn=document.createElement('p');qn.className='qn';qn.textContent=Q.length+'잔 중 '+(i+1)+'잔째';const qq=document.createElement('p');qq.className='q';qq.textContent=q;app.append(gl,qn,qq);
   const pair=AX.find(a=>a[0]===ax);opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>{score[pair[k]]++;i++;if(i<Q.length)ask();else finish()};app.appendChild(b)});
   const first=app.querySelector('.opt');if(first&&i>0)first.focus({preventScroll:true})}
 function codeOf(s){return AX.map(([a,b])=>s[a]>=s[b]?a:b).join('')}
-function finish(){const c=codeOf(score);try{localStorage.setItem('sulta-bti',c)}catch(e){}history.replaceState(null,'','?r='+c);result(c,true)}
-function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
-  const mate=(c[0]==='M'?'L':'M')+c.slice(1);const pl=PLACE[kb+wa];const an=ANJU[kb][c.charCodeAt(0)%5];
+function finish(){const c=codeOf(score);try{localStorage.setItem('sulta-bti',c)}catch(e){}history.replaceState(null,'','?r='+c+(FRIEND&&TY[FRIEND]?'&f='+FRIEND:''));result(c,true,FRIEND)}
+function result(c,mine,fr){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
+  const mate=MATE(c);const pl=PLACE[kb+wa];const an=ANJU[kb][c.charCodeAt(0)%5];
   app.innerHTML='';const d=document.createElement('div');d.className='rcpt';
   const p=(cls,txt,tag='p')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;d.appendChild(e);return e};const hr=()=>d.appendChild(document.createElement('hr'));
   p('rh','온라인 술타 포장마차');p('rs','손님 성향 주문서');hr();
@@ -156,11 +170,12 @@ function result(c,mine){const [name,desc]=TY[c];const kb=c[2],wa=c[3],pf=c[1];
   const bc=document.createElementNS('http://www.w3.org/2000/svg','svg');bc.setAttribute('class','bc');bc.setAttribute('viewBox','0 0 120 30');bc.setAttribute('preserveAspectRatio','none');bc.setAttribute('aria-hidden','true');
   {let x=0,seed=0;for(const ch of c+name)seed=(seed*31+ch.charCodeAt(0))%9973;while(x<118){seed=(seed*57+13)%9973;const w=1+seed%3;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',x);r.setAttribute('y',0);r.setAttribute('width',w);r.setAttribute('height',30);r.setAttribute('fill','#1e1e1e');bc.appendChild(r);x+=w+1+(seed>>3)%3}}
   d.appendChild(bc);p('bcn',c);
+  if(fr&&TY[fr])app.appendChild(matchBlock(mine?c:fr,mine?fr:c));
   app.appendChild(d);
   const acts=document.createElement('div');acts.className='acts';
   const go=document.createElement('a');go.className='btn g';go.href='./?room='+pl[1]+'&drink='+(kb==='K'?'soju':'beer');go.textContent=pl[0]+'에서 짠 하러 가기';
   const sh=document.createElement('button');sh.type='button';sh.className=mine?'btn s':'btn p';sh.textContent=mine?'링크 공유하기':'나도 테스트하기';
-  sh.onclick=async()=>{if(!mine){start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/sulbti.html?r='+c;
+  sh.onclick=async()=>{if(!mine){FRIEND=c;try{sessionStorage.setItem('sulta-bti-friend',c)}catch(e){}start();return}const text='내 술BTI는 '+c+' '+name+'\n'+desc+'\n너는 어떤 술친구야?';const url='https://sulta.kr/b/'+c+'.html';
     try{if(navigator.share){await navigator.share({title:'술BTI',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);sh.textContent='복사했어! 카톡에 붙여넣기'}catch(e){}};
   if(mine)acts.append(go,sh);else acts.append(sh,go);
   if(mine){const st=document.createElement('button');st.type='button';st.className='btn p';st.textContent='이미지로 공유하기 (스토리, DM)';let sf=null;const ready=story(c,name,desc,mate,an,pl,kb).then(f=>sf=f);st.onclick=()=>{if(sf)shareStory(sf,'술BTI');else{st.textContent='이미지 만드는 중…';ready.then(()=>{st.textContent='이미지로 공유하기 (스토리, DM)';storyOverlay(sf)})}};acts.insertBefore(st,go)}
@@ -207,7 +222,10 @@ function shareStory(file,title){if(!file)return;try{if(navigator.canShare&&navig
 
 $('start').onclick=start;
 const q=new URLSearchParams(location.search).get('r');
-if(q&&TY[q]){let mine=false;try{mine=localStorage.getItem('sulta-bti')===q}catch(e){}result(q,false);if(mine){}}
+const fq=new URLSearchParams(location.search).get('f');
+if(q&&TY[q]){let own=null;try{own=localStorage.getItem('sulta-bti')}catch(e){}
+  if(own===q)result(q,true,TY[fq]?fq:null);
+  else result(q,false,own&&TY[own]&&own!==q?own:null)}
 })();
 </script>
 </body></html>
