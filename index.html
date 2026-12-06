@@ -56,8 +56,8 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
 .hint{min-height:28px;text-shadow:0 2px 6px rgba(0,0,0,.45);text-align:center;font-weight:700;font-size:18px;margin:0}
 .controls{display:flex;gap:10px;justify-content:center;padding:12px 0 14px}
-.go{border:0;border-radius:999px;height:56px;padding:0 30px;background:var(--btn);color:var(--btnInk);font:900 20px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,opacity .2s}
-.go:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.go{border:0;border-radius:999px;height:56px;padding:0 30px;background:var(--btn);color:var(--btnInk);font:900 20px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms cubic-bezier(.23,1,.32,1),opacity .2s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35);transition-duration:60ms}
 .go[hidden]{display:none}
 .go.light{background:var(--ink);color:var(--bg2)}
 .pop{position:absolute;left:50%;top:12%;transform:translate(-50%,-50%) scale(.6);font-family:"Black Han Sans",sans-serif;font-size:72px;color:var(--ink);opacity:0;pointer-events:none;text-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
@@ -120,10 +120,12 @@ body{background:#0b0b0f}
 .nine .nt{font-weight:700;font-size:15px;color:#f2f0ea;font-variant-numeric:tabular-nums}
 .nine .nt b{color:#f26a1b}
 .nine .nal{flex:none;font-size:13px;color:#a9afc0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.nine.live{background:#f26a1b;border-color:#f26a1b;animation:ninepulse 1.2s ease-in-out infinite}
+.nine{position:relative}
+.nine.live{background:#f26a1b;border-color:#f26a1b}
+.nine.live::after{content:"";position:absolute;inset:-2px;border-radius:14px;border:3px solid rgba(242,106,27,.55);pointer-events:none;animation:ninepulse 1.4s cubic-bezier(.23,1,.32,1) infinite}
 .nine.live .nt,.nine.live .nt b{color:#fff}.nine.live .nal{display:none}
-@keyframes ninepulse{50%{box-shadow:0 0 0 6px rgba(242,106,27,.28)}}
-@media (prefers-reduced-motion:reduce){.nine.live{animation:none}}
+@keyframes ninepulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.04,1.18)}}
+@media (prefers-reduced-motion:reduce){.nine.live::after{animation:none;opacity:0}}
 ::selection{background:rgba(242,106,27,.85);color:#fff}
 html,body{overflow-x:clip}
 :focus-visible{outline:3px solid #f26a1b;outline-offset:3px}
@@ -829,8 +831,10 @@ function swirl(){
     if(k<1)requestAnimationFrame(f);else{g.setAttribute('opacity',0);bottle.style.transform='';swirling=false;S.swirl=1;popText('회오리~');draw()}};
   requestAnimationFrame(f);
 }
+const RM_POP=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function popText(s){
   const p=$('pop');p.textContent=s;
+  if(RM_POP){p.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.75},{opacity:0}],{duration:900});return}
   p.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.6)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.08)',offset:.25},{opacity:1,transform:'translate(-50%,-60%) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-75%) scale(1)'}],{duration:1100,easing:'ease-out'});
 }
 $('cheerBtn').onclick=()=>{

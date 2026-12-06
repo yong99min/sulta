@@ -19,7 +19,7 @@
 .inrow input{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);padding:0 12px;font:16px "Noto Sans KR",sans-serif}
 .go{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:800 17px "Noto Sans KR",sans-serif;cursor:pointer}
 .out{display:grid;gap:12px;margin-top:18px}
-.t{background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:18px;animation:up .45s ease-out both}
+.t{background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:18px;animation:up .3s cubic-bezier(.23,1,.32,1) both}
 .t .lead{margin:0 0 10px;color:#55575e;font-size:15px}
 .t p{color:#1e1e1e}
 .t .a{margin:0;font:500 17px/1.4 var(--body)}
@@ -118,7 +118,7 @@ function gen(){const {p,other,who,team}=pool();const arr=[...p.sort(()=>Math.ran
   const pick=[];for(const x of arr){if(pick.length>=3)break;const k=x.join('|');if(last.includes(k)&&arr.length>6)continue;pick.push(x)}
   last=pick.map(x=>x.join('|'));
   const out=document.getElementById('out');out.innerHTML='';
-  pick.forEach((x,i)=>{const [lead,a,b]=x.map(s=>fill(s,who,team));const d=document.createElement('div');d.className='t';d.style.animationDelay=(i*90)+'ms';
+  pick.forEach((x,i)=>{const [lead,a,b]=x.map(s=>fill(s,who,team));const d=document.createElement('div');d.className='t';d.style.animationDelay=(i*55)+'ms';
     if(lead){const l=document.createElement('p');l.className='lead';l.textContent=lead;d.appendChild(l)}
     const ca=document.createElement('p');ca.className='a';ca.textContent=a;const cb=document.createElement('p');cb.className='b';cb.textContent=b;d.append(ca,cb);
     const h=document.createElement('p');h.className='how';h.textContent='내가 "'+a+'" 외치면 다 같이 "'+b+'"';d.appendChild(h);

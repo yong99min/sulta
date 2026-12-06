@@ -22,10 +22,10 @@ body{background:radial-gradient(120% 70% at 50% 0%,#2b1f3d 0%,#15101e 60%)}
 .card .f small{font-weight:400;font-size:11px;color:#7a6a58}
 .card.on{transform:rotateY(180deg) translateY(-6px)}
 .card.off{opacity:.35;transform:scale(.94)}
-.card:not(.on):not(.off):hover{transform:translateY(-6px)}
+@media (hover:hover) and (pointer:fine){.card:not(.on):not(.off):hover{transform:translateY(-6px)}}
 .pick{text-align:center;color:var(--soft);margin:6px 0 0}
 .res{margin-top:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 20px 8px;display:none}
-.res.show{display:block;animation:up .6s ease-out}
+.res.show{display:block;animation:up .4s cubic-bezier(.23,1,.32,1)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .res h2{margin:0 0 4px;font-size:22px;color:var(--accent)}
 .res .desc{color:var(--soft);margin:0 0 14px}
