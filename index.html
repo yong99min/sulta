@@ -117,7 +117,7 @@ body{background:#0b0b0f}
 .credit{font-size:11px;color:rgba(255,255,255,.62);text-align:center;margin:0 0 4px}
 
 .nine{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 2px;padding:10px 14px;border-radius:12px;background:rgba(18,26,51,.72);border:1.5px solid rgba(242,106,27,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.nine .nt{font-weight:700;font-size:15px;color:#f2f0ea;font-variant-numeric:tabular-nums}
+.nine .nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:15px;color:#f2f0ea;font-variant-numeric:tabular-nums}
 .nine .nt b{color:#f26a1b}
 .nine .nal{flex:none;font-size:13px;color:#a9afc0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .nine{position:relative}
@@ -913,7 +913,7 @@ window.ninePhase=ninePhase;
 let nineDone=false;try{nineDone=localStorage.getItem('sulta-n9')===KST().toISOString().slice(0,10)}catch(e){}
 function nineTick(){const [ph,left]=ninePhase(),el=$('nine'),t=$('nineText');el.classList.toggle('live',ph==='live');
   if(ph==='before'){const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s2=left%60;
-    t.innerHTML='오늘 밤 9시 다 같이 짠까지 <b>'+(h>0?h+'시간 '+m+'분':m+'분 '+String(s2).padStart(2,'0')+'초')+'</b>'}
+    t.innerHTML='9시 다 같이 짠까지 <b>'+(h>0?h+'시간 '+m+'분':m+'분 '+String(s2).padStart(2,'0')+'초')+'</b>'}
   else if(ph==='live'){t.textContent=nineDone?('짠 완료! 지금 '+Math.max(NINE,1).toLocaleString()+'명이 같이 들었어'):('지금 다 같이 짠! 잔 들어'+(NINE>0?' · '+NINE.toLocaleString()+'명 참여 중':''))}
   else{t.innerHTML=NINE>0?'오늘 밤 9시엔 <b>'+NINE.toLocaleString()+'명</b>이 같이 짠했어. 내일 9시에 또 만나':'내일 밤 9시, 다 같이 짠'}}
 setInterval(nineTick,1000);nineTick();
