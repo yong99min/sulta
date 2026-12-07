@@ -41,7 +41,7 @@ if (!firebaseConfig) {
 } else {
   start().catch(err => {
     console.error(err);
-    openBtn.textContent = '채팅 연결 안 됨';
+    openBtn.textContent = '채팅 잠시 쉬는 중';
   });
 }
 
