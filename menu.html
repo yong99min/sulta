@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 뭐 먹지? 안주·저녁 메뉴 룰렛 — 온라인 술타</title>
+<meta name="description" content="저녁 메뉴도, 술안주도 고민될 땐 룰렛 한 번. 혼술 안주, 배달 안주, 저녁 한 끼를 소주·맥주·막걸리 궁합에 맞춰 골라 드려요.">
+<link rel="canonical" href="https://sulta.kr/menu.html">
+<meta property="og:title" content="오늘 뭐 먹지? 안주·저녁 메뉴 룰렛"><meta property="og:description" content="고민될 땐 룰렛 한 번 돌려 봐."><meta property="og:image" content="https://sulta.kr/og.png"><meta property="og:url" content="https://sulta.kr/menu.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css"><meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+.lab{font-weight:700;font-size:14px;color:var(--soft);margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.wheelbox{position:relative;width:min(100%,340px);margin:26px auto 0;aspect-ratio:1}
+.wheelbox svg{width:100%;height:100%;display:block}
+#wheel{transform-origin:170px 170px;transform-box:view-box}
+.ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid #faf8f2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));z-index:2}
+.spin{display:block;width:100%;min-height:56px;margin:22px 0 0;border:0;border-radius:14px;background:var(--accent);color:#fff;font:400 22px var(--sign);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.spin:active{transform:scale(.97)}
+.spin:disabled{opacity:.6;cursor:default}
+.res{margin-top:18px;background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:18px;animation:up .3s cubic-bezier(.23,1,.32,1) both}
+.res[hidden]{display:none}
+.res .k{margin:0;color:#6b6d74;font-size:14px}
+.res .n{margin:2px 0 6px;font:400 36px/1.15 var(--sign);color:#1e1e1e}
+.res .d{margin:0;color:#3d3f45;font-size:15px;line-height:1.55}
+.res .p{margin:10px 0 0;font-size:14px;color:#1e1e1e}
+.res .p b{display:inline-block;padding:1px 9px;border-radius:999px;background:#1e1e1e;color:#faf8f2;font-size:13px;margin-right:6px}
+.res .p a{color:#8a5a2b;font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acts button{min-height:46px;border-radius:12px;border:2px solid #d9d6cc;background:transparent;color:#1e1e1e;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.acts .sh{grid-column:1/-1;background:#1e1e1e;color:#faf8f2;border-color:#1e1e1e}
+.out{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.res{animation:none}.chip,.spin{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"오늘 뭐 먹지? 안주·저녁 메뉴 룰렛","description":"혼술 안주, 배달 안주, 저녁 한 끼를 술 궁합에 맞춰 룰렛으로 골라 주는 무료 웹 도구.","url":"https://sulta.kr/menu.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"온라인 술타","url":"https://sulta.kr/"}}</script>
+</head>
+<body><main>
+<a class="back" href="./">술타로 돌아가기</a>
+<h1>오늘 뭐 먹지?</h1>
+<p class="lede">고민은 룰렛에 맡기고, 짠은 술타에서.</p>
+
+<p class="lab" id="modeLab">뭘 고를까</p>
+<div class="chips" role="group" aria-labelledby="modeLab" id="modes"></div>
+<div id="drinkWrap"><p class="lab" id="drLab">오늘 마실 술</p>
+<div class="chips" role="group" aria-labelledby="drLab" id="drinks"></div></div>
+
+<div class="wheelbox"><span class="ptr" aria-hidden="true"></span>
+<svg viewBox="0 0 340 340" role="img" aria-label="메뉴 룰렛"><g id="wheel"></g><circle cx="170" cy="170" r="26" fill="#121a33" stroke="#faf8f2" stroke-width="4"/></svg></div>
+<button class="spin" id="spin" type="button">돌려!</button>
+<p class="out" id="out" aria-live="polite"></p>
+
+<section class="res" id="res" hidden aria-live="polite">
+  <p class="k" id="rk"></p>
+  <p class="n" id="rn"></p>
+  <p class="d" id="rd"></p>
+  <p class="p" id="rp"></p>
+  <div class="acts"><button type="button" id="again">다시 돌리기</button><button type="button" id="skip">이건 빼고 다시</button><button type="button" class="sh" id="share">친구한테 보내기</button></div>
+</section>
+
+<h2>메뉴 고민을 줄이는 요령</h2>
+<ul>
+<li><b>먼저 술을 정하기.</b> 소주면 국물이나 매운 것, 맥주면 바삭한 것, 막걸리면 전. 술만 정해도 후보가 절반으로 줄어요.</li>
+<li><b>싫은 것부터 빼기.</b> 끌리는 걸 찾는 것보다 오늘 안 당기는 걸 빼는 게 빨라요. '이건 빼고 다시'를 써 보세요.</li>
+<li><b>단백질 하나는 꼭.</b> 두부, 고기, 생선, 계란 중 하나가 있으면 속이 덜 부대껴요.</li>
+</ul>
+
+<nav class="more"><a href="./">술타에서 짠</a><a href="jecheol.html">이달의 제철 안주</a><a href="anju.html">주종별 안주 궁합</a><a href="toastmaker.html">건배사 생성기</a><a href="sulbti.html">술BTI 테스트</a><a href="fortune.html">오늘의 술운세</a><a href="squish.html">스트레스 슬랑이</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+// [이름, 한 줄, 술 궁합 키들(s소주 b맥주 m막걸리 c사이다)]
+const P={
+anju:[["어묵탕","뜨끈한 국물에 꼬치 하나씩. 포장마차 기본.","s"],["닭발","매운맛에 손이 가는 밤 안주.","sc"],["오돌뼈","오독오독 씹는 맛, 주먹밥 곁들이면 완벽.","s"],["계란말이","실패 없는 단백질 안주.","sbmc"],["두부김치","볶은 김치에 따끈한 두부 한 점.","sm"],["골뱅이무침","새콤매콤, 소면까지 비벼서.","sb"],["김치전","비 안 와도 생각나는 맛.","mb"],["파전","해물 듬뿍 넣고 바삭하게.","m"],["감자전","쫀득하고 담백한 강원도 맛.","m"],["노가리","마요네즈 간장에 청양고추.","b"],["먹태","살짝 구워 버터 향 솔솔.","b"],["치즈스틱","쭉 늘어나는 치즈에 맥주.","bc"],["감자튀김","바삭바삭, 소금 조금.","bc"],["소시지야채볶음","일명 쏘야, 케첩의 힘.","bsc"],["순대볶음","들깨 듬뿍, 깻잎 듬뿍.","s"],["제육볶음","밥이랑 먹어도 좋은 든든파.","sc"],["오징어숙회","데쳐서 초장 콕.","s"],["가지튀김","겉바속촉 의외의 강자.","bm"],["육전","얇은 고기에 계란옷, 명절 아니어도 OK.","m"],["콘치즈","달달 고소, 숟가락으로 퍼 먹기.","bc"],["황도","달달한 통조림 황도, 포차 감성.","sc"],["편육","새우젓 살짝 올려서.","sm"],["꼬막무침","새콤달콤 꼬막 한 접시.","sm"],["마른오징어","질겅질겅 오래가는 안주.","b"]],
+deli:[["치킨","반반이면 고민 끝.","bc"],["족발","쫀득한 껍질, 쟁반국수 곁들이고.","sb"],["보쌈","김치 싸서 한입.","sm"],["곱창","대창 기름에 볶음밥까지.","s"],["피자","한 조각씩 나눠 먹기 좋은 메뉴.","bc"],["떡볶이","튀김 추가는 국룰.","bc"],["마라탕","얼얼하게 땀 빼고 싶은 날.","bc"],["닭강정","식어도 맛있는 달달 바삭.","bc"],["회 한 접시","광어 우럭 반반 세트.","s"],["양꼬치","쯔란 찍어 하나씩.","b"],["찜닭","당면이 진짜 주인공.","sc"],["막창","껍데기 쪽부터 바싹 구워.","s"],["타코","라임 즙 짜서 가볍게.","bc"],["감바스","마늘 기름에 바게트 찍어.","b"],["아구찜","콩나물 듬뿍 매콤하게.","s"],["햄버거","제일 빠른 저녁 겸 안주.","bc"]],
+dinner:[["김치찌개","돼지고기 듬뿍, 밥 두 공기 각.","c"],["된장찌개","두부랑 애호박, 집밥 그 맛.","c"],["제육덮밥","빨간 고기 한 그릇.","c"],["돈가스","바삭바삭, 소스 부어 먹기.","c"],["칼국수","바지락 국물에 겉절이.","c"],["짜장면","탕수육은 선택, 짜장은 필수.","c"],["짬뽕","얼큰한 국물이 당길 때.","c"],["국밥","뜨끈한 국물에 밥 말아서.","c"],["비빔밥","냉장고 반찬 다 넣고 쓱쓱.","c"],["라멘","진한 국물에 차슈 한 장.","c"],["쌀국수","속 편한 맑은 국물.","c"],["초밥","가볍지만 기분 내고 싶은 날.","c"],["카레","한 냄비 끓이면 이틀 든든.","c"],["냉면","새콤한 육수, 계절 상관없이.","c"],["삼겹살","오늘은 구워야 하는 날.","s"],["순두부찌개","날계란 톡, 보글보글.","c"],["샐러드","가볍게 넘기고 싶은 저녁.","c"],["파스타","크림이냐 토마토냐 그것이 문제.","c"],["부대찌개","라면사리 필수.","c"],["쌈밥","상추 가득 건강한 한 끼.","c"]]
+};
+// 제철 (jecheol.html과 같은 달 기준, 짧은 버전)
+const SEA={1:["방어회","s"],2:["꼬막무침","m"],3:["도다리쑥국","s"],4:["주꾸미볶음","s"],5:["우럭회","s"],6:["키조개구이","b"],7:["민어회","s"],8:["장어구이","s"],9:["전어구이","s"],10:["낙지볶음","s"],11:["굴보쌈","s"],12:["방어회","s"]};
+const MODES=[["anju","혼술 안주"],["deli","배달 안주"],["dinner","저녁 한 끼"]];
+const DR=[["s","소주"],["b","맥주"],["m","막걸리"],["c","사이다"],["a","아무거나"]];
+const DRN={s:"소주",b:"맥주",m:"막걸리",c:"사이다·물"};
+const COL=["#f26a1b","#faf8f2","#2e9e5b","#faf8f2","#e8b44a","#faf8f2","#c8432b","#faf8f2"];
+const TXT=["#fff","#1e1e1e","#fff","#1e1e1e","#1e1e1e","#1e1e1e","#fff","#1e1e1e"];
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mon=new Date().getMonth()+1;
+let mode='anju',dr='a',slots=[],rot=0,busy=false,skipped=new Set(),last=null;
+const q=new URLSearchParams(location.search);
+if(P[q.get('mode')])mode=q.get('mode');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(){let L=P[mode].map(x=>({n:x[0],d:x[1],k:x[2]}));
+ if(mode!=='dinner'&&dr!=='a')L=L.filter(x=>x.k.includes(dr));
+ L=L.filter(x=>!skipped.has(x.n));return L}
+function build(){let L=shuffle(pool());let s=[];
+ if(mode==='anju'){const se=SEA[mon];if(!skipped.has(se[0])&&(dr==='a'||se[1]===dr||dr==='c'))s.push({n:se[0],d:mon+'월 제철이라 지금 먹어야 제일 맛있어요.',k:se[1],sea:1})}
+ for(const x of L){if(s.length>=8)break;if(!s.some(y=>y.n===x.n))s.push(x)}
+ const n=s.length;for(let k=0;s.length<8&&n>0;k++)s.push(s[k%n]);// 후보가 적으면 반복
+ slots=shuffle(s).slice(0,8);draw()}
+function draw(){const g=$('wheel');let h='';const R=166,c=170;
+ if(!slots.length){g.innerHTML=`<circle cx="170" cy="170" r="166" fill="#faf8f2"/><text x="170" y="120" text-anchor="middle" font-size="16" fill="#1e1e1e" font-family="Noto Sans KR">다 빼 버렸어요</text>`;return}
+ slots.forEach((x,i)=>{const a0=(i*45-90-22.5)*Math.PI/180,a1=((i+1)*45-90-22.5)*Math.PI/180;
+  const p=(a)=>[c+R*Math.cos(a),c+R*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);
+  h+=`<path d="M170 170 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${COL[i]}" stroke="#121a33" stroke-width="2"/>`;
+  const len=[...x.n].length,fs=len>6?13:len>5?15:len>4?17:19;const ang=i*45-90,flip=i>4||(i===4&&false);
+  const tr=flip?`rotate(${ang+180} 170 170)`:`rotate(${ang} 170 170)`,tx=flip?72:268;
+  h+=`<text transform="${tr}" x="${tx}" y="170" text-anchor="middle" dominant-baseline="central" font-family="Black Han Sans, sans-serif" font-size="${fs}" fill="${TXT[i]}">${x.n}</text>`;
+  if(x.sea){const sx=flip?28:312;h+=`<text transform="${tr}" x="${sx}" y="170" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans KR" font-weight="700" font-size="10" fill="${TXT[i]}">제철</text>`}
+ });
+ g.innerHTML=h;g.style.transition='none';g.style.transform=`rotate(${rot}deg)`}
+function chips(){const mk=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+ $('modes').replaceChildren(...MODES.map(([k,t])=>mk(t,mode===k,()=>{if(busy)return;mode=k;skipped.clear();reset()})));
+ $('drinks').replaceChildren(...DR.map(([k,t])=>mk(t,dr===k,()=>{if(busy)return;dr=k;skipped.clear();reset()})));
+ $('drinkWrap').hidden=mode==='dinner'}
+function reset(){chips();$('res').hidden=true;$('out').textContent='';build()}
+function spin(){if(busy||!slots.length)return;busy=true;$('spin').disabled=true;$('res').hidden=true;
+ const i=Math.random()*8|0;const cur=((rot%360)+360)%360;let target=(360-i*45)%360;let delta=(target-cur+360)%360;
+ const jitter=(Math.random()-.5)*30;rot+=360*(RM?0:5)+delta+jitter;
+ const g=$('wheel');g.style.transition=RM?'none':'transform 3.4s cubic-bezier(.12,.8,.18,1)';
+ requestAnimationFrame(()=>{g.style.transform=`rotate(${rot}deg)`});
+ setTimeout(()=>{busy=false;$('spin').disabled=false;show(slots[i])},RM?50:3450)}
+function show(x){last=x;if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+ $('rk').textContent=MODES.find(m=>m[0]===mode)[1]+' 결과';$('rn').textContent=x.n;$('rd').textContent=x.d;
+ const pair=mode==='dinner'?(x.k.includes('s')?'오늘은 소주 한 잔 곁들여도 좋아요.':'술 없이도 충분한 한 끼.'):(DRN[dr!=='a'?dr:x.k[0]]);
+ $('rp').innerHTML=mode==='dinner'?'':`<b>${pair}</b>`+(x.sea?'<a href="jecheol.html">이달의 제철 안주 더 보기</a>':'잘 어울려요.');
+ if(mode==='dinner')$('rp').textContent=pair;
+ $('out').textContent=x.n+' 나왔어요';$('res').hidden=false}
+$('spin').onclick=spin;$('again').onclick=()=>{build();spin()};
+$('skip').onclick=()=>{if(last)skipped.add(last.n);build();if(slots.length)spin();else $('out').textContent='후보를 다 뺐어요. 위에서 다른 걸 골라 보세요.'};
+$('share').onclick=async()=>{if(!last)return;const url='https://sulta.kr/menu.html?mode='+mode;const text=`오늘 메뉴 룰렛 결과: ${last.n}! 너도 돌려 봐`;
+ try{if(navigator.share){await navigator.share({title:'오늘 뭐 먹지?',text,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);$('out').textContent='링크를 복사했어요. 단톡방에 붙여 넣어 보세요.'}catch(e){$('out').textContent=url}};
+reset();
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body></html>

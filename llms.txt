@@ -23,6 +23,7 @@
 ## 기타
 
 - [이달의 제철 안주](https://sulta.kr/jecheol.html): 달마다 제철인 회·해산물 안주와 소주·맥주·막걸리·사이다 궁합
+- [오늘 뭐 먹지? 메뉴 룰렛](https://sulta.kr/menu.html): 혼술 안주·배달 안주·저녁 한 끼를 술 궁합에 맞춰 룰렛으로 추천
 - [소개](https://sulta.kr/about.html)
 - [문의하기](https://sulta.kr/contact.html): dydals3116@naver.com
 - [개인정보처리방침](https://sulta.kr/privacy.html)
