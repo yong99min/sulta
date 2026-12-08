@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이달의 제철 안주 — 온라인 술타</title>
+<meta name="description" content="지금 제철인 회와 해산물, 그리고 어울리는 술. 달마다 꼭 먹어야 할 제철 안주를 소주·맥주·막걸리·사이다 궁합과 함께 골라 드려요.">
+<link rel="canonical" href="https://sulta.kr/jecheol.html">
+<meta property="og:title" content="이달의 제철 안주 — 온라인 술타"><meta property="og:description" content="지금 제철인 안주와 어울리는 술 한 잔."><meta property="og:image" content="https://sulta.kr/og.png"><meta property="og:url" content="https://sulta.kr/jecheol.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css"><meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+.lab{font-weight:700;font-size:14px;color:var(--soft);margin:22px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.months .chip{padding:0;min-height:42px}
+.board{margin-top:24px;background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:20px 18px 8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.board h2{margin:0 0 4px;font:400 30px/1.15 var(--sign);color:#1e1e1e}
+.board .sub{margin:0 0 6px;color:#6b6d74;font-size:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:1px dashed #cfcabd;animation:up .3s cubic-bezier(.23,1,.32,1) both}
+.item:first-of-type{border-top:0}
+.item .n{font:400 24px/1.2 var(--sign);color:#1e1e1e}
+.item .how{align-self:center;font-size:13px;font-weight:700;color:#8a5a2b;white-space:nowrap}
+.item .d{grid-column:1/-1;margin:0;color:#3d3f45;font-size:15px;line-height:1.55}
+.item .p{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:#1e1e1e}
+.item .p b{display:inline-block;padding:1px 9px;border-radius:999px;background:#1e1e1e;color:#faf8f2;font-size:13px;margin-right:6px}
+.item.dim{opacity:.35}
+.empty{color:#6b6d74;font-size:14px;padding:6px 0 14px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+@media (prefers-reduced-motion:reduce){.item{animation:none}.chip{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"이달의 제철 안주","description":"달마다 제철인 회와 해산물 안주를 고르고, 소주·맥주·막걸리·사이다와의 궁합을 알려 주는 웹 도구.","url":"https://sulta.kr/jecheol.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"온라인 술타","url":"https://sulta.kr/"}}</script>
+</head>
+<body><main>
+<a class="back" href="./">술타로 돌아가기</a>
+<h1>이달의 제철 안주</h1>
+<p class="lede">회도 철이 있어요. 지금 먹어야 맛있는 것부터.</p>
+
+<p class="lab" id="mLab">달 고르기</p>
+<div class="chips months" role="group" aria-labelledby="mLab" id="months"></div>
+<p class="lab" id="dLab">오늘 마실 술</p>
+<div class="chips" role="group" aria-labelledby="dLab" id="drinks"></div>
+
+<section class="board" aria-live="polite">
+  <h2 id="bTitle"></h2>
+  <p class="sub" id="bSub"></p>
+  <div id="list"></div>
+</section>
+<p class="src">해양수산부 '이달의 수산물'과 흔히 알려진 제철을 참고해 정리했어요. 산지와 그해 날씨에 따라 조금씩 달라요.</p>
+
+<h2>제철 안주를 고르는 요령</h2>
+<ul>
+<li><b>회는 기름 오른 철에.</b> 방어나 전어처럼 철이 되면 살에 기름이 올라 고소함이 확 달라져요.</li>
+<li><b>조개와 굴은 찬 바다에서.</b> 굴과 꼬막은 바다가 차가운 겨울이 제맛이고, 여름 산란기엔 피하는 게 좋아요.</li>
+<li><b>국물 하나는 곁들이기.</b> 회만 먹기보다 매운탕이나 맑은 탕이 있으면 술 속도가 천천해져요.</li>
+</ul>
+
+<nav class="more"><a href="./">술타에서 짠</a><a href="anju.html">주종별 안주 궁합</a><a href="toastmaker.html">건배사 생성기</a><a href="sulbti.html">술BTI 테스트</a><a href="fortune.html">오늘의 술운세</a><a href="squish.html">스트레스 슬랑이</a><a href="nextday.html">다음 날 가볍게</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+// s:소주 b:맥주 m:막걸리 c:사이다
+const M={
+1:[["방어","회","겨울 바다에서 살이 오른 대방어. 뱃살은 고소하고 등살은 쫀득해요.","s","소주","찬 소주 한 잔이 기름진 뱃살을 깔끔하게 정리해 줘요."],
+   ["과메기","김·쌈","찬 바닷바람에 말린 꽁치나 청어. 김, 쪽파, 마늘에 싸 먹어요.","s","소주","비릿함이 걱정이면 미역, 배추와 같이 싸면 한결 부드러워요."],
+   ["매생이굴국","국","1월 이달의 수산물 매생이에 굴을 넣어 끓인 겨울 보양국.","c","사이다·물","뜨거우니 천천히. 술자리 마무리 국물로도 좋아요."]],
+2:[["꼬막","무침·숙회","겨울부터 초봄이 제철. 삶아서 양념장 한 숟갈 얹으면 끝.","m","막걸리","새콤달콤한 꼬막무침엔 막걸리가 잘 붙어요."],
+   ["참돔","회","2월 이달의 수산물. 쫀득한 식감이라 회로 가장 많이 먹어요.","s","소주","담백하니 초장보다 간장과 고추냉이로 먼저 맛보세요."],
+   ["굴","생굴·굴전","찬 바다에서 영양이 꽉 찬 겨울 굴.","b","맥주","굴전엔 시원한 맥주, 생굴엔 레몬 한 방울."]],
+3:[["도다리쑥국","국","봄 도다리에 햇쑥을 넣은 3~4월 대표 별미.","s","소주","향긋한 쑥 향이 소주 쓴맛을 부드럽게 감싸 줘요."],
+   ["주꾸미","샤부샤부·볶음","알이 꽉 차는 봄 주꾸미. 데치면 머리 속 알이 밥알 같아요.","s","소주","매콤한 볶음이면 소주, 샤부샤부면 맑은 국물부터."],
+   ["바지락","술찜·칼국수","봄 바지락이 크기도 맛도 가장 좋아요.","b","맥주","버터 바지락 술찜엔 맥주가 의외로 잘 맞아요."]],
+4:[["주꾸미","볶음","봄 주꾸미 막바지. 4월까지는 꼭 한 번.","s","소주","볶음 국물에 밥 볶아 먹으면 든든한 마무리."],
+   ["멍게","회","봄부터 초여름까지 향이 가장 진해요.","s","소주","바다 향이 진해서 깔끔한 소주가 짝이에요."],
+   ["홍어삼합","삼합","4월 이달의 수산물 홍어. 삭힌 홍어, 수육, 묵은지를 한입에.","m","막걸리","톡 쏘는 홍어엔 막걸리가 전통 궁합이에요."]],
+5:[["우럭","회·매운탕","5월 이달의 수산물 조피볼락. 회 뜨고 남은 뼈는 매운탕으로.","s","소주","회는 소주, 매운탕은 국물 먼저 한 숟갈."],
+   ["멍게","비빔밥·회","향이 오른 늦봄 멍게. 멍게비빔밥도 별미예요.","s","소주","비빔밥으로 먹으면 술 전에 속을 채워 줘요."],
+   ["꽃게","찜·간장게장","봄엔 알이 꽉 찬 암꽃게가 맛있어요.","b","맥주","찜은 맥주, 게장은 밥 한 공기가 먼저예요."]],
+6:[["병어","회·조림","초여름이 제철. 살이 부드럽고 고소해요.","s","소주","조림이면 국물 넉넉히, 회면 된장에 찍어서."],
+   ["전갱이","구이·회","6월 이달의 수산물. 등푸른 생선이라 구이가 고소해요.","b","맥주","소금구이에 맥주 한 모금, 여름 저녁 조합."],
+   ["키조개","관자구이","6월 이달의 수산물. 큼직한 관자를 버터에 구우면 쫄깃해요.","b","맥주","버터 향엔 맥주 탄산이 잘 맞아요."]],
+7:[["민어","회·탕","복더위엔 민어탕이 일품이라는 말이 있는 여름 보양 생선.","s","소주","2~3일 숙성한 회가 감칠맛이 더 살아나요."],
+   ["전복","구이·죽","7월 이달의 수산물. 버터구이나 전복죽으로.","c","사이다·물","보양식 자리엔 술보다 음료로 함께해도 충분해요."],
+   ["장어","구이","여름 대표 보양식. 생강채를 곁들여요.","s","소주","기름진 장어엔 소주가 입을 개운하게 해 줘요."]],
+8:[["장어","양념구이","8월 이달의 수산물 장어류. 매콤달콤하게 바짝 구워요.","s","소주","양념이 달아서 깔끔한 술이 좋아요."],
+   ["새우","소금구이·새우장","8월 이달의 수산물. 늦여름부터 대하 철이 다가와요.","b","맥주","소금구이에 맥주는 실패가 없어요."],
+   ["갈치","구이·조림","여름부터 가을까지 은빛이 살아 있는 갈치.","m","막걸리","칼칼한 조림엔 막걸리, 구이엔 밥이 먼저."]],
+9:[["전어","구이·회무침","가을 전어. 굽는 냄새에 집 나간 며느리도 돌아온다는 그 생선.","s","소주","뼈째 썰어 먹는 회무침은 소주와 찰떡이에요."],
+   ["대하","소금구이","가을이 오면 서해 대하가 제철.","b","맥주","굵은 소금 위에 구워서 머리까지 바삭하게."],
+   ["꽃게","탕·찜","가을엔 살이 꽉 찬 수꽃게.","s","소주","꽃게탕 국물엔 소주가 잘 어울려요."]],
+10:[["전어","회","가을 전어 절정. 기름이 올라 가장 고소할 때.","s","소주","깻잎에 싸서 쌈장 조금."],
+    ["낙지","탕탕이·볶음","가을 낙지는 기운이 좋다고 할 만큼 살이 차요.","s","소주","산낙지는 꼭꼭 씹어서 천천히."],
+    ["대하","구이","10월까지 대하 철이 이어져요.","b","맥주","버터구이도 좋아요."]],
+11:[["방어","회","11월부터 방어 철이 시작돼요.","s","소주","초반엔 중방어도 충분히 맛있어요."],
+    ["굴","보쌈·생굴","찬 바람 불면 굴이 맛있어지기 시작해요.","s","소주","굴보쌈은 김장철 대표 조합이에요."],
+    ["과메기","김·쌈","찬 바닷바람에 말리기 시작하는 계절.","s","소주","초장보다 마늘, 고추 넣고 쌈으로."]],
+12:[["대게","찜","겨울이 제철인 대게. 송년회 최고의 메뉴.","b","맥주","다리살 다 먹고 게딱지 볶음밥까지."],
+    ["대구","탕·지리","겨울 대구는 살이 희고 부드러워요. 맑게 끓인 지리가 속을 풀어 줘요.","c","사이다·물","국물이 주인공이라 술은 가볍게."],
+    ["방어","회","대방어 시즌 한가운데. 송년회 회 하나만 고른다면.","s","소주","뱃살, 등살, 사잇살을 골고루."]]
+};
+const DR=[["a","전체"],["s","소주"],["b","맥주"],["m","막걸리"],["c","사이다"]];
+const now=new Date().getMonth()+1;
+let mo=Number(new URLSearchParams(location.search).get('m'))||now,dr='a';
+const $=id=>document.getElementById(id);
+const mk=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+function chips(){$('months').replaceChildren(...Array.from({length:12},(_,i)=>mk((i+1)+'월',mo===i+1,()=>{mo=i+1;render()})));
+ $('drinks').replaceChildren(...DR.map(([k,t])=>mk(t,dr===k,()=>{dr=k;render()})))}
+function render(){chips();const L=M[mo];
+ $('bTitle').textContent=mo+'월 제철 안주';$('bSub').textContent=mo===now?'지금 먹으면 딱 좋은 것들':'미리 보는 '+mo+'월';
+ const rows=L.map((x,i)=>{const on=dr==='a'||x[3]===dr;return `<div class="item${on?'':' dim'}" style="animation-delay:${i*55}ms"><span class="n">${x[0]}</span><span class="how">${x[1]}</span><p class="d">${x[2]}</p><p class="p"><b>${x[4]}</b>${x[5]}</p></div>`}).join('');
+ $('list').innerHTML=rows+(dr!=='a'&&!L.some(x=>x[3]===dr)?'<p class="empty">이번 달엔 이 술과 딱 붙는 제철 안주가 없어요. 다른 달도 둘러보세요.</p>':'');
+ try{history.replaceState(null,'',mo===now?location.pathname:'?m='+mo)}catch(e){}}
+render();
+</script>
+</body></html>
