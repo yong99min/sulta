@@ -2,6 +2,11 @@
 /* 온라인 술타 글 페이지: 밤 포장마차. 남색 밤, 주황 천막, 소주 초록, 간판 글씨 */
 :root{--bg:#121a33;--ink:#f2f0ea;--soft:#a9afc0;--accent:#f26a1b;--soju:#2e9e5b;--line:rgba(255,255,255,.12);--sign:"Black Han Sans","Noto Sans KR",sans-serif;--body:"Noto Sans KR","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+input,select,textarea{min-width:0;max-width:100%}
+img,video{max-width:100%}
+h1,h2,h3,p,li{overflow-wrap:break-word;word-break:keep-all}
 html,body{overflow-x:clip}
 html{scrollbar-color:rgba(242,106,27,.55) var(--bg);accent-color:var(--accent);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--body);caret-color:var(--accent);word-break:keep-all;overflow-wrap:break-word}

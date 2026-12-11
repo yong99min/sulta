@@ -32,6 +32,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;transition:background .5s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .app{max-width:520px;margin:0 auto;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;padding:18px 18px env(safe-area-inset-bottom)}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -88,7 +90,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .sheet li b{color:#ffb26b;margin-right:8px;font-weight:700}
 .sheet li.me b{color:#9fe0b4}
 .sheet form{display:flex;gap:8px;padding:10px 12px}
-.sheet input{flex:1;height:46px;border-radius:12px;border:0;padding:0 14px;font:16px "Noto Sans KR",sans-serif;background:#2c2622;color:#fff7ee}
+.sheet input{flex:1;min-width:0;width:0;height:46px;border-radius:12px;border:0;padding:0 14px;font:16px "Noto Sans KR",sans-serif;background:#2c2622;color:#fff7ee}
 .sheet form button{height:46px;border:0;border-radius:12px;padding:0 18px;background:#ffb26b;color:#2a1a12;font:900 16px "Noto Sans KR",sans-serif}
 .hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .sharebtn{border:0;height:34px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.32);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
