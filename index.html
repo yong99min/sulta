@@ -33,7 +33,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;transition:background .5s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:18px 18px 0}
+.app{max-width:520px;margin:0 auto;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;padding:18px 18px env(safe-area-inset-bottom)}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:40px;line-height:1.05;margin:0;letter-spacing:-.01em}
 .sub{margin:4px 0 0;color:var(--soft);font-size:15px}
@@ -52,7 +52,8 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .fb.mine{background:rgba(255,196,0,.22);border-color:rgba(255,214,90,.35)}
 @keyframes fbUp{0%{opacity:0;transform:translateY(18px) scale(.96)}12%{opacity:.95;transform:translateY(0) scale(1)}75%{opacity:.85}100%{opacity:0;transform:translateY(-150px)}}
 @media (prefers-reduced-motion:reduce){.fb{animation-duration:5s}}
-.stage{position:relative;flex:1;min-height:330px;margin-top:6px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
+.stage{position:relative;flex:1;min-height:330px;margin-top:6px;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+@media (max-height:720px){.stage{min-height:270px}}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
 .hint{min-height:28px;text-shadow:0 2px 6px rgba(0,0,0,.45);text-align:center;font-weight:700;font-size:18px;margin:0}
 .controls{display:flex;gap:10px;justify-content:center;padding:12px 0 14px}
@@ -745,7 +746,7 @@ const root=document.documentElement;
 let mixing='';
 const S={room:'tent',drink:'soju',fill:0,left:PER_BOTTLE,pouring:false,cheered:false,cheers:0,opened:false,mix:0,swirl:0};
 try{const d=JSON.parse(localStorage.getItem('sulta')||'{}');if(d.day===new Date().toDateString())S.cheers=d.cheers||0;if(d.room)S.room=d.room;if(d.drink)S.drink=d.drink}catch(e){}
-window.sultaState=()=>({drink:S.drink,room:S.room});window.sultaPlay=(k,v)=>play(k,v);
+window.sultaState=()=>({drink:S.drink,room:S.room,opened:S.opened,fill:S.fill,pouring:S.pouring});window.sultaPlay=(k,v)=>play(k,v);
 const save=()=>{try{localStorage.setItem('sulta',JSON.stringify({day:new Date().toDateString(),cheers:S.cheers,room:S.room,drink:S.drink}))}catch(e){}};
 
 function chips(el,list,key){
@@ -838,8 +839,14 @@ function stopPour(){
   $('stream').classList.remove('on');$('bottleG').classList.remove('pour');draw();
 }
 const bottle=$('bottleG'),stage=$('stage');
-stage.addEventListener('pointerdown',e=>{e.preventDefault();if(swirling||mixing)return;if(S.fill>=.85&&S.cheered){drink();return}startPour()});
-for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,stopPour);
+// 폰에서 화면을 쓸어 내리면 스크롤, 잠깐 누르고 있으면 따르기
+let pd=null;
+function fire(){if(!pd||pd.fired)return;clearTimeout(pd.t);pd.fired=true;if(S.fill>=.85&&S.cheered){drink();return}startPour()}
+stage.addEventListener('pointerdown',e=>{if(swirling||mixing)return;if(e.pointerType!=='touch')e.preventDefault();pd={x:e.clientX,y:e.clientY,fired:false};pd.t=setTimeout(fire,e.pointerType==='touch'?140:0)});
+stage.addEventListener('pointermove',e=>{if(pd&&!pd.fired&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>10){clearTimeout(pd.t);pd=null}});
+stage.addEventListener('touchmove',e=>{if(pd&&pd.fired&&S.pouring)e.preventDefault()},{passive:false});
+window.addEventListener('pointerup',()=>{if(pd&&!pd.fired)fire();pd=null;stopPour()});
+window.addEventListener('pointercancel',()=>{if(pd)clearTimeout(pd.t);pd=null;stopPour()});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 let swirling=false;
 function thud(){try{const a=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.23)}catch(e){}}
