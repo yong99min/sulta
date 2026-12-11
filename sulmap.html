@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 동네 소주·전통주 지도 — 온라인 술타</title>
+<meta name="description" content="부산 대선, 경남 좋은데이, 광주·전남 잎새주, 제주 한라산까지. 한반도 지역마다 사랑받는 소주와 안동소주·이강주·진도홍주 같은 전통주를 지도로 한눈에.">
+<link rel="canonical" href="https://sulta.kr/sulmap.html">
+<meta property="og:title" content="우리 동네 소주·전통주 지도"><meta property="og:description" content="우리 동네 소주는 뭘까? 지역 소주와 전통주를 지도로."><meta property="og:image" content="https://sulta.kr/og.png"><meta property="og:url" content="https://sulta.kr/sulmap.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css"><meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<style>
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:22px 0 0}
+.tile{position:relative;min-height:74px;padding:9px 8px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s}
+.tile:active{transform:scale(.97)}
+.tile b{display:block;font:400 17px/1.2 var(--sign)}
+.tile span{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--soft)}
+.tile[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.tile[aria-pressed="true"] span{color:#fff}
+.tile.north{border-style:dashed}
+.gap{min-height:74px}
+@media (hover:hover) and (pointer:fine){.tile:hover{background:rgba(255,255,255,.1)}.tile[aria-pressed="true"]:hover{background:var(--accent)}}
+.card{margin-top:18px;background:#faf8f2;color:#1e1e1e;border-radius:6px;padding:18px;animation:up .3s cubic-bezier(.23,1,.32,1) both}
+.card h2{margin:0;font:400 30px/1.15 var(--sign);color:#1e1e1e}
+.card .sub{margin:4px 0 0;color:#6b6d74;font-size:14px}
+.sec{margin-top:14px;padding-top:12px;border-top:1px dashed #cfcabd}
+.sec h3{margin:0 0 6px;font-size:13px;font-weight:700;color:#8a5a2b}
+.it{margin:0 0 10px}
+.it b{font:400 21px/1.25 var(--sign);color:#1e1e1e;margin-right:6px}
+.it em{font-style:normal;font-size:12px;font-weight:700;color:#6b6d74}
+.it p{margin:2px 0 0;font-size:15px;line-height:1.55;color:#3d3f45}
+.go{display:inline-block;margin-top:6px;font-weight:700;color:#8a5a2b}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.tile{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"우리 동네 소주·전통주 지도","description":"한반도 지역별 대표 소주와 전통주를 지도로 정리했어요.","inLanguage":"ko","url":"https://sulta.kr/sulmap.html","author":{"@type":"Organization","name":"온라인 술타"},"publisher":{"@type":"Organization","name":"온라인 술타","url":"https://sulta.kr/"},"dateModified":"2026-12-11"}</script>
+</head>
+<body><main>
+<a class="back" href="./">술타로 돌아가기</a>
+<h1>우리 동네 소주·전통주 지도</h1>
+<p class="lede">출장 가면 꼭 그 동네 소주부터 시키게 되죠. 지역을 눌러 보세요.</p>
+
+<div class="map" id="map" role="group" aria-label="지역 고르기"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<p class="note">지역 소주는 그 지역 술집에서 많이 보이는 대표 브랜드를 골랐어요. 요즘은 참이슬·처음처럼이 전국 어디서나 많이 팔려서 동네마다 비율은 달라요. 전통주는 지역 무형유산이나 식품명인이 빚는 술 위주로 담았어요.</p>
+
+<h2>지역 소주가 생긴 이유</h2>
+<p>1970년대 정부가 소주 회사를 한 도에 하나 정도로 정리하고, 도매상이 그 지역 소주를 절반 이상 사도록 한 '자도주 제도'를 두면서 지역마다 자기 소주가 자리 잡았어요. 제도가 없어진 뒤로는 전국 브랜드가 커졌지만, 부산의 대선이나 광주·전남의 잎새주처럼 지금도 동네 사람들이 고집하는 소주가 남아 있어요.</p>
+<h2>전통주는 어디서 사요?</h2>
+<p>전통주는 온라인으로도 살 수 있는 몇 안 되는 술이에요. 양조장 누리집이나 전통주 쇼핑몰에서 성인 인증을 하면 주문할 수 있어요. 서울의 전통주갤러리에서는 시음회도 열려요.</p>
+
+<nav class="more"><a href="./">술타에서 짠</a><a href="jecheol.html">이달의 제철 안주</a><a href="menu.html">메뉴 룰렛</a><a href="anju.html">주종별 안주 궁합</a><a href="toastmaker.html">건배사 생성기</a><a href="sulbti.html">술BTI 테스트</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+// [id, 이름, 타일 한 줄, col, row, 소주들[[이름,회사,설명]], 전통주들[[이름,태그,설명]], 안주]
+const R=[
+["north","북녘","평양 명주의 고향",2,1,[],[["감홍로","조선 3대 명주","평양에서 이름났던 붉은빛 약소주. 육당 최남선이 이강주, 죽력고와 함께 조선 3대 명주로 꼽았어요. 지금은 남쪽 명인이 빚어요."],["문배주","국가무형유산","돌배 향이 난다고 문배주. 평양 지방에서 내려오던 술로, 지금은 김포에서 빚고 남북 정상회담 만찬에도 올랐어요."]],"녹두전, 냉면"],
+["gyeonggi","경기·인천","참이슬의 안방",1,2,[["참이슬","하이트진로","서울·수도권 술집에서 가장 흔한 초록병. 전국 점유율 1위 소주예요."]],[["문배주","국가무형유산","김포에서 빚는 증류주. 맑고 향이 은은해 기름진 음식과 잘 맞아요."]],"수원 왕갈비, 인천 물회"],
+["seoul","서울","전국 소주의 집합소",2,2,[["참이슬","하이트진로","수도권 대표 소주. 진로이즈백 같은 두꺼비 소주도 이 회사 술이에요."],["처음처럼","롯데칠성음료","참이슬과 함께 서울 술집 냉장고를 양분해요."]],[["삼해소주","서울 무형유산","정월 첫 해일(亥日)부터 세 번 빚어 내리는 서울 전통 소주예요."],["장수 생막걸리","서울 막걸리","서울 양조장들이 함께 만드는 생막걸리. 수도권 막걸리의 기본이에요."]],"전, 순대국"],
+["gangwon","강원","처음처럼이 시작된 곳",3,2,[["처음처럼","롯데칠성음료","강릉의 경월소주에서 이어진 브랜드예요. 강원도 술집에선 여전히 처음처럼 비율이 높아요."]],[["옥수수 막걸리","강원 특산","옥수수를 넣어 구수하고 달큰한 강원도 막걸리. 횡성에는 백세주로 알려진 국순당 공장도 있어요."]],"감자전, 막국수, 닭갈비"],
+["chungnam","충남","소곡주의 고장",1,3,[["이제우린·선양","선양소주(옛 맥키스컴퍼니)","대전·세종·충남에서 압도적으로 많이 마시는 지역 소주예요."]],[["한산소곡주","충남 무형유산","서천 한산에서 빚는 찹쌀 약주. 백제 때부터 이어졌다고 전해지는, 가장 오래된 전통주 중 하나예요."],["면천두견주","국가무형유산","당진 면천에서 진달래꽃을 넣어 빚는 술이에요."]],"서천 주꾸미, 광천 토굴 새우젓"],
+["daejeon","대전·세종","이제우린의 본거지",2,3,[["이제우린·선양","선양소주","대전에 본사를 둔 지역 소주. 계족산 황톳길로도 유명한 회사예요."]],[["송순주","대전 무형유산","은진 송씨 집안에서 소나무 새순을 넣어 빚어 온 술이에요."]],"두부두루치기, 성심당 빵은 해장용"],
+["chungbuk","충북","시원한청풍",3,3,[["시원한청풍","충북소주","충북의 지역 소주. 요즘은 마트보다 술집에서 주로 볼 수 있어요."]],[["청명주","충북 대표 전통주","청명 절기에 맞춰 빚던 찹쌀 약주. 충북을 대표하는 전통주로 꼽혀요."]],"올갱이국, 충주 사과"],
+["jeonbuk","전북","조선 3대 명주가 둘",1,4,[["하이트 계열","하이트진로","옛 지역 소주 보배가 하이트에 합쳐진 뒤로 하이트진로 소주를 주로 마셔요."]],[["이강주","조선 3대 명주","전주 배와 생강, 울금, 계피를 넣은 증류주. 은은하고 알싸해요."],["죽력고","조선 3대 명주","정읍 태인에서 대나무 수액(죽력)을 넣어 내리는 귀한 소주예요."],["송화백일주","전북 전통주","완주 모악산 자락에서 송홧가루를 넣어 빚는 술이에요."]],"전주 비빔밥, 막걸리 한상"],
+["daegu","대구","참소주",2,4,[["참소주","금복주","대구·경북 대표 소주. 같은 회사의 경주법주도 유명해요."]],[["안동소주","경북 무형유산","옆 동네 안동의 증류식 소주가 대구 술집에도 흔히 보여요."]],"막창, 납작만두"],
+["gyeongbuk","경북","안동소주의 본가",3,4,[["참소주","금복주","경북 어디서나 보이는 지역 소주예요."]],[["안동소주","경북 무형유산","쌀로 빚은 술을 내린 증류식 소주. '소주의 본가'라 불려요."],["교동법주","국가무형유산","경주 교동 최씨 집안에서 내려오는 찹쌀 약주예요."]],"안동 찜닭, 헛제삿밥, 과메기"],
+["jeonnam","광주·전남","잎새주",1,5,[["잎새주","보해양조","2002년에 나온 광주·전남 대표 소주. 목포에서 시작한 보해양조의 술이에요."]],[["진도홍주","전남 무형유산","지초로 붉게 물든 진도의 증류주예요."],["해창막걸리","해남 막걸리","땅끝 해남 쌀로 빚는 걸쭉한 막걸리예요."]],"홍어삼합, 꼬막, 떡갈비"],
+["gyeongnam","경남·울산","좋은데이",2,5,[["좋은데이","무학","창원 무학의 대표 소주. 과일맛 좋은데이는 해외에서도 인기예요."]],[["솔송주","경남 무형유산","함양 하동 정씨 집안에서 솔잎과 송순으로 빚어 온 술이에요."]],"아귀찜, 통영 굴, 언양불고기"],
+["busan","부산","대선",3,5,[["대선","대선주조","부산 소주 시장 절반 이상을 차지하는 부산 대표 소주. 같은 회사의 C1, 시원도 있어요."]],[["금정산성막걸리","부산 막걸리","금정산 산성마을에서 빚는 막걸리. 누룩 향이 진해요."]],"돼지국밥, 꼼장어, 회"],
+["jeju","제주","한라산",1,6,[["한라산","한라산소주","제주 대표 소주. 투명한 병의 오리지널과 도수를 낮춘 순한 맛이 있어요."]],[["고소리술","제주 무형유산","오메기술을 고소리(소줏고리)로 내린 제주식 소주예요."],["오메기술","제주 무형유산","좁쌀로 빚는 제주 전통 맑은술이에요."]],"고기국수, 흑돼지, 고등어회"]
+];
+const $=id=>document.getElementById(id);
+let cur=new URLSearchParams(location.search).get('r')||'seoul';if(!R.some(x=>x[0]===cur))cur='seoul';
+function map(){const m=$('map');m.innerHTML='';const occ={};R.forEach(x=>occ[x[3]+','+x[4]]=x);
+ for(let r=1;r<=6;r++)for(let c=1;c<=3;c++){const x=occ[c+','+r];
+  if(!x){const g=document.createElement('div');g.className='gap';g.setAttribute('aria-hidden','true');m.append(g);continue}
+  const b=document.createElement('button');b.type='button';b.className='tile'+(x[0]==='north'?' north':'');b.setAttribute('aria-pressed',x[0]===cur);
+  b.innerHTML=`<b>${x[1]}</b><span>${x[2]}</span>`;b.onclick=()=>{cur=x[0];map();card(true)};m.append(b)}}
+function card(scroll){const x=R.find(y=>y[0]===cur),c=$('card');
+ const so=x[5].length?`<div class="sec"><h3>지역 소주</h3>${x[5].map(s=>`<div class="it"><b>${s[0]}</b><em>${s[1]}</em><p>${s[2]}</p></div>`).join('')}</div>`:'';
+ const tr=`<div class="sec"><h3>${x[0]==='north'?'이름난 술':'전통주'}</h3>${x[6].map(s=>`<div class="it"><b>${s[0]}</b><em>${s[1]}</em><p>${s[2]}</p></div>`).join('')}</div>`;
+ c.innerHTML=`<h2>${x[1]}</h2><p class="sub">${x[2]}</p>${so}${tr}<div class="sec"><h3>같이 먹으면 좋은 동네 안주</h3><p style="margin:0">${x[7]}</p><a class="go" href="./?drink=soju">이 동네 소주 생각하면서 술타에서 짠</a></div>`;
+ c.style.animation='none';c.offsetHeight;c.style.animation='';
+ try{history.replaceState(null,'',cur==='seoul'?location.pathname:'?r='+cur)}catch(e){}
+ if(scroll&&innerWidth<700)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+map();card(false);
+</script>
+</body></html>
