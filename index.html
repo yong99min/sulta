@@ -4,7 +4,6 @@
 <meta name="naver-site-verification" content="94413ef79f0e133e1e9ff11c428b4fc2456d8b22" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="canonical" href="https://sulta.kr/">
 <title>온라인 술타 — 혼술할 때 온라인 건배, 화면 속 잔으로 다 같이 짠</title>
 <meta name="description" content="온라인 술타임, 술타. 술 못 마셔도, 운전해야 해도, 혼자여도 괜찮아. 화면을 꾹 눌러 소주 따르고 모르는 사람들과 같이 짠 하는 온라인 술자리." />
 <meta name="theme-color" content="#b8431c" />
@@ -19,9 +18,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <!-- [애드센스] 승인 후 받은 <script async src="https://pagead2.googlesyndication.com/..."> 한 줄을 여기에 붙여넣기 -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&text=%EC%98%A4%EB%8E%85%ED%83%95%EB%8B%AD%EB%B0%9C%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
 /* VOICE: 퇴근길 포장마차 반말, 짧고 다정하게
    IDEA: 포장마차 주황 천막 아래 스텐 테이블, 병 하나 잔 하나
@@ -46,13 +43,13 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .count b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1}
 .row{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:0 16px;height:40px;background:var(--chip);color:var(--ink);font:400 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip{flex:none;border:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:0 16px;height:40px;background:var(--chip);color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg2);font-weight:700}
 .chip:focus-visible,.go:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .drinks{padding-top:8px}
 .drinks .chip{height:36px;font-size:14px}
 .floats{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.fb{position:absolute;bottom:40%;max-width:62%;padding:6px 11px;border-radius:14px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:400 13px/1.3 "Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:fbUp 7.5s ease-out forwards}
+.fb{position:absolute;bottom:40%;max-width:62%;padding:6px 11px;border-radius:14px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:500 13px/1.3 "Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:fbUp 7.5s ease-out forwards}
 .fb b{font-weight:700;font-size:11px;color:rgba(255,255,255,.62);margin-right:6px}
 .fb.mine{background:rgba(255,196,0,.22);border-color:rgba(255,214,90,.35)}
 @keyframes fbUp{0%{opacity:0;transform:translateY(18px) scale(.96)}12%{opacity:.95;transform:translateY(0) scale(1)}75%{opacity:.85}100%{opacity:0;transform:translateY(-150px)}}
@@ -133,6 +130,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
 .fpills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}.sharebtn{white-space:nowrap}.fpills .fpill{margin-top:0}
 .fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 11px;white-space:nowrap;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
+.age{text-align:center;font-size:12px;color:rgba(255,247,238,.55);margin:6px 0 0}
 .mango{text-align:center;margin:4px 0 10px}.mango img{display:inline-block;vertical-align:middle;opacity:.85}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px;padding:10px 0 6px}
 .foot a{color:var(--soft);text-decoration:none;padding:4px 0}.foot a:hover{color:#f26a1b}.foot a b{color:#f2f0ea;font-weight:700}
@@ -173,7 +171,7 @@ html,body{overflow-x:clip}
     <div>
       <h1>온라인 술타</h1>
       <p class="sub" id="sub">못 마셔도 짠은 같이</p>
-      <span class="fpills"><a class="fpill" href="toastmaker.html">송년회 건배사</a><a class="fpill" href="fortune.html">술운세</a><a class="fpill" href="sulbti.html">술BTI</a><a class="fpill" href="squish.html">슬랑이</a></span>
+      <span class="fpills"><a class="fpill" href="fortune.html">술운세</a><a class="fpill" href="sulbti.html">술BTI</a><a class="fpill" href="toastmaker.html">건배사</a><a class="fpill" href="squish.html">슬랑이</a></span>
       <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
     <div class="hright"><div class="count"><b id="cheers">0</b><span id="cheersLbl">오늘 짠</span></div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
@@ -704,7 +702,8 @@ html,body{overflow-x:clip}
   </div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
-  <nav class="foot"><a href="squish.html"><b>스트레스 슬랑이</b></a><a href="fortune.html"><b>오늘의 술운세</b></a><a href="sulbti.html"><b>술BTI</b></a><a href="toastmaker.html"><b>건배사 생성기</b></a><a href="menu.html"><b>메뉴 룰렛</b></a><a href="sulmap.html"><b>소주 지도</b></a><a href="jecheol.html"><b>제철 안주</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="contact.html">문의</a><a href="en.html">English</a><a href="ja.html">日本語</a><a href="privacy.html">개인정보</a></nav>
+  <nav class="foot"><a href="squish.html"><b>스트레스 슬랑이</b></a><a href="fortune.html"><b>오늘의 술운세</b></a><a href="sulbti.html"><b>술BTI</b></a><a href="toastmaker.html"><b>건배사 생성기</b></a><a href="menu.html"><b>메뉴 룰렛</b></a><a href="sulmap.html"><b>소주 지도</b></a><a href="jecheol.html"><b>제철 안주</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="contact.html">문의</a><a href="en.html">English</a><a href="ja.html">日本語</a><a href="privacy.html">개인정보</a><a href="terms.html">약관</a></nav>
+  <p class="age">만 19세 미만은 사이다로 함께해요. 마셨으면 운전은 절대 금지.</p>
   <p class="mango"><a href="https://www.mangomarket.ai.kr/service/sulta?ref=sulta&amp;src=badge" target="_blank" rel="noopener"><img src="https://storage.googleapis.com/mango-verified-img/assets/img/bm/badge-dark.svg" alt="온라인 술타 - 검은망고 등록 서비스" width="184" height="40" loading="lazy"></a></p>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
