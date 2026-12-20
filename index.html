@@ -1010,6 +1010,6 @@ const tick=()=>{for(const f of F){f.y+=f.v*(1+f.r*.35);f.w+=.012;f.x+=Math.sin(f
 const on=()=>{const r=document.documentElement.dataset.room||'tent';const show=r!=='alone';c.classList.toggle('on',show);cancelAnimationFrame(raf);raf=0;if(!show||document.hidden)return;RM?paint():tick()};
 new MutationObserver(on).observe(document.documentElement,{attributes:true,attributeFilter:['data-room']});document.addEventListener('visibilitychange',on);on();})();
 </script>
-<script type="module" src="chat.js?v=12"></script>
+<script type="module" src="chat.js?v=15"></script>
 </body>
 </html>
