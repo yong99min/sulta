@@ -29,3 +29,4 @@
 - [문의하기](https://sulta.kr/contact.html): dydals3116@naver.com
 - [개인정보처리방침](https://sulta.kr/privacy.html)
 - [English](https://sulta.kr/en.html), [日本語](https://sulta.kr/ja.html)
+- [술친구 자격 연장 문자](https://sulta.kr/msg.html): 친구 이름을 넣으면 연말 장난 문자 이미지를 만들어 카톡·스토리로 보내는 생성기

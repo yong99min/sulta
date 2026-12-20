@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>술친구 자격 연장 문자 — 연말에 친구한테 보내는 장난 문자 만들기 | 온라인 술타</title>
+<meta name="description" content="친구 이름만 넣으면 '술친구 자격 2027년까지 자동 연장' 같은 장난 문자가 완성돼요. 이미지로 저장해서 카톡, 인스타 스토리로 보내 보세요.">
+<meta property="og:title" content="술친구 자격 연장 문자 만들기">
+<meta property="og:description" content="해지 불가, 반품 불가. 친구한테 내년 술친구 자격 연장 문자를 보내 보세요.">
+<meta property="og:image" content="https://sulta.kr/og.png">
+<meta property="og:url" content="https://sulta.kr/msg.html">
+<link rel="canonical" href="https://sulta.kr/msg.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="page.css">
+<meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"술친구 자격 연장 문자","url":"https://sulta.kr/msg.html","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.form input{font:500 17px var(--body);padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);width:100%}
+.form input:focus{border-color:var(--accent);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips button{font:500 15px var(--body);padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.phone{margin:18px auto 8px;max-width:420px;background:#000;border-radius:26px;padding:20px 14px 26px;border:1px solid #2a2a2a}
+.phone .who{text-align:center;color:#9a9a9a;font-size:13px;margin-bottom:14px}
+.phone .who b{display:block;color:#eee;font-size:16px}
+.row{display:flex;align-items:flex-end;gap:8px}
+.bub{background:#3a3a3c;color:#f2f2f2;border-radius:22px;padding:16px 18px;font:400 18px/1.55 var(--body);white-space:pre-line;max-width:82%;word-break:keep-all}
+.meta{color:#8e8e93;font-size:12px;line-height:1.4;white-space:nowrap}
+.acts{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:18px auto 0}
+.btn{display:block;text-align:center;font:700 17px var(--body);padding:14px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--accent);color:#fff}
+.btn.sh{background:rgba(255,255,255,.1);color:var(--ink)}
+.btn.s{padding:10px 22px;color:#222}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#fff;color:#222;padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:100}
+#toast.on{opacity:1}
+@media (max-width:380px){.form{grid-template-columns:1fr}.bub{font-size:17px}}
+</style>
+</head>
+<body><main>
+<a class="back" href="./">술타로 돌아가기</a>
+<h1>술친구 자격 연장 문자</h1>
+<p class="lede">이름만 넣으면 끝. 올해도 같이 있어 준 친구한테, 내년 자격 연장 통보를 보내 봐.</p>
+
+<div class="form">
+  <label>받는 친구<input id="to" maxlength="8" placeholder="예: 민수" autocomplete="off"></label>
+  <label>보내는 나<input id="from" maxlength="8" placeholder="예: 용민" autocomplete="off"></label>
+</div>
+<div class="chips" id="chips" role="group" aria-label="문자 종류"></div>
+
+<div class="phone" aria-live="polite">
+  <div class="who"><b>술타</b>sulta.kr</div>
+  <div class="row"><div class="bub" id="bub"></div><div class="meta" id="meta"></div></div>
+</div>
+
+<div class="acts">
+  <button class="btn go" id="imgBtn" type="button">이미지로 보내기 (카톡, 스토리)</button>
+  <button class="btn sh" id="linkBtn" type="button">링크로 보내기 (열면 이 문자가 보여)</button>
+  <button class="btn sh" id="copyBtn" type="button">문자 내용만 복사</button>
+</div>
+<p class="note" style="text-align:center">장난 문자예요. 실제 통신사나 기관에서 보낸 문자가 아니에요.</p>
+
+<h2>이런 친구한테 보내 봐</h2>
+<p>1년 내내 하소연 들어준 친구, 갑자기 불러도 나와 준 친구, 요즘 연락이 뜸해서 미안한 친구. 길게 쓰기 쑥스러운 고마움을 장난처럼 건네기 좋아. 술 대신 밥이나 커피 약속으로 이어져도 충분해.</p>
+<p>송년회 건배사가 필요하면 <a href="toastmaker.html">건배사 생성기</a>, 친구랑 술 취향 궁합이 궁금하면 <a href="sulbti.html">술BTI</a>도 해 봐.</p>
+
+<nav class="more"><a href="squish.html">스트레스 슬랑이</a><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="msg.html">술친구 연장 문자</a><a href="toasts.html">건배사 모음</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날 가볍게</a><a href="manners.html">술자리 매너</a><a href="about.html">소개</a><a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return w+b;return w+((c-0xAC00)%28?a:b)};
+const T=[
+ ['강제 연장',(t,f)=>`[술타발신]\n\n축하드립니다!\n\n${t}님의 '${f} 술친구' 자격이\n2027년 12월 31일까지\n자동 연장되었습니다.\n\n해지 / 반품 / 잠수 / 읽씹\n모두 불가하오니 양해 바랍니다.\n\n내년에도 잘 부탁드립니다.`],
+ ['우선 배정',(t,f)=>`[술타발신]\n\n${t}님,\n2027년 ${f}의 1순위 술친구로\n우선 배정이 확정되었습니다.\n\n대기 번호: 1번\n양도 및 취소는 받지 않습니다.\n\n첫 짠 일정은 추후 통보 예정.`],
+ ['연말정산',(t,f)=>`[술타발신]\n\n2026 술친구 연말정산 안내\n\n수령인: ${t}님\n같이 웃은 날: 셀 수 없음\n들어준 하소연: 한도 초과\n\n미지급된 고마움은\n2027년에 이자 쳐서 갚겠습니다.\n\n- ${f} 드림`],
+ ['당첨',(t,f)=>`[술타발신]\n\n축하드립니다!\n\n${t}님이 '${jo(f,'이','가')} 내년에도\n꼭 보고 싶은 사람'에\n당첨되었습니다.\n\n경품: ${jo(f,'이','가')} 사는 첫 잔\n수령 기한: 없음 (평생 유효)`],
+ ['휴면 예정',(t,f)=>`[술타발신]\n\n${t}님의 술친구 계정이\n장기 미접속으로\n휴면 처리될 예정입니다.\n\n해제 방법: ${f}에게 연락하기\n(밥만 같이 먹어도 해제됩니다)`],
+ ['약관 변경',(t,f)=>`[술타발신]\n\n술친구 이용약관 변경 안내\n\n제1조 ${jo(t,'은','는')} ${f}의 술친구다.\n제2조 제1조는 바꿀 수 없다.\n\n시행일: 2027년 1월 1일\n이의 신청: 받지 않음`]
+];
+const q=new URLSearchParams(location.search);
+const clean=s=>(s||'').replace(/[<>\n\r]/g,'').trim().slice(0,8);
+let ti=Math.min(T.length-1,Math.max(0,parseInt(q.get('t')||'0',10)||0));
+if(q.get('to'))$('to').value=clean(q.get('to'));
+if(q.get('from'))$('from').value=clean(q.get('from'));
+const names=()=>[clean($('to').value)||'친구',clean($('from').value)||'나'];
+const now=new Date(),h=now.getHours(),mm=String(now.getMinutes()).padStart(2,'0');
+const time=(h<12?'오전 ':'오후 ')+((h%12)||12)+':'+mm;
+const text=()=>{const[t,f]=names();return T[ti][1](t,f)};
+
+const chips=$('chips');
+T.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed',i===ti);b.onclick=()=>{ti=i;[...chips.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===ti));render()};chips.appendChild(b)});
+function render(){$('bub').textContent=text();$('meta').innerHTML='MMS<br>'+time}
+$('to').addEventListener('input',render);$('from').addEventListener('input',render);
+render();
+
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+const link=()=>{const[t,f]=names();return 'https://sulta.kr/msg.html?to='+encodeURIComponent(t)+'&from='+encodeURIComponent(f)+'&t='+ti};
+
+async function makeImg(){
+  const F='"Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+  try{await Promise.race([Promise.all([document.fonts.load('400 44px "Noto Sans KR"'),document.fonts.load('700 44px "Noto Sans KR"')]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  x.textAlign='center';x.fillStyle='#eeeeee';x.font='700 48px '+F;x.fillText('술타',W/2,200);
+  x.fillStyle='#8e8e93';x.font='400 34px '+F;x.fillText('sulta.kr',W/2,252);
+  x.strokeStyle='#222';x.lineWidth=2;x.beginPath();x.moveTo(0,310);x.lineTo(W,310);x.stroke();
+  x.textAlign='left';x.font='400 46px '+F;
+  const maxW=640,lh=70,lines=[];
+  text().split('\n').forEach(p=>{if(!p){lines.push('');return}let cur='';for(const ch of p){if(x.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur)});
+  const bw=Math.max(...lines.map(l=>x.measureText(l).width))+88,bh=lines.length*lh+80;
+  const bx=70,by=Math.max(380,(H-bh)/2-60),r=52;
+  x.fillStyle='#3a3a3c';x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bh,r);x.arcTo(bx+bw,by+bh,bx,by+bh,r);x.arcTo(bx,by+bh,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath();x.fill();
+  x.fillStyle='#f2f2f2';lines.forEach((l,i)=>x.fillText(l,bx+44,by+40+lh*(i+.72)));
+  x.fillStyle='#8e8e93';x.font='400 32px '+F;x.fillText('MMS',bx+bw+22,by+bh-52);x.fillText(time,bx+bw+22,by+bh-10);
+  x.textAlign='center';x.fillStyle='#ffffff';x.font='700 46px '+F;x.fillText('너도 술친구한테 보내 봐',W/2,H-210);
+  x.fillStyle='#f26a1b';x.font='700 42px '+F;x.fillText('sulta.kr/msg',W/2,H-145);
+  return new Promise(res=>cv.toBlob(b=>res(new File([b],'sulta-msg.png',{type:'image/png'})),'image/png'));
+}
+function overlay(file){const u=URL.createObjectURL(file);const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px';
+  const im=document.createElement('img');im.src=u;im.alt='술친구 자격 연장 문자 이미지';im.style.cssText='max-height:72vh;max-width:100%;border-radius:14px;border:1px solid #333';
+  const t=document.createElement('p');t.style.cssText='color:#fff;text-align:center;margin:0;font-weight:700';t.textContent='이미지를 꾹 눌러서 저장한 뒤 보내 줘';
+  const c=document.createElement('button');c.type='button';c.className='btn s';c.style.background='#fff';c.textContent='닫기';c.onclick=()=>{o.remove();URL.revokeObjectURL(u)};o.append(im,t,c);document.body.appendChild(o);c.focus()}
+$('imgBtn').addEventListener('click',async()=>{const b=$('imgBtn'),old=b.textContent;b.textContent='이미지 만드는 중…';const f=await makeImg();b.textContent=old;
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'술친구 자격 연장 문자'});return}}catch(e){if(e.name==='AbortError')return}overlay(f)});
+$('linkBtn').addEventListener('click',async()=>{const[t]=names();const url=link();
+  try{if(navigator.share){await navigator.share({title:'술친구 자격 연장 문자',text:t+'님에게 문자가 도착했어',url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('링크 복사했어! 카톡에 붙여넣기')}catch(e){prompt('이 링크를 복사해 줘',url)}});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text()+'\n\n'+link());toast('복사했어! 카톡에 붙여넣기')}catch(e){toast('복사가 안 돼. 직접 길게 눌러 복사해 줘')}});
+})();
+</script>
+</body></html>
