@@ -128,6 +128,7 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 @media(max-width:400px){.controls{gap:8px}.go{padding:0 20px;font-size:17px}}
 .ad[hidden]{display:none}
 .toast{position:fixed;left:50%;top:auto;bottom:190px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff7ee;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap;z-index:30}
+.moreplay{margin:22px 0 4px}.moreplay p{margin:0 0 8px;font:700 14px "Noto Sans KR",sans-serif;color:#a9afc0}.moreplay .mp{display:flex;flex-wrap:wrap;gap:8px}.moreplay a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.38);color:#ffd88a;font:700 14px "Noto Sans KR",sans-serif;text-decoration:none}
 .fpills{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}.sharebtn{white-space:nowrap}.fpills .fpill{margin-top:0}
 .fpill{display:inline-flex;align-items:center;min-height:30px;margin-top:8px;padding:0 11px;white-space:nowrap;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.45);color:#ffd88a;font:700 13px "Noto Sans KR",sans-serif;text-decoration:none}
 .age{text-align:center;font-size:12px;color:rgba(255,247,238,.55);margin:6px 0 0}
@@ -171,13 +172,13 @@ html,body{overflow-x:clip}
     <div>
       <h1>온라인 술타</h1>
       <p class="sub" id="sub">못 마셔도 짠은 같이</p>
-      <span class="fpills"><a class="fpill" href="fortune.html">술운세</a><a class="fpill" href="sulbti.html">술BTI</a><a class="fpill" href="toastmaker.html">건배사</a><a class="fpill" href="squish.html">슬랑이</a></span>
+      
       <div class="friend" id="friendPill" hidden>친구 방 <b id="friendCode"></b><button id="friendLeave" type="button">나가기</button></div>
     </div>
     <div class="hright"><div class="count"><b id="cheers">0</b><span id="cheersLbl">오늘 짠</span></div><button class="sharebtn" id="shareTop" aria-label="친구 초대 링크 보내기">친구 초대</button><button class="sharebtn" id="bgmBtn" type="button" aria-pressed="true">브금 끄기</button></div>
   </header>
 
-  <div class="nine" id="nine" aria-live="polite"><span class="nt" id="nineText">오늘 밤 9시, 다 같이 짠</span><a class="nal" id="nineCal" href="#" download="sulta-9pm.ics">매일 9시 알림</a></div>
+  <div class="nine" id="nine" aria-live="polite"><span class="nt" id="nineText">오늘 밤 9시, 다 같이 짠</span><a class="nal" id="nineCal" href="#" download="sulta-9pm.ics">캘린더에 9시 짠 넣기</a></div>
   <div class="row" id="rooms" role="group" aria-label="장소"></div>
   <div class="row drinks" id="drinks" role="group" aria-label="마실 것"></div>
 
@@ -700,6 +701,7 @@ html,body{overflow-x:clip}
     <button class="go share" id="shareBtn" hidden>친구 불러서 짠</button>
     <button class="go light" id="newBtn" hidden>새 병 따기</button>
   </div>
+  <div class="moreplay"><p>더 놀거리</p><div class="mp"><a href="fortune.html">오늘의 술운세</a><a href="sulbti.html">술BTI 테스트</a><a href="toastmaker.html">건배사 생성기</a><a href="msg.html">술친구 연장 문자</a><a href="menu.html">메뉴 룰렛</a><a href="squish.html">스트레스 슬랑이</a></div></div>
   <div class="chatbar"><button class="chatbtn" id="chatOpen" aria-expanded="false" aria-controls="chat">채팅</button></div>
   <div class="ad" aria-label="광고" hidden><div><!-- [애드센스] 승인 후 광고 단위 코드를 이 div 안에 붙여넣고 이 안내 글자는 지우기 -->광고 자리 320×50</div></div>
   <nav class="foot"><a href="squish.html"><b>스트레스 슬랑이</b></a><a href="fortune.html"><b>오늘의 술운세</b></a><a href="sulbti.html"><b>술BTI</b></a><a href="toastmaker.html"><b>건배사 생성기</b></a><a href="msg.html"><b>술친구 연장 문자</b></a><a href="menu.html"><b>메뉴 룰렛</b></a><a href="sulmap.html"><b>소주 지도</b></a><a href="jecheol.html"><b>제철 안주</b></a><a href="toasts.html">건배사</a><a href="anju.html">안주 궁합</a><a href="glasses.html">술잔 이야기</a><a href="nextday.html">다음 날</a><a href="manners.html">매너</a><a href="about.html">소개</a><a href="contact.html">문의</a><a href="en.html">English</a><a href="ja.html">日本語</a><a href="privacy.html">개인정보</a><a href="terms.html">약관</a></nav>
@@ -754,7 +756,7 @@ const save=()=>{try{localStorage.setItem('sulta',JSON.stringify({day:new Date().
 
 function chips(el,list,key){
   el.innerHTML=list.map(o=>`<button class="chip" data-id="${o.id}" aria-pressed="${S[key]===o.id}">${o.n}</button>`).join('');
-  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.id;save();applyLook();chips(el,list,key);if(key==='room')window.dispatchEvent(new CustomEvent('sulta:room',{detail:S.room}));if(key==='drink')resetBottle(true)};
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.dataset.id;save();applyLook();chips(el,list,key);if(key==='room')window.dispatchEvent(new CustomEvent('sulta:room',{detail:S.room}));if(key==='drink'){const wasOpen=S.opened;resetBottle(true);if(wasOpen){S.opened=true;draw()}toast(((DRINKS.find(x=>x.id===S.drink)||{}).n||'').split(' ')[0]+(wasOpen?'로 바꿨어. 바로 따르면 돼':'로 바꿨어'))}};
 }
 const GL={shot:{img:'img/glass.png',y:-77,h:81,top:-72,bot:-24,clip:'M-25 -72 L25 -72 L20 -24 L-20 -24 Z',other:[-60,40]},
   beer:{img:'img/glass-beer.png',y:-113,h:117,top:-106,bot:-21,clip:'M-28 -108 L28 -108 L23 -20 L-23 -20 Z',other:[-80,58],foam:true}};
@@ -877,7 +879,7 @@ function popText(s){
   p.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.6)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.08)',offset:.25},{opacity:1,transform:'translate(-50%,-60%) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,-75%) scale(1)'}],{duration:1100,easing:'ease-out'});
 }
 $('cheerBtn').onclick=()=>{
-  S.cheered=true;S.cheers++;save();draw();
+  S.cheered=true;S.cheers++;save();bumpStreak();draw();
   const g=$('glassG'),o=$('otherG');
   tween(g,[{at:0,x:258,y:352,r:0},{at:.45,x:214,y:250,r:-12},{at:.65,x:214,y:250,r:-12},{at:1,x:258,y:352,r:0}],1200);
   tween(o,[{at:0,x:420,y:170,r:0,o:0},{at:.45,x:276,y:238,r:14,o:1},{at:.65,x:276,y:238,r:14,o:1},{at:1,x:420,y:170,r:0,o:0}],1200);
@@ -961,8 +963,10 @@ window.addEventListener('sulta:cheer',()=>{if(ninePhase()[0]==='live'&&!nineDone
   NINE=Math.max(NINE,0)+1;setTimeout(()=>popText('9시 짠!'),350);try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(e){}window.dispatchEvent(new CustomEvent('sulta:nineCheer'));nineTick()}});
 (function(){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sulta.kr//9pm//KO','BEGIN:VEVENT','UID:sulta-9pm@sulta.kr','DTSTAMP:20261205T000000Z','DTSTART;TZID=Asia/Seoul:20261206T210000','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:온라인 술타 9시 다 같이 짠','DESCRIPTION:https://sulta.kr','URL:https://sulta.kr','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:5분 뒤 다 같이 짠','TRIGGER:-PT5M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   $('nineCal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)})();
-function showCount(){const all=TOTAL>S.cheers;$('cheers').textContent=(all?TOTAL:S.cheers).toLocaleString();$('cheersLbl').textContent=all?'오늘 다 같이 짠':'오늘 짠'}
-function subLine(){showCount();const p=[];if(ONLINE>1)p.push('지금 '+ONLINE+'명 같이 있어');if(S.cheers>0&&TOTAL>S.cheers)p.push('내 짠 '+S.cheers+'번');$('sub').textContent=p.length?p.join(', '):'못 마셔도 짠은 같이';}
+function showCount(){const all=TOTAL>=30&&TOTAL>S.cheers;$('cheers').textContent=(all?TOTAL:S.cheers).toLocaleString();$('cheersLbl').textContent=all?'오늘 다 같이 짠':'내 짠';const n=all?TOTAL:S.cheers;$('cheers').parentElement.style.visibility=n>0?'visible':'hidden'}
+function streak(){try{const d=JSON.parse(localStorage.getItem('sulta-streak')||'{}');const K=Date.now()+9*3600e3,t=new Date(K).toISOString().slice(0,10),y=new Date(K-864e5).toISOString().slice(0,10);return d.last===t||d.last===y?d.n||0:0}catch(e){return 0}}
+function bumpStreak(){try{const d=JSON.parse(localStorage.getItem('sulta-streak')||'{}');const K=Date.now()+9*3600e3,t=new Date(K).toISOString().slice(0,10),y=new Date(K-864e5).toISOString().slice(0,10);if(d.last===t)return;const n=d.last===y?(d.n||0)+1:1;localStorage.setItem('sulta-streak',JSON.stringify({last:t,n}))}catch(e){}}
+function subLine(){showCount();const p=[];if(ONLINE>1)p.push('지금 '+ONLINE+'명 같이 있어');if(S.cheers>0&&TOTAL>=30&&TOTAL>S.cheers)p.push('내 짠 '+S.cheers+'번');const st=streak();if(st>=2)p.push('연속 '+st+'일째 짠');$('sub').textContent=p.length?p.join(', '):'못 마셔도 짠은 같이';}
 const SEEN=new Set(),FQ=[];let fbLive=0;
 const BAD=/(https?:|www\.|\.com|\.kr|\.net|discord|텔레|tele|오픈채팅|카톡\s*아이디|시발|씨발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|좃|개새|새끼|ㅅㄲ|썅|니애미|느금|꺼져|섹스|야동|토토|바카라|도박)/i;
 function fbShow(){if(!FQ.length||fbLive>=2||document.hidden)return;const m=FQ.shift();const el=document.createElement('div');el.className='fb'+(m.mine?' mine':'');
@@ -972,7 +976,8 @@ setInterval(fbShow,3200);
 window.addEventListener('sulta:float',e=>{for(const m of e.detail){if(SEEN.has(m.id))continue;SEEN.add(m.id);if(!m.text||BAD.test(m.text.replace(/\s/g,''))||BAD.test(m.text))continue;FQ.push(m)}while(FQ.length>6)FQ.shift();fbShow()});
 window.addEventListener('sulta:online',e=>{ONLINE=e.detail||0;subLine()});
 window.addEventListener('sulta:total',e=>{const v=Number(e.detail)||0;if(v>=TOTAL){TOTAL=v;subLine()}});
-window.addEventListener('sulta:remote-cheer',e=>{const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
+window.addEventListener('sulta:join',e=>{toast(e.detail+'님이 들어왔어! 같이 짠 하자');play('clink',.3);try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(err){}});
+window.addEventListener('sulta:remote-cheer',e=>{try{navigator.vibrate&&navigator.vibrate(40)}catch(err){}const t=$('toast');t.textContent=e.detail+'님이 짠!';t.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2200});play('clink',.35)});
 chips($('rooms'),ROOMS,'room');chips($('drinks'),DRINKS,'drink');applyLook();draw();bgmUI();$('bgmBtn').onclick=e=>{e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem('sulta-bgm',bgmOn?'on':'off')}catch(_){};if(bgmOn)bgm.play().catch(()=>{});else bgm.pause();bgmUI()};
 }
 

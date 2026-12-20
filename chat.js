@@ -11,8 +11,13 @@ const ACTIVE_MS = 150000; // 2분 30초 안에 신호가 있으면 접속 중으
 
 const ADJ = ['졸린', '퇴근한', '배고픈', '취한척하는', '야근한', '월요일의', '수줍은', '심심한', '조용한', '신난'];
 const NOUN = ['너구리', '고양이', '오리', '감자', '두부', '수달', '펭귄', '만두', '곰', '참새'];
-const BAD = ['시발', '씨발', 'ㅅㅂ', '병신', 'ㅂㅅ', '좆', '존나', '개새', 'fuck'];
-const clean = t => BAD.reduce((s, w) => s.split(w).join('♡'.repeat(w.length)), t);
+// 욕설·비하: 화면에서 하트로 가림
+const BAD = ['시발', '씨발', '씨빨', '시빨', 'ㅅㅂ', 'ㅆㅂ', '병신', 'ㅂㅅ', 'ㅄ', '좆', '존나', '졸라', '개새', '개색', '새끼', '지랄', 'ㅈㄹ', '닥쳐', '꺼져', '미친놈', '미친년', '개년', '느금', '니애미', '니미', '애미뒤', '패드립', '한남충', '김치녀', '틀딱', '급식충', '맘충', '장애인새끼', 'fuck', 'shit', 'bitch'];
+const clean = t => { const low = t.toLowerCase(); let out = t; BAD.forEach(w => { let i = low.indexOf(w); while (i >= 0) { out = out.slice(0, i) + '♡'.repeat(w.length) + out.slice(i + w.length); i = low.indexOf(w, i + w.length); } }); return out; };
+// 아예 못 보내는 것: 연락처·외부 유도·성적인 말
+const BLOCK = [/01[016789][\s.\-]*\d{3,4}[\s.\-]*\d{4}/, /\d{2,3}[\s.\-]\d{3,4}[\s.\-]\d{4}/, /open\.kakao|오픈\s*(채팅|톡|챗)|카톡\s*(아이디|id|친추)|텔레\s*그램|텔레\s*아이디|라인\s*아이디|인스타\s*(아이디|팔로|맞팔)|디엠|dm\s*줘|번호\s*(줘|좀|교환)/i, /섹스|섹파|야동|몸캠|자위|보지|자지|가슴\s*사진|조건\s*만남|조건녀|용돈\s*(줄|드림|알바)|만남\s*(가능|원해)|원나잇|ㅅㅅ/i];
+const blocked = t => BLOCK.some(r => r.test(t.replace(/\s+/g, ' ')));
+const maskContact = t => t.replace(/01[016789][\s.\-]*\d{3,4}[\s.\-]*\d{4}/g, '(연락처 생략)');
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -71,7 +76,7 @@ async function start() {
   }
 
   let room = null;
-  let lastSend = 0;
+  let lastSend = 0, recent = [];
   const joinedAt = Date.now();
   const isFriend = () => !!room && room.startsWith('f_');
 
@@ -82,10 +87,15 @@ async function start() {
   addEventListener('pagehide', () => leave(room));
   document.addEventListener('visibilitychange', () => { if (document.hidden) leave(room); else { beat().then(refreshCounts); } syncLive(); });
 
-  let people = [];
+  let people = [], seenOnce = false;
   const countRoom = async r => {
     const d = await rest(`presence/${r}`, 'GET', undefined, `&orderBy=%22ts%22&startAt=${Date.now() - ACTIVE_MS}`);
-    if (r === room) people = d ? Object.entries(d).filter(([k]) => k !== uid).map(([, v]) => v && v.nick).filter(Boolean) : [];
+    if (r === room) {
+      const prev = people;
+      people = d ? Object.entries(d).filter(([k]) => k !== uid).map(([, v]) => v && v.nick).filter(Boolean) : [];
+      if (isFriend() && seenOnce) people.filter(n => !prev.includes(n)).slice(0, 2).forEach(n => window.dispatchEvent(new CustomEvent('sulta:join', { detail: n })));
+      seenOnce = true;
+    }
     return d ? Object.keys(d).length : 0;
   };
   function label(n) {
@@ -135,12 +145,15 @@ async function start() {
     const li = document.createElement('li');
     if (mine) li.className = 'me';
     li.dataset.uid = m.uid;
+    if (id) li.dataset.mid = id;
     const head = document.createElement('div'); head.className = 'mh';
     const b = document.createElement('b'); b.textContent = m.nick; head.append(b);
     if (DRINK[m.d]) { const t = document.createElement('i'); t.className = 'dt ' + DRINK[m.d][1]; t.textContent = DRINK[m.d][0]; head.append(t); }
     if (typeof m.ts === 'number') { const tm = document.createElement('time'); tm.textContent = ago(m.ts); tm.dataset.ts = m.ts; head.append(tm); }
     li.append(head);
-    const text = clean(nolink(m.text));
+    if (m.k !== 'toast' && blocked(m.text)) return;
+    if (id && gone.has(id)) return;
+    const text = clean(maskContact(nolink(m.text)));
     if (m.k === 'toast') {
       li.classList.add('tmsg');
       const [a, c] = text.split(' / ');
@@ -168,25 +181,44 @@ async function start() {
       const span = document.createElement('span'); span.textContent = text; li.append(span);
     }
     if (!mine) {
+      const rep = document.createElement('button');
+      rep.type = 'button'; rep.className = 'hide rep'; rep.textContent = '신고';
+      rep.onclick = e => {
+        e.stopPropagation();
+        if (id) rest(`reports/${room}/${id}/${uid}`, 'PUT', TS);
+        hidden.push(m.uid); store.set('sulta-hidden', JSON.stringify(hidden.slice(-200)));
+        list.querySelectorAll(`li[data-uid="${CSS.escape(m.uid)}"]`).forEach(x => x.remove());
+        sys('신고했어. 이 사람 글은 이제 안 보여. 여러 명이 신고한 글은 모두에게 가려져');
+      };
       const hide = document.createElement('button');
       hide.type = 'button'; hide.className = 'hide'; hide.textContent = '가리기';
       hide.onclick = () => {
         hidden.push(m.uid); store.set('sulta-hidden', JSON.stringify(hidden.slice(-200)));
         list.querySelectorAll(`li[data-uid="${CSS.escape(m.uid)}"]`).forEach(x => x.remove());
       };
-      head.append(hide);
-      li.onclick = e => { if (e.target !== hide && !e.target.closest('.join')) li.classList.toggle('open'); };
+      head.append(hide, rep);
+      li.onclick = e => { if (e.target !== hide && e.target !== rep && !e.target.closest('.join')) li.classList.toggle('open'); };
     }
     list.append(li);
     while (list.children.length > 60) list.firstChild.remove();
     list.scrollTop = list.scrollHeight;
   }
   setInterval(() => { if (!sheet.hidden) list.querySelectorAll('time[data-ts]').forEach(t => { t.textContent = ago(+t.dataset.ts); }); }, 30000);
+  // 신고가 2명 이상 쌓인 글은 모두에게 가림
+  const gone = new Set();
+  async function loadReports(r) {
+    const d = await rest(`reports/${r}`, 'GET');
+    if (!d || r !== room) return;
+    Object.entries(d).forEach(([mid, who]) => { if (who && Object.keys(who).length >= 2) gone.add(mid); });
+    gone.forEach(mid => { const li = list.querySelector(`li[data-mid="${CSS.escape(mid)}"]`); if (li) li.remove(); });
+  }
   function detach() { liveOff.forEach(f => f()); liveOff = []; liveRoom = null; }
   function attach() {
     if (liveRoom === room) return;
     detach(); list.innerHTML = '';
     liveRoom = room;
+    sys('욕설·연락처·홍보 글은 자동으로 가려져. 이상한 글은 눌러서 신고해 줘');
+    loadReports(room);
     const q = query(ref(db, `messages/${room}`), orderByChild('ts'), startAt(Date.now() - 86400000), limitToLast(40));
     liveOff.push(onChildAdded(q, s => { const m = s.val(); if (m && typeof m.text === 'string') line(m, m.uid === uid, s.key); }));
     const cq = query(ref(db, `cheers/${room}`), orderByChild('ts'), startAt(joinedAt));
@@ -206,7 +238,7 @@ async function start() {
   function enter(r) {
     if (r === room) return;
     leave(room);
-    room = r;
+    room = r; seenOnce = false; people = [];
     beat().then(refreshCounts);
     if (liveRoom) detach();
     syncLive();
@@ -217,7 +249,13 @@ async function start() {
     text = String(text || '').trim().slice(0, 100);
     if (!text) return false;
     if (Date.now() - lastSend < 1500) return false;
-    lastSend = Date.now();
+    if (!k && blocked(text)) { sys('연락처, 외부 연락 유도, 성적인 말은 보낼 수 없어'); return false; }
+    const now = Date.now();
+    recent = recent.filter(x => now - x.t < 30000);
+    if (recent.length >= 6) { sys('잠깐 쉬었다가 보내 줘. 30초에 6개까지야'); return false; }
+    if (recent.some(x => x.s === text && now - x.t < 15000)) { sys('같은 말은 조금 있다가 다시 보내 줘'); return false; }
+    recent.push({ s: text, t: now });
+    lastSend = now;
     const msg = { uid, nick, text, ts: TS };
     const d = myDrink(); if (d) msg.d = d;
     if (k) msg.k = k;

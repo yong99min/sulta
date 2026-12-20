@@ -42,6 +42,17 @@
         ".write": "auth != null",
         ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
       }
+    },
+    "reports": {
+      "$room": {
+        ".read": true,
+        "$msg": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.val() === now"
+          }
+        }
+      }
     }
   }
 }
