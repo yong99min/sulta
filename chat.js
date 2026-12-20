@@ -57,7 +57,7 @@ async function start() {
   const V = '10.12.2', base = `https://www.gstatic.com/firebasejs/${V}/`;
   const { initializeApp } = await import(base + 'firebase-app.js');
   const { getAuth, signInAnonymously, onAuthStateChanged } = await import(base + 'firebase-auth.js');
-  const { getDatabase, ref, onChildAdded, query, limitToLast, orderByChild, startAt, goOffline, goOnline } = await import(base + 'firebase-database.js');
+  const { getDatabase, ref, onChildAdded, onChildRemoved, query, limitToLast, orderByChild, startAt, goOffline, goOnline, set, push, remove, onDisconnect } = await import(base + 'firebase-database.js');
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -105,6 +105,7 @@ async function start() {
     openBtn.textContent = isFriend() ? `친구 방 채팅 · ${n}명` : room === 'all' ? `채팅 · 지금 ${n}명` : `${roomName(room)} · ${n}명`;
     who.textContent = isFriend() ? `친구 방, 우리끼리만 보여. 나는 ${nick}` : `${roomName(room)}, 나는 ${nick}`;
     const rb = $('chatRooms'); if (rb) rb.hidden = isFriend();
+    if (vbar) vbar.hidden = !isFriend();
     const pp = $('chatPeople');
     if (pp) {
       const names = people.slice(0, 3).join(', ');
@@ -231,7 +232,7 @@ async function start() {
     }));
   }
   function syncLive() {
-    const want = !document.hidden && (!sheet.hidden || isFriend());
+    const want = (!document.hidden && (!sheet.hidden || isFriend())) || vOn;
     clearTimeout(offTimer);
     if (want) { goOnline(db); attach(); }
     else offTimer = setTimeout(() => { detach(); goOffline(db); }, document.hidden ? 0 : 30000);
@@ -240,6 +241,7 @@ async function start() {
 
   function enter(r) {
     if (r === room) return;
+    if (vOn) vLeave();
     leave(room);
     room = r; seenOnce = false; people = [];
     beat().then(refreshCounts);
@@ -335,6 +337,94 @@ async function start() {
     if (r !== room) { enter(r); sys(`${roomName(r)}에 들어왔어`); }
   }
   if ($('chatRooms')) $('chatRooms').onclick = () => showPick(pick.hidden);
+
+  // ---------- 음성 (친구 방 전용. 기기끼리 바로 연결, 녹음·저장 안 함)
+  const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+  let vOn = false, vRoom = null, stream = null, micOn = true, peers = {}, pend = {}, vOff = [], vNames = {};
+  const vbar = $('voiceBar'), vbtn = $('voiceBtn'), vmic = $('voiceMic'), vinfo = $('voiceInfo');
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent);
+  function vUI() {
+    if (!vbar) return;
+    const others = Object.keys(vNames).filter(k => k !== uid).map(k => vNames[k]);
+    vbtn.textContent = vOn ? '음성 나가기' : '음성 참여';
+    vbtn.classList.toggle('on', vOn);
+    vmic.hidden = !vOn; vmic.textContent = micOn ? '마이크 켜짐' : '마이크 꺼짐'; vmic.classList.toggle('off', !micOn);
+    vinfo.textContent = vOn ? (others.length ? `같이 듣는 중: ${others.slice(0, 3).join(', ')}${others.length > 3 ? ` 외 ${others.length - 3}명` : ''}` : '친구가 들어오면 바로 연결돼') : (others.length ? `${others.slice(0, 2).join(', ')} 음성 중` : '친구랑 목소리로 같이 마셔');
+  }
+  const sigTo = (to, type, data) => push(ref(db, `voice/${vRoom}/sig/${to}`), { from: uid, type, data });
+  function peer(id) {
+    if (peers[id]) return peers[id];
+    const pc = new RTCPeerConnection({ iceServers: ICE });
+    stream.getTracks().forEach(t => pc.addTrack(t, stream));
+    const au = document.createElement('audio'); au.autoplay = true; au.setAttribute('playsinline', ''); au.hidden = true; document.body.append(au);
+    pc.ontrack = e => { au.srcObject = e.streams[0]; au.play().catch(() => {}); };
+    pc.onicecandidate = e => { if (e.candidate) sigTo(id, 'ice', JSON.stringify(e.candidate)); };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') { drop(id); sys(`${vNames[id] || '친구'}님이랑 음성 연결이 안 됐어. 와이파이로 바꿔서 다시 해 볼래?`); } };
+    const p = { pc, au, q: pend[id] || [] }; delete pend[id];
+    peers[id] = p; return p;
+  }
+  const flush = p => { p.q.forEach(c => p.pc.addIceCandidate(c).catch(() => {})); p.q = []; };
+  function drop(id) { const p = peers[id]; if (!p) return; try { p.pc.close(); } catch (e) {} p.au.remove(); delete peers[id]; }
+  async function onSig(s) {
+    const m = s.val(); remove(s.ref).catch(() => {});
+    if (!m || !vOn || !m.from) return;
+    const from = m.from;
+    try {
+      if (m.type === 'offer') {
+        const p = peer(from);
+        await p.pc.setRemoteDescription(JSON.parse(m.data)); flush(p);
+        await p.pc.setLocalDescription(await p.pc.createAnswer());
+        sigTo(from, 'answer', JSON.stringify(p.pc.localDescription));
+      } else if (m.type === 'answer') {
+        const p = peers[from]; if (p) { await p.pc.setRemoteDescription(JSON.parse(m.data)); flush(p); }
+      } else if (m.type === 'ice') {
+        const c = JSON.parse(m.data), p = peers[from];
+        if (p && p.pc.remoteDescription) p.pc.addIceCandidate(c).catch(() => {});
+        else if (p) p.q.push(c); else (pend[from] = pend[from] || []).push(c);
+      }
+    } catch (e) { console.warn('voice', e); }
+  }
+  async function call(id) {
+    const p = peer(id);
+    await p.pc.setLocalDescription(await p.pc.createOffer());
+    sigTo(id, 'offer', JSON.stringify(p.pc.localDescription));
+  }
+  async function vJoin() {
+    if (!isFriend()) return;
+    if (!navigator.mediaDevices || !window.RTCPeerConnection) { sys('이 브라우저는 음성을 못 써. 사파리나 크롬으로 열어 줘'); return; }
+    if (inApp) sys('카톡·인스타 안에서는 마이크가 막힐 수 있어. 안 되면 사파리로 열어 줘');
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false }); }
+    catch (e) { sys('마이크 권한이 없어서 음성을 못 켰어. 브라우저 설정에서 마이크를 허용해 줘'); return; }
+    vOn = true; micOn = true; vRoom = room; vNames = {};
+    goOnline(db); syncLive();
+    const me = ref(db, `voice/${vRoom}/members/${uid}`), myBox = ref(db, `voice/${vRoom}/sig/${uid}`);
+    onDisconnect(me).remove(); onDisconnect(myBox).remove();
+    await set(me, { nick });
+    const mref = ref(db, `voice/${vRoom}/members`);
+    vOff.push(onChildAdded(myBox, onSig));
+    vOff.push(onChildAdded(mref, s => {
+      const id = s.key, v = s.val() || {}; vNames[id] = v.nick || '친구'; vUI();
+      if (id === uid || !vOn) return;
+      if (uid < id) call(id).catch(() => {});
+      try { if (typeof window.sultaPlay === 'function') window.sultaPlay('clink', .25); } catch (e) {}
+    }));
+    vOff.push(onChildRemoved(mref, s => { const id = s.key; delete vNames[id]; if (id !== uid) drop(id); vUI(); }));
+    sys('음성 켰어. 친구가 음성 참여를 누르면 바로 들려');
+    vUI();
+  }
+  function vLeave() {
+    if (!vOn) return;
+    vOn = false;
+    vOff.forEach(f => f()); vOff = [];
+    Object.keys(peers).forEach(drop); pend = {};
+    if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+    remove(ref(db, `voice/${vRoom}/members/${uid}`)).catch(() => {});
+    remove(ref(db, `voice/${vRoom}/sig/${uid}`)).catch(() => {});
+    vNames = {}; vRoom = null; vUI(); syncLive();
+  }
+  if (vbtn) vbtn.onclick = () => { vOn ? vLeave() : vJoin(); };
+  if (vmic) vmic.onclick = () => { micOn = !micOn; if (stream) stream.getAudioTracks().forEach(t => { t.enabled = micOn; }); vUI(); };
+  addEventListener('pagehide', () => vLeave());
 
   const dayKey = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
   const pushTotal = n => window.dispatchEvent(new CustomEvent('sulta:total', { detail: n || 0 }));

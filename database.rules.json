@@ -53,6 +53,27 @@
           }
         }
       }
+    },
+    "voice": {
+      "$room": {
+        "members": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && $room.beginsWith('f_')",
+            ".validate": "!newData.exists() || (newData.child('nick').isString() && newData.child('nick').val().length <= 16)"
+          }
+        },
+        "sig": {
+          "$to": {
+            ".read": "auth != null && auth.uid === $to",
+            ".write": "auth != null && auth.uid === $to && !newData.exists()",
+            "$id": {
+              ".write": "auth != null && $room.beginsWith('f_') && ((auth.uid === $to && !newData.exists()) || (!data.exists() && newData.child('from').val() === auth.uid))",
+              ".validate": "!newData.exists() || (newData.child('type').isString() && newData.child('data').isString() && newData.child('data').val().length < 20000)"
+            }
+          }
+        }
+      }
     }
   }
 }
