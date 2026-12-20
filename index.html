@@ -82,6 +82,16 @@ h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-s
 .chatbtn:disabled{opacity:.75;cursor:default}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:520px;margin:0 auto;height:min(62vh,520px);background:#191513;color:#fff7ee;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom)}
 .sheet[hidden]{display:none}
+.rpick{flex:1;overflow-y:auto;padding:4px 16px 12px}.rpick[hidden]{display:none}
+.rpick h3{margin:12px 0 8px;font:700 13px "Noto Sans KR",sans-serif;color:rgba(255,247,238,.6)}
+.rpick .rl{display:flex;flex-direction:column;gap:8px}
+.rpick .rb{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 14px;border:1px solid rgba(255,178,107,.3);border-radius:12px;background:#2c2622;color:#fff7ee;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;text-align:left}
+.rpick .rb small{font-weight:500;font-size:13px;color:#ffb26b;white-space:nowrap;margin-left:10px}
+.rpick .rb.on{border-color:#ffb26b;background:#3a2c22}
+.rpick .rb:disabled{opacity:.5;cursor:default}
+.rpick .tp{display:flex;flex-wrap:wrap;gap:8px}
+.rpick .tp button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,247,238,.25);background:none;color:#fff7ee;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.rpick .empty{font-size:13px;color:rgba(255,247,238,.55);margin:2px 0 0}
 .sheet header{padding:14px 16px 8px;align-items:center}
 .sheet header p{margin:0;font-size:14px;color:rgba(255,247,238,.7)}
 .sheet header button{border:0;background:none;color:#fff7ee;font:700 15px "Noto Sans KR",sans-serif;height:44px;padding:0 6px;cursor:pointer}
@@ -709,7 +719,8 @@ html,body{overflow-x:clip}
   <p class="mango"><a href="https://www.mangomarket.ai.kr/service/sulta?ref=sulta&amp;src=badge" target="_blank" rel="noopener"><img src="https://storage.googleapis.com/mango-verified-img/assets/img/bm/badge-dark.svg" alt="온라인 술타 - 검은망고 등록 서비스" width="184" height="40" loading="lazy"></a></p>
 </div>
 <section class="sheet" id="chat" hidden aria-label="채팅">
-  <header><div class="cw"><p id="chatWho">채팅</p><p id="chatPeople"></p></div><div><button id="chatName" type="button">이름 바꾸기</button><button id="chatClose">닫기</button></div></header>
+  <header><div class="cw"><p id="chatWho">채팅</p><p id="chatPeople"></p></div><div><button id="chatRooms" type="button" hidden>방 고르기</button><button id="chatName" type="button">이름 바꾸기</button><button id="chatClose">닫기</button></div></header>
+  <div class="rpick" id="roomPick" hidden></div>
   <ul id="chatList"></ul>
   <div class="quick" id="chatQuick"><button type="button" data-k="toast" class="qt">건배 제의</button><button type="button">짠!</button><button type="button">수고했어</button><button type="button">ㅋㅋㅋ</button><button type="button">오늘 뭐 마셔?</button></div>
   <form id="chatForm"><input id="chatInput" maxlength="100" placeholder="한마디 하고 가" autocomplete="off" disabled /><button disabled>보내기</button></form>

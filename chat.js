@@ -6,7 +6,10 @@ import { firebaseConfig } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
 const openBtn = $('chatOpen'), sheet = $('chat'), list = $('chatList'), form = $('chatForm'), input = $('chatInput'), who = $('chatWho');
-const PUBLIC = ['all']; // 장소 상관없이 공개 채팅은 하나
+// 공개 방: 모두의 술자리 + 주제별 방(사람 있을 때만 목록에 보임, 한 방 8명)
+const TOPICS = [['work', '퇴근 한잔'], ['solo', '혼술러 모임'], ['late', '야근 끝나고'], ['talk', '그냥 수다']];
+const MAX_ROOM = 8, SLOTS = 3;
+const roomName = r => { if (r === 'all') return '모두의 술자리'; const m = /^p_(\w+?)(\d)$/.exec(r || ''); const t = m && TOPICS.find(x => x[0] === m[1]); return t ? t[1] + (m[2] !== '1' ? ` ${m[2]}번방` : '') : '모두의 술자리'; };
 const ACTIVE_MS = 150000; // 2분 30초 안에 신호가 있으면 접속 중으로 셈
 
 const ADJ = ['졸린', '퇴근한', '배고픈', '취한척하는', '야근한', '월요일의', '수줍은', '심심한', '조용한', '신난'];
@@ -99,8 +102,9 @@ async function start() {
     return d ? Object.keys(d).length : 0;
   };
   function label(n) {
-    openBtn.textContent = isFriend() ? `친구 방 채팅 · ${n}명` : `채팅 · 지금 ${n}명`;
-    who.textContent = isFriend() ? `친구 방, 우리끼리만 보여. 나는 ${nick}` : `모두의 술자리, 나는 ${nick}`;
+    openBtn.textContent = isFriend() ? `친구 방 채팅 · ${n}명` : room === 'all' ? `채팅 · 지금 ${n}명` : `${roomName(room)} · ${n}명`;
+    who.textContent = isFriend() ? `친구 방, 우리끼리만 보여. 나는 ${nick}` : `${roomName(room)}, 나는 ${nick}`;
+    const rb = $('chatRooms'); if (rb) rb.hidden = isFriend();
     const pp = $('chatPeople');
     if (pp) {
       const names = people.slice(0, 3).join(', ');
@@ -109,11 +113,10 @@ async function start() {
   }
   async function refreshCounts() {
     if (document.hidden || !room) return;
-    const nums = await Promise.all(PUBLIC.map(countRoom));
-    const total = nums.reduce((a, b) => a + b, 0);
-    window.dispatchEvent(new CustomEvent('sulta:online', { detail: total }));
+    const n = await countRoom(room);
+    window.dispatchEvent(new CustomEvent('sulta:online', { detail: n }));
     rest(`stats/${dayKey()}`, 'GET').then(pushTotal).catch(() => {});
-    label(isFriend() ? await countRoom(room) : nums[PUBLIC.indexOf(room)]);
+    label(n);
   }
   setInterval(refreshCounts, 30000);
   // 메인 화면에 떠다니는 말풍선용: 실시간 연결 없이 20초마다 최근 10분 메시지만 가볍게 가져옴
@@ -288,6 +291,51 @@ async function start() {
     beat().then(refreshCounts);
   };
 
+  // ---------- 방 고르기
+  const pick = $('roomPick');
+  const pubRoom = () => { try { const r = sessionStorage.getItem('sulta-proom'); return r && (r === 'all' || /^p_[a-z]+\d$/.test(r)) ? r : 'all'; } catch (e) { return 'all'; } };
+  function showPick(on) {
+    pick.hidden = !on; [list, form, quick].forEach(el => { if (el) el.style.display = on ? 'none' : ''; });
+    $('chatRooms').textContent = on ? '채팅으로' : '방 고르기';
+    if (on) renderPick();
+  }
+  async function renderPick() {
+    pick.innerHTML = '<p class="empty">방 둘러보는 중…</p>';
+    const ids = ['all'].concat(...TOPICS.map(([t]) => Array.from({ length: SLOTS }, (_, i) => `p_${t}${i + 1}`)));
+    const nums = await Promise.all(ids.map(r => r === room ? Promise.resolve(people.length + 1) : countRoom(r)));
+    const cnt = Object.fromEntries(ids.map((r, i) => [r, nums[i]]));
+    pick.innerHTML = '';
+    const h1 = document.createElement('h3'); h1.textContent = '지금 열린 방'; pick.append(h1);
+    const rl = document.createElement('div'); rl.className = 'rl'; pick.append(rl);
+    ids.filter(r => r === 'all' || cnt[r] > 0 || r === room).forEach(r => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rb' + (r === room ? ' on' : '');
+      const full = r !== 'all' && cnt[r] >= MAX_ROOM && r !== room;
+      b.textContent = roomName(r);
+      const sm = document.createElement('small'); sm.textContent = r === room ? `여기 있어 · ${cnt[r]}명` : full ? '꽉 찼어' : `${cnt[r]}명`; b.append(sm);
+      b.disabled = full;
+      b.onclick = () => go(r);
+      rl.append(b);
+    });
+    if (ids.every(r => r === 'all' || !cnt[r])) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = '아직 주제 방은 없어. 하나 열어 볼래?'; pick.append(p); }
+    const h2 = document.createElement('h3'); h2.textContent = '새 방 열기'; pick.append(h2);
+    const tp = document.createElement('div'); tp.className = 'tp'; pick.append(tp);
+    TOPICS.forEach(([t, n]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.onclick = () => {
+        const slots = Array.from({ length: SLOTS }, (_, i) => `p_${t}${i + 1}`);
+        const r = slots.find(x => cnt[x] > 0 && cnt[x] < MAX_ROOM) || slots.find(x => !cnt[x]) || slots[0];
+        go(r);
+      };
+      tp.append(b);
+    });
+  }
+  function go(r) {
+    try { sessionStorage.setItem('sulta-proom', r); } catch (e) {}
+    showPick(false);
+    if (r !== room) { enter(r); sys(`${roomName(r)}에 들어왔어`); }
+  }
+  if ($('chatRooms')) $('chatRooms').onclick = () => showPick(pick.hidden);
+
   const dayKey = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
   const pushTotal = n => window.dispatchEvent(new CustomEvent('sulta:total', { detail: n || 0 }));
   window.addEventListener('sulta:cheer', () => {
@@ -301,9 +349,9 @@ async function start() {
   const pollNine = () => { const ph = window.ninePhase ? window.ninePhase()[0] : 'before'; if (ph !== 'before' && !document.hidden) rest(nineKey(), 'GET').then(pushNine).catch(() => {}); };
   pollNine(); setInterval(() => { const ph = window.ninePhase ? window.ninePhase()[0] : 'before'; if (ph === 'live' || Math.random() < .1) pollNine(); }, 8000);
   // 장소를 바꿔도 공개 채팅방은 그대로
-  window.addEventListener('sulta:friend', e => enter(e.detail ? 'f_' + e.detail : 'all'));
+  window.addEventListener('sulta:friend', e => { showPick(false); enter(e.detail ? 'f_' + e.detail : pubRoom()); });
   form.querySelector('button').disabled = false;
   input.disabled = false;
   const code = window.sultaFriendCode && window.sultaFriendCode();
-  enter(code ? 'f_' + code : 'all');
+  enter(code ? 'f_' + code : pubRoom());
 }
