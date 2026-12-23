@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://sulta.kr/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://sulta.kr/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://sulta.kr/squish.html</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://sulta.kr/fortune.html</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://sulta.kr/sulbti.html</loc><lastmod>2026-12-02</lastmod></url>
@@ -20,4 +20,6 @@
   <url><loc>https://sulta.kr/sulmap.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://sulta.kr/terms.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sulta.kr/msg.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://sulta.kr/somaek.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://sulta.kr/soju-swirl.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

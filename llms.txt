@@ -30,3 +30,5 @@
 - [개인정보처리방침](https://sulta.kr/privacy.html)
 - [English](https://sulta.kr/en.html), [日本語](https://sulta.kr/ja.html)
 - [술친구 자격 연장 문자](https://sulta.kr/msg.html): 친구 이름을 넣으면 연말 장난 문자 이미지를 만들어 카톡·스토리로 보내는 생성기
+- [소맥 말기](https://sulta.kr/somaek.html): 소맥 비율, 따르는 순서, 숟가락으로 치는 이유, 조심할 점
+- [소주 회오리 이야기](https://sulta.kr/soju-swirl.html): 소주병 회오리와 병 바닥 치기의 유래와 방법
