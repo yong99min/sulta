@@ -100,8 +100,8 @@ a{color:inherit}
 .cta:active,.cta.held{transform:scale(.97)}
 .cta.zzan{background:var(--zzan);height:72px;font-size:34px;box-shadow:0 0 0 6px rgba(255,194,30,.18)}
 .cta:disabled{opacity:.6;cursor:default}
-.side{display:flex;justify-content:center;gap:14px;min-height:0}
-.side{gap:8px}.side button{margin-top:10px;height:44px;padding:0 18px;border:1.5px solid var(--acc);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
+.side{display:flex;flex-direction:column}
+.side button{margin-top:10px;width:100%;height:54px;border:2px solid var(--cta);border-radius:16px;background:var(--card);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}.side button:active{transform:scale(.97)}
 .side button[hidden]{display:none}
 
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
@@ -190,7 +190,7 @@ a{color:inherit}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
-<div class="app">
+<div class="app" id="app">
   <header class="top">
     <h1 class="logo" aria-label="온라인 술타">술타<i>.</i></h1>
     <div class="pill" id="countPill"><span id="cheersLbl">오늘 짠</span><b id="cheers">0</b><span>번</span></div>
@@ -216,7 +216,7 @@ a{color:inherit}
   <div class="gauge" aria-hidden="true"><div class="bar"><i id="bar"></i></div><small id="left">병에 7잔</small></div>
   <p class="hint" id="hint" aria-live="polite">버튼을 꾹 누르고 있으면 따라져</p>
   <button class="cta" id="cta" type="button">꾹 눌러 따르기</button>
-  <div class="side"><button id="swirlBtn" type="button" hidden>회오리 치고 따기</button><button id="somaekBtn" type="button" hidden>소주 타서 소맥 말기</button></div>
+  <div class="side"><button id="swirlBtn" type="button" hidden>회오리 치고 따기</button></div>
 
   <nav class="tiles" aria-label="바로 가기">
     <a class="tile" id="nine" href="#" download="sulta-9pm.ics"><b>밤 9시 짠</b><small id="nineText">--</small><small>캘린더 파일</small></a>
@@ -263,10 +263,13 @@ const ROOMS=[{id:'tent',n:'포장마차',f:'pojangmacha'},{id:'river',n:'한강'
 const DRINKS=[
   {id:'soju',n:'소주',open:'twist',done:'캬~',pour:'pour'},
   {id:'beer',n:'맥주',open:'pop',done:'크~ 시원하다',pour:'pour-beer'},
+  {id:'somaek',n:'소맥',open:'pop',done:'캬~ 소맥은 못 참지',pour:'pour-beer'},
   {id:'cider',n:'사이다',open:'pop',done:'톡 쏜다~',pour:'pour-beer'}
 ];
 const ALT={tent:'포장마차',river:'한강 돗자리',roof:'옥상',alone:'집'};
-const DALT={soju:'소주',beer:'맥주',cider:'사이다'};
+const DALT={soju:'소주',beer:'맥주',somaek:'소맥',cider:'사이다'};
+const img=d=>d==='somaek'?'beer':d; // 소맥은 맥주 사진을 씀
+const ro=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28&&c%28!==8?'으로':'로')};
 const SND={clink:new Audio('sounds/clink.mp3'),down:new Audio('sounds/glass-down.mp3')};
 const capSnd={twist:new Audio('sounds/cap-twist.mp3'),pop:new Audio('sounds/cap-pop.mp3')};
 const pourSnd=new Audio('sounds/pour.mp3');pourSnd.loop=true;pourSnd.volume=.9;
@@ -331,12 +334,12 @@ let amp=0,ph=0,lastT=0;
 function fxFrame(now){
   if(!fx.p){fx.run=false;return}
   const dt=lastT?Math.min(50,now-lastT):16;lastT=now;ph+=dt*.008;
-  const [l,r,t,b]=fx.p.g,col=LIQ[S.mix>0?'mix':S.drink];
+  const [l,r,t,b]=fx.p.g,col=LIQ[S.mix>0?'mix':img(S.drink)];
   amp=S.pouring?.35:fx.bang>now?.8:amp*Math.pow(.994,dt);
   const f=S.fill,y=lvlY(f);
   if(f>.01){let top='';for(let x=l-1;x<=r+1;x+=1)top+=(x===l-1?'M':'L')+x.toFixed(1)+' '+wave(x,y,amp,ph).toFixed(2)+' ';
     fx.body.setAttribute('d',top+`L${r+1} ${b} L${l-1} ${b} Z`);fx.body.setAttribute('fill',col[0]);fx.men.setAttribute('d',top);fx.men.setAttribute('stroke',col[1]);
-    const fh=(S.drink==='beer'?(S.mix===2?3.2:2.2):0)*Math.min(1,f*3)+(fx.foamUp>now?Math.sin(Math.PI*(1-(fx.foamUp-now)/1500))*(y-t+2.5):0);
+    const fh=(img(S.drink)==='beer'?(S.mix===2?3.2:2.2):0)*Math.min(1,f*3)+(fx.foamUp>now?Math.sin(Math.PI*(1-(fx.foamUp-now)/1500))*(y-t+2.5):0);
     if(fh>.05){let ft='',fb='';for(let x=l-1;x<=r+1;x+=1){ft+=(x===l-1?'M':'L')+x.toFixed(1)+' '+(wave(x,y,amp,ph)-fh+.25*Math.sin(x*.8+ph*.3)).toFixed(2)+' '}for(let x=r+1;x>=l-1;x-=1)fb+='L'+x.toFixed(1)+' '+(wave(x,y,amp,ph)+.6).toFixed(2)+' ';fx.foam.setAttribute('d',ft+fb+'Z')}else fx.foam.setAttribute('d','');
   }else{fx.body.setAttribute('d','');fx.men.setAttribute('d','');fx.foam.setAttribute('d','')}
   // 기포: 사이다·맥주는 늘, 소주는 따를 때만
@@ -371,22 +374,22 @@ const fxSpark=(x,y,c)=>{fx.sparks.push({t:performance.now(),d:600,x,y,c,len:6,a:
 // ---------- 사진 카드
 const PRE={};
 function photo(){
-  const r=ROOMS.find(x=>x.id===S.room),src=`assets/${r.f}-${S.drink}.jpg`;
+  const r=ROOMS.find(x=>x.id===S.room),src=`assets/${r.f}-${img(S.drink)}.jpg`;
   const a=$('phA'),b=$('phB'),cur=a.classList.contains('on')?a:b,nxt=cur===a?b:a;
   if(cur.getAttribute('src')===src)return;
   const alt=`${ALT[S.room]}에서 ${DALT[S.drink]}를 잔에 따르는 사진`;
-  const key=`${r.f}-${S.drink}`;fxSet(key);$('ph').style.transformOrigin=((FXP[key].g[0]+FXP[key].g[1])/2)+'% '+FXP[key].g[2]+'%';
+  const key=`${r.f}-${img(S.drink)}`;fxSet(key);$('ph').style.transformOrigin=((FXP[key].g[0]+FXP[key].g[1])/2)+'% '+FXP[key].g[2]+'%';
   if(!cur.getAttribute('src')){cur.src=src;cur.alt=alt;return}
   nxt.onload=()=>{nxt.classList.add('on');cur.classList.remove('on')};
   nxt.alt=alt;nxt.src=src;
 }
-function preload(){ROOMS.forEach(r=>DRINKS.forEach(d=>{const s=`assets/${r.f}-${d.id}.jpg`;if(!PRE[s]){PRE[s]=new Image();PRE[s].src=s}}))}
+function preload(){ROOMS.forEach(r=>DRINKS.forEach(d=>{const s=`assets/${r.f}-${img(d.id)}.jpg`;if(!PRE[s]){PRE[s]=new Image();PRE[s].src=s}}))}
 
 function chips(el,list,key){
   el.innerHTML=list.map(o=>`<button class="chip" type="button" data-id="${o.id}" aria-pressed="${S[key]===o.id}">${o.n}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b||S[key]===b.dataset.id||S.pouring||busy)return;S[key]=b.dataset.id;save();look();chips(el,list,key);
     if(key==='room')window.dispatchEvent(new CustomEvent('sulta:room',{detail:S.room}));
-    if(key==='drink'){S.mix=0;S.swirl=S.opened?2:0;if(S.cheered&&S.fill<.85)S.cheered=false;draw();toast(DALT[S.drink]+'로 바꿨어'+(S.fill>0?'. 따른 건 그대로야':''))}};
+    if(key==='drink'){S.mix=0;S.swirl=S.opened?2:0;if(S.cheered&&!isFull())S.cheered=false;draw();toast(ro(DALT[S.drink])+' 바꿨어'+(S.fill>0?'. 따른 건 그대로야':''))}};
 }
 function look(){root.dataset.room=S.room;const d=DRINKS.find(x=>x.id===S.drink);const src='sounds/'+d.pour+'.mp3';if(!pourSnd.src.endsWith(src))pourSnd.src=src;photo()}
 
@@ -396,22 +399,23 @@ function draw(){
   $('bar').style.width=Math.round(S.fill*100)+'%';
   $('left').textContent=S.left<=0?'병 비었어':'병에 '+Math.ceil(S.left-.01)+'잔';
   showCount();
-  const full=S.fill>=.85,cta=$('cta');
-  mode=S.left<=0&&S.fill<.05?'new':full&&!S.cheered?'cheer':full&&S.cheered?'drink':'pour';
+  const full=isFull(),cta=$('cta'),sm=S.drink==='somaek';
+  mode=S.left<=0&&S.fill<.05?'new':full&&!S.cheered?'cheer':full&&S.cheered?'drink':sm&&S.mix===1?'spoon':sm&&S.mix===0&&S.fill>=SM_BEER-.005?'addsoju':'pour';
   cta.classList.toggle('zzan',mode==='cheer');
-  cta.textContent=mode==='cheer'?'짠!':mode==='drink'?'마시기':mode==='new'?'새 병 따기':'꾹 눌러 따르기';
+  cta.textContent=mode==='cheer'?'짠!':mode==='drink'?'마시기':mode==='new'?'새 병 따기':mode==='addsoju'?'소주 한 잔 붓기':mode==='spoon'?'숟가락으로 탁!':sm?'꾹 눌러 맥주 따르기':'꾹 눌러 따르기';
   cta.disabled=!!busy;
   $('swirlBtn').hidden=!(S.drink==='soju'&&!S.opened&&S.swirl<2&&S.left>0&&!S.pouring&&!busy);
   $('swirlBtn').textContent=S.swirl===1?'병 바닥 탁!':'회오리 치고 따기';
-  $('somaekBtn').hidden=!(S.drink==='beer'&&S.opened&&!S.pouring&&!S.cheered&&!busy&&((S.mix===0&&S.fill>=.3&&S.fill<.85)||S.mix===1));
-  $('somaekBtn').textContent=S.mix===1?'숟가락으로 빡!':'소주 타서 소맥 말기';
   let t='버튼을 꾹 누르고 있으면 따라져';
   if(S.pouring)t='따르는 중… 손 떼면 멈춰';
   else if(mode==='new')t='한 병 다 비웠어';
-  else if(mode==='cheer')t='가득 찼어. 이제 짠!';
+  else if(mode==='cheer')t=sm?'완성. 이제 짠!':'가득 찼어. 이제 짠!';
   else if(mode==='drink')t='짠 했으면 쭉 마셔';
-  else if(S.mix===1)t='숟가락으로 빡! 쳐서 섞자';
+  else if(mode==='addsoju')t='이제 소주 한 잔';
+  else if(mode==='spoon')t='숟가락으로 탁 쳐 봐';
+  else if(sm)t='맥주 먼저 따라 봐';
   else if(S.fill>0)t='조금 더 따라';
+  else if(!S.opened&&S.drink==='soju'&&S.swirl===1)t='이제 병 바닥 탁! 치고 따자';
   else if(!S.opened&&S.drink==='soju'&&S.swirl===0)t='누르면 뚜껑 따고 바로 따라져';
   if(busy)t=busy;
   $('hint').textContent=t;
@@ -423,8 +427,9 @@ let raf=0,last=0,holding=false,opening=false;
 function tick(ts){
   if(!S.pouring)return;
   const dt=last?(ts-last)/1000:0;last=ts;
-  if(S.fill<1&&S.left>0){const add=Math.min(dt*.45,1-S.fill);S.fill+=add;S.left=Math.max(0,S.left-add)}
-  if(S.fill>=1||S.left<=0){stopPour();return}
+  const cap=pourCap();
+  if(S.fill<cap&&S.left>0){const add=Math.min(dt*.45,cap-S.fill);S.fill+=add;S.left=Math.max(0,S.left-add)}
+  if(S.fill>=cap||S.left<=0){stopPour();return}
   draw();raf=requestAnimationFrame(tick);
 }
 function openCap(then){
@@ -435,9 +440,9 @@ function openCap(then){
   setTimeout(()=>{S.opened=true;S.swirl=2;opening=false;draw();then&&then()},d.open==='twist'?520:300);
 }
 function startPour(){
-  if(mode!=='pour'||busy||S.mix===1)return;
+  if(mode!=='pour'||busy)return;
   if(!S.opened){openCap(()=>{if(holding)startPour()});return}
-  if(S.pouring||S.left<=0||S.fill>=1)return;
+  if(S.pouring||S.left<=0||S.fill>=pourCap())return;
   S.pouring=true;last=0;$('card').classList.add('pouring');
   try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}
   raf=requestAnimationFrame(tick);draw();
@@ -453,7 +458,7 @@ cta.addEventListener('pointerup',release);cta.addEventListener('pointercancel',r
 cta.addEventListener('contextmenu',e=>e.preventDefault());
 cta.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&mode==='pour'&&!e.repeat){e.preventDefault();holding=true;held=true;startPour()}});
 cta.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')release()});
-cta.addEventListener('click',()=>{if(held){held=false;return}if(mode==='cheer')cheer();else if(mode==='drink')drink();else if(mode==='new')newBottle()});
+cta.addEventListener('click',()=>{if(held){held=false;return}if(mode==='cheer')cheer();else if(mode==='drink')drink();else if(mode==='new')newBottle();else if(mode==='addsoju')addSoju();else if(mode==='spoon')spoon()});
 
 // ---------- 회오리 (소주), 소맥 (맥주)
 function thud(){try{const a=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.23)}catch(e){}}
@@ -462,12 +467,21 @@ $('swirlBtn').onclick=()=>{
   if(S.swirl===0){busy='휘리릭…';draw();popText('회오리~');fx.swirlUntil=performance.now()+1800;fxKick();$('card').classList.add('swirling');setTimeout(()=>{busy='';S.swirl=1;draw()},1800)}
   else{thud();popText('탁!');buzz(40);bump();fx.burstT=performance.now();fxKick();S.swirl=2;setTimeout(()=>{$('card').classList.remove('swirling');openCap()},650)}
 };
-$('somaekBtn').onclick=()=>{
-  if(busy)return;
-  if(S.mix===0){busy='소주 한 잔 넣는 중…';draw();fx.drop=performance.now()+750;fxKick();try{pourSnd.currentTime=0;pourSnd.play().catch(()=>{})}catch(e){}
-    const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/600);S.fill=Math.min(.9,f0+.14*k);draw();if(k<1)requestAnimationFrame(st);else{try{pourSnd.pause()}catch(e){}busy='';S.mix=1;popText('소주 퐁당!');fxRing('rgba(235,248,255,.9)',2);draw()}};requestAnimationFrame(st)}
-  else{busy='빡!';draw();setTimeout(()=>{play('clink',1);popText('빡!');bump();buzz([30,30,60]);fx.bang=performance.now()+500;fx.foamUp=performance.now()+1500;fxKick();S.mix=2;S.fill=Math.max(S.fill,.9);busy='';draw();setTimeout(()=>popText('소맥 완성!'),700)},250)}
-};
+// 소맥: 맥주 70% → 소주 한 잔 → 숟가락 탁 → 짠
+var SM_BEER=.7;
+function isFull(){return S.drink==='somaek'?S.mix===2&&S.fill>=.85:S.fill>=.85}
+function pourCap(){return S.drink==='somaek'&&S.mix===0?SM_BEER:1}
+function addSoju(){
+  if(busy)return;busy='소주 한 잔 붓는 중…';draw();fx.drop=performance.now()+750;fxKick();
+  try{const a=new Audio('sounds/pour.mp3');a.volume=.9;a.play().catch(()=>{});setTimeout(()=>a.pause(),650)}catch(e){}
+  const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/650);S.fill=Math.min(.86,f0+.16*k);draw();if(k<1)requestAnimationFrame(st);else{busy='';S.mix=1;popText('소주 퐁당!');fxRing('rgba(235,248,255,.9)',2);draw()}};requestAnimationFrame(st);
+}
+function spoon(){
+  if(busy)return;busy='탁!';draw();
+  setTimeout(()=>{play('clink',1);popText('탁!');bump();buzz([30,30,60]);
+    $('app').animate([{transform:'translate(0,0)'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'translate(2px,0)'},{transform:'translate(0,0)'}],{duration:420,easing:'ease-out'});
+    fx.bang=performance.now()+500;fx.foamUp=performance.now()+1500;fxKick();S.mix=2;S.fill=Math.max(S.fill,.9);busy='';draw();setTimeout(()=>popText('소맥 완성!'),800)},200);
+}
 
 // ---------- 짠, 마시기, 새 병
 const POP_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -570,6 +584,6 @@ const tick=()=>{for(const f of F){f.y+=f.v*(1+f.r*.35);f.w+=.012;f.x+=Math.sin(f
 const on=()=>{const r=document.documentElement.dataset.room||'tent';const show=r!=='alone';c.classList.toggle('on',show);cancelAnimationFrame(raf);raf=0;if(!show||document.hidden)return;RM?paint():tick()};
 new MutationObserver(on).observe(document.documentElement,{attributes:true,attributeFilter:['data-room']});document.addEventListener('visibilitychange',on);on();})();
 </script>
-<script type="module" src="chat.js?v=16"></script>
+<script type="module" src="chat.js?v=17"></script>
 </body>
 </html>
