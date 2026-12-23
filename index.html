@@ -76,6 +76,8 @@ a{color:inherit}
 .card img.on{opacity:1}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .card.pouring .ph{transform:scale(1.06)}
+.card .ph img{transition:opacity .35s ease,filter .4s ease}
+.card.swirling .ph img{filter:blur(7px) brightness(.45)}
 .card.bump{animation:bump .5s cubic-bezier(.23,1,.32,1)}
 @keyframes bump{30%{transform:rotate(-1.4deg) scale(1.015)}60%{transform:rotate(1deg)}}
 .card .shade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(20,16,13,.55));pointer-events:none}
@@ -346,12 +348,12 @@ function fxFrame(now){
   if(fx.drop>now){showS=true;sx0=(l+r)/2+2;sy0=Math.max(2,t-22)}
   if(showS){const ly=wave(sx,y,amp,ph);fx.stream.setAttribute('d',`M${sx0} ${sy0} Q${sx0+.6} ${(sy0+ly)/2} ${sx} ${ly}`);fx.stream.setAttribute('stroke',fx.drop>now?LIQ.soju[2]:col[2]);fx.stream.setAttribute('stroke-dashoffset',(-now/40).toFixed(1));fx.stream.setAttribute('opacity','.9')}else fx.stream.setAttribute('opacity',0);
   // 회오리: 병 안에서 소용돌이
-  const [bx,by]=fx.p.b,ang=Math.atan2(my-by,mx-bx)*180/Math.PI,sw=fx.swirlUntil>now?Math.sin(Math.PI*(1-(fx.swirlUntil-now)/1800)):0;
-  fx.vort.forEach((e,i)=>{if(sw<=0){e.setAttribute('opacity',0);return}const k=.3+i*.11,cx=bx+(mx-bx)*k,cy=by+(my-by)*k,w=9*(1-i*.13);
-    e.setAttribute('cx',cx.toFixed(2));e.setAttribute('cy',cy.toFixed(2));e.setAttribute('rx',(w*(.35+.65*Math.abs(Math.cos(now/90+i*.7)))).toFixed(2));e.setAttribute('ry',(1.6*(1-i*.1)).toFixed(2));e.setAttribute('transform',`rotate(${(ang+90).toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})`);e.setAttribute('opacity',(sw*.85).toFixed(2))});
+  const bx=50,by=78,ang=-90,sw=fx.swirlUntil>now?Math.sin(Math.PI*(1-(fx.swirlUntil-now)/1800)):0;
+  fx.vort.forEach((e,i)=>{if(sw<=0){e.setAttribute('opacity',0);return}const cx=50,cy=78-i*9,w=16*(1-i*.15);
+    e.setAttribute('cx',cx.toFixed(2));e.setAttribute('cy',cy.toFixed(2));e.setAttribute('rx',(w*(.35+.65*Math.abs(Math.cos(now/90+i*.7)))).toFixed(2));e.setAttribute('ry',(3.2*(1-i*.1)).toFixed(2));e.setAttribute('opacity',(sw*.85).toFixed(2))});
   fx.vb.forEach((c,i)=>{let o=0,k,cx,cy;const bs=fx.burstT&&now-fx.burstT<900?(now-fx.burstT)/900:0;
     if(sw>0){k=((now/650)+i/16)%1;o=sw;}else if(bs>0){k=Math.min(1,bs*1.2+(i%8)*.05);o=1-bs}
-    if(o>0){const sp=(bs>0&&sw<=0?(i%2?1:-1)*bs*5:Math.sin(now/110+i*1.9)*3.6*(1-k));cx=bx+(mx-bx)*(.2+k*.75);cy=by+(my-by)*(.2+k*.75);const nx=-(my-by),ny=mx-bx,n=Math.hypot(nx,ny)||1;c.setAttribute('cx',(cx+nx/n*sp).toFixed(2));c.setAttribute('cy',(cy+ny/n*sp).toFixed(2))}
+    if(o>0){const sp=(bs>0&&sw<=0?(i%2?1:-1)*bs*5:Math.sin(now/110+i*1.9)*3.6*(1-k));cx=50+Math.cos(now/140+i*.8)*(14-k*10)+(bs>0&&sw<=0?sp*2:0);cy=82-k*44;c.setAttribute('cx',cx.toFixed(2));c.setAttribute('cy',cy.toFixed(2))}
     c.setAttribute('opacity',Math.max(0,o).toFixed(2))});
   // 퍼지는 효과들 (짠 고리, 뚜껑 반짝임, 퐁당 물방울)
   fx.top.innerHTML='';
@@ -426,7 +428,7 @@ function tick(ts){
   draw();raf=requestAnimationFrame(tick);
 }
 function openCap(then){
-  if(opening||S.opened)return;opening=true;
+  if(opening||S.opened)return;opening=true;$('card').classList.remove('swirling');
   const d=DRINKS.find(x=>x.id===S.drink);
   try{const a=capSnd[d.open].cloneNode();a.play().catch(()=>{})}catch(e){}
   popText(d.open==='twist'?'딸깍!':'뻥!');buzz(20);bump();if(fx.p)fxSpark(fx.p.m[0],fx.p.m[1],'rgba(255,246,233,.95)');
@@ -457,8 +459,8 @@ cta.addEventListener('click',()=>{if(held){held=false;return}if(mode==='cheer')c
 function thud(){try{const a=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.23)}catch(e){}}
 $('swirlBtn').onclick=()=>{
   if(busy)return;
-  if(S.swirl===0){busy='휘리릭…';draw();popText('회오리~');fx.swirlUntil=performance.now()+1800;fxKick();$('ph').animate([{transform:'rotate(0)'},{transform:'rotate(-1.2deg)'},{transform:'rotate(1.2deg)'},{transform:'rotate(-1.2deg)'},{transform:'rotate(1deg)'},{transform:'rotate(0)'}],{duration:1800,easing:'ease-in-out'}).onfinish=()=>{busy='';S.swirl=1;draw()}}
-  else{thud();popText('탁!');buzz(40);bump();fx.burstT=performance.now();fxKick();S.swirl=2;setTimeout(()=>openCap(),650)}
+  if(S.swirl===0){busy='휘리릭…';draw();popText('회오리~');fx.swirlUntil=performance.now()+1800;fxKick();$('card').classList.add('swirling');setTimeout(()=>{busy='';S.swirl=1;draw()},1800)}
+  else{thud();popText('탁!');buzz(40);bump();fx.burstT=performance.now();fxKick();S.swirl=2;setTimeout(()=>{$('card').classList.remove('swirling');openCap()},650)}
 };
 $('somaekBtn').onclick=()=>{
   if(busy)return;
