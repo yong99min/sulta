@@ -97,7 +97,7 @@ function build(){let L=shuffle(pool());let s=[];
  const n=s.length;for(let k=0;s.length<8&&n>0;k++)s.push(s[k%n]);// 후보가 적으면 반복
  slots=shuffle(s).slice(0,8);draw()}
 function draw(){const g=$('wheel');let h='';const R=166,c=170;
- if(!slots.length){g.innerHTML=`<circle cx="170" cy="170" r="166" fill="#faf8f2"/><text x="170" y="120" text-anchor="middle" font-size="16" fill="#1e1e1e" font-family="Noto Sans KR">다 빼 버렸어요</text>`;return}
+ if(!slots.length){g.innerHTML=`<circle cx="170" cy="170" r="166" fill="#faf8f2"/><text x="170" y="120" text-anchor="middle" font-size="16" fill="#1e1e1e" font-family="Noto Sans KR">다 빼 버렸어</text>`;return}
  slots.forEach((x,i)=>{const a0=(i*45-90-22.5)*Math.PI/180,a1=((i+1)*45-90-22.5)*Math.PI/180;
   const p=(a)=>[c+R*Math.cos(a),c+R*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);
   h+=`<path d="M170 170 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${COL[i]}" stroke="#121a33" stroke-width="2"/>`;
@@ -123,12 +123,12 @@ function show(x){last=x;if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){
  const pair=mode==='dinner'?(x.k.includes('s')?'오늘은 소주 한 잔 곁들여도 좋아요.':'술 없이도 충분한 한 끼.'):(DRN[dr!=='a'?dr:x.k[0]]);
  $('rp').innerHTML=mode==='dinner'?'':`<b>${pair}</b>`+(x.sea?'<a href="jecheol.html">이달의 제철 안주 더 보기</a>':'잘 어울려요.');
  if(mode==='dinner')$('rp').textContent=pair;
- $('out').textContent=x.n+' 나왔어요';$('res').hidden=false}
+ $('out').textContent=x.n+' 나왔어!';$('res').hidden=false}
 $('spin').onclick=spin;$('again').onclick=()=>{build();spin()};
-$('skip').onclick=()=>{if(last)skipped.add(last.n);build();if(slots.length)spin();else $('out').textContent='후보를 다 뺐어요. 위에서 다른 걸 골라 보세요.'};
+$('skip').onclick=()=>{if(last)skipped.add(last.n);build();if(slots.length)spin();else $('out').textContent='후보를 다 뺐어. 위에서 다른 걸 골라 봐.'};
 $('share').onclick=async()=>{if(!last)return;const url='https://sulta.kr/menu.html?mode='+mode;const text=`오늘 메뉴 룰렛 결과: ${last.n}! 너도 돌려 봐`;
  try{if(navigator.share){await navigator.share({title:'오늘 뭐 먹지?',text,url});return}}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text+' '+url);$('out').textContent='링크를 복사했어요. 단톡방에 붙여 넣어 보세요.'}catch(e){$('out').textContent=url}};
+ try{await navigator.clipboard.writeText(text+' '+url);$('out').textContent='링크 복사했어! 단톡방에 붙여 넣어 봐.'}catch(e){$('out').textContent=url}};
 reset();
 document.fonts&&document.fonts.ready.then(draw);
 </script>

@@ -42,14 +42,21 @@ function openSheet(open) {
 }
 openBtn.onclick = () => openSheet(sheet.hidden);
 $('chatClose').onclick = () => openSheet(false);
+// 하단 채팅 칸: 제목과 작은 줄 두 칸
+function tileText(title, small) {
+  openBtn.textContent = '';
+  const b = document.createElement('b'); b.textContent = title;
+  const s = document.createElement('small'); s.textContent = small;
+  openBtn.append(b, s);
+}
 
 if (!firebaseConfig) {
-  openBtn.textContent = '채팅은 곧 열려';
+  tileText('채팅', '곧 열려');
   openBtn.disabled = true;
 } else {
   start().catch(err => {
     console.error(err);
-    openBtn.textContent = '채팅 잠시 쉬는 중';
+    tileText('채팅', '잠시 쉬는 중');
   });
 }
 
@@ -102,7 +109,7 @@ async function start() {
     return d ? Object.keys(d).length : 0;
   };
   function label(n) {
-    openBtn.textContent = isFriend() ? `친구 방 채팅 · ${n}명` : room === 'all' ? `채팅 · 지금 ${n}명` : `${roomName(room)} · ${n}명`;
+    tileText(isFriend() ? '친구 방 채팅' : room === 'all' ? '전체 채팅' : roomName(room), `지금 ${n}명`);
     who.textContent = isFriend() ? `친구 방, 우리끼리만 보여. 나는 ${nick}` : `${roomName(room)}, 나는 ${nick}`;
     const rb = $('chatRooms'); if (rb) rb.hidden = isFriend();
     if (vbar) vbar.hidden = !isFriend();
@@ -221,7 +228,7 @@ async function start() {
     if (liveRoom === room) return;
     detach(); list.innerHTML = '';
     liveRoom = room;
-    sys('욕설·연락처·홍보 글은 자동으로 가려져. 이상한 글은 눌러서 신고해 줘');
+    sys('전화번호·주소 같은 개인정보는 쓰지 마. 욕설·연락처·홍보 글은 자동으로 가려지고, 글을 누르면 가리기·신고할 수 있어');
     loadReports(room);
     const q = query(ref(db, `messages/${room}`), orderByChild('ts'), startAt(Date.now() - 86400000), limitToLast(40));
     liveOff.push(onChildAdded(q, s => { const m = s.val(); if (m && typeof m.text === 'string') line(m, m.uid === uid, s.key); }));
@@ -287,10 +294,14 @@ async function start() {
   setInterval(nineCheck, 10000);
 
   if ($('chatName')) $('chatName').onclick = () => {
-    const v = (prompt('채팅에서 쓸 이름 (12자까지)', nick) || '').trim().slice(0, 12);
+    const ask = window.sultaModal ? window.sultaModal({ title: '채팅 이름 바꾸기', body: '12자까지 쓸 수 있어. 실명이나 연락처는 넣지 마.', ok: '바꾸기', input: nick }) : Promise.resolve(prompt('채팅에서 쓸 이름 (12자까지)', nick));
+    ask.then(raw => {
+    const v = (raw || '').trim().slice(0, 12);
     if (!v) return;
     nick = v; store.set('sulta-nick', nick);
     beat().then(refreshCounts);
+    sys(`이제 ${nick}(으)로 보여`);
+    });
   };
 
   // ---------- 방 고르기
@@ -392,7 +403,10 @@ async function start() {
   async function vJoin() {
     if (!isFriend()) return;
     if (!navigator.mediaDevices || !window.RTCPeerConnection) { sys('이 브라우저는 음성을 못 써. 사파리나 크롬으로 열어 줘'); return; }
-    if (inApp) sys('카톡·인스타 안에서는 마이크가 막힐 수 있어. 안 되면 사파리로 열어 줘');
+    if (window.sultaModal) {
+      const yes = await window.sultaModal({ title: '음성 참여할까?', body: '친구 방 사람들이랑 목소리로 이야기하려면 마이크가 필요해. 목소리는 기기끼리 바로 전달되고 녹음하거나 저장하지 않아. 언제든 음성 나가기로 끌 수 있어.' + (inApp ? ' 카톡·인스타 안에서는 마이크가 막힐 수 있어서, 안 되면 사파리로 열어 줘.' : ''), ok: '마이크 켜고 참여' });
+      if (!yes) return;
+    } else if (inApp) sys('카톡·인스타 안에서는 마이크가 막힐 수 있어. 안 되면 사파리로 열어 줘');
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false }); }
     catch (e) { sys('마이크 권한이 없어서 음성을 못 켰어. 브라우저 설정에서 마이크를 허용해 줘'); return; }
     vOn = true; micOn = true; vRoom = room; vNames = {};
