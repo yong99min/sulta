@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <link rel="canonical" href="https://sulta.kr/" />
-<link rel="preload" as="image" href="assets/pojangmacha-soju.jpg" />
+<link rel="preload" as="image" href="assets/pojangmacha-plate.jpg" />
 <meta name="google-adsense-account" content="ca-pub-7976258362568186"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7976258362568186" crossorigin="anonymous"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"온라인 술타","alternateName":["술타","온라인 술타임","술타임","sulta"],"url":"https://sulta.kr/"}</script>
@@ -78,7 +78,6 @@ a{color:inherit}
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .card.pouring .ph{transform:scale(1.06)}
 .card .ph img{transition:opacity .35s ease,filter .4s ease}
-.card.swirling .ph img{filter:blur(7px) brightness(.45)}
 .card.bump{animation:bump .5s cubic-bezier(.23,1,.32,1)}
 @keyframes bump{30%{transform:rotate(-1.4deg) scale(1.015)}60%{transform:rotate(1deg)}}
 .card .shade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(20,16,13,.55));pointer-events:none}
@@ -346,19 +345,23 @@ window.sultaModal=({title,body,ok='확인',cancel='취소',input=null})=>new Pro
   m.onkeydown=e=>{if(e.key==='Escape')done(input!==null?null:false);if(e.key==='Enter'&&input!==null)done(inp.value)};
 });
 
-// ---------- 사진 위 연출: 사진마다 잔(g: 왼,오,테두리,바닥), 병 주둥이(m), 병 바닥(b), 빈 잔 배경 방향(e) (사진 크기 대비 %)
-const FXP={
- 'hangang-beer':{g:[43.5,64.5,56.5,90.5],q:[46,63],m:[53,47],b:[10,33],e:1},'hangang-cider':{g:[25.8,48.4,62.5,89.5],q:[28,46.5],m:[41,37],b:[80,28],e:-1},'hangang-soju':{g:[51,64.3,81,92],q:[52.3,63],m:[57,64],b:[12,45],e:1},
- 'home-beer':{g:[53.2,73,48.5,83.5],q:[56,70.5],m:[63,38],b:[20,25],e:-1},'home-cider':{g:[54,76.4,61,91],q:[56.5,74],m:[61,37],b:[14,30],e:1},'home-soju':{g:[57,69.6,66.5,80.5],q:[58.8,68.2],m:[62,44],b:[15,44],e:1},
- 'pojangmacha-beer':{g:[37.2,62.6,57,90.5],q:[40.5,59.2],m:[50,48],b:[95,27],e:1},'pojangmacha-cider':{g:[50.4,77.4,58.8,91],q:[53.4,74.5],m:[60,37],b:[5,26],e:1},'pojangmacha-soju':{g:[51,66.7,77.2,92],q:[52.6,64.7],m:[57,64],b:[6,42],e:-1},
- 'rooftop-beer':{g:[44.2,71.2,60,93.5],q:[46.8,69],m:[54,40],b:[8,28],e:1},'rooftop-cider':{g:[46,71.6,59,93],q:[48.5,68.8],m:[54,34],b:[4,48],e:1},'rooftop-soju':{g:[60.8,76.8,71,89],q:[63,74.8],m:[67,50],b:[15,30],e:-1}};
-const LAY={"hangang-beer":[-7.96,5.0,61.85,46.94,-4,10],"hangang-cider":[40.37,-7.96,67.59,52.78,104,8],"hangang-soju":[6.76,1.11,51.11,67.04,2,4],"home-beer":[-7.96,0.74,72.13,42.22,-3,12],"home-cider":[6.11,14.35,55.74,32.04,-3,20],"home-soju":[-7.96,13.52,70.65,42.31,-3,18],"pojangmacha-beer":[48.52,-7.96,59.44,59.91,104,6],"pojangmacha-cider":[0.83,-7.96,60.46,52.87,34,-4],"pojangmacha-soju":[2.22,15.74,56.48,50.93,-4,28],"rooftop-beer":[-7.96,6.57,64.07,36.3,-4,10],"rooftop-cider":[1.2,18.52,53.7,40.83,-4,18],"rooftop-soju":[-7.96,-7.96,76.2,62.69,-2,4]};
+// ---------- 레이어: 배경판(장소) + 빈 잔(음료) + 손+병(손목 축으로 움직임)
+// 잔 안쪽 (잔 이미지 대비 비율): 위 왼·오, 테두리 y, 바닥 y, 바닥 왼·오 / 화면 높이 % / 가로세로비
+const GLS={soju:{i:[.08,.92,.06,.72,.22,.78],h:27,ar:616/819},beer:{i:[.09,.91,.045,.81,.21,.79],h:36,ar:476/1039},somaek:{i:[.07,.93,.09,.76,.23,.77],h:34,ar:593/938},cider:{i:[.11,.89,.045,.83,.13,.87],h:37,ar:440/1076}};
+// 장소별 잔 자리: 가운데 x, 바닥 y
+const SPOT={pojangmacha:[67,88],hangang:[67,88],rooftop:[67,88.5],home:[67,88]};
+// 손+병 (캔버스 %, 손목=50,50): 입구 닫힘 c / 열림 o, 병 바닥 b, 손 잘린 가장자리 cut, 화면 배율 k
+const BOT={soju:{c:[74.5,10.2],o:[72.2,10.2],b:[68.7,74.8],cut:36.9,k:.95},beer:{c:[68.7,6.7],o:[68.7,6.8],b:[60.5,77],cut:26,k:.94},cider:{c:[68.5,6.8],o:[68.4,6.7],b:[60.5,77],cut:26,k:.94}};
+const SHOT={lip:[68,3.7],k:1};
+const botOf=d=>d==='soju'?'soju':d==='cider'?'cider':'beer';
+function buildP(key){const [pl,dr]=key.split('-'),G=GLS[dr],[cx,by]=SPOT[pl],h=G.h,w=h*G.ar,x0=cx-w/2,y0=by-h,[a,b2,c,d,e,f]=G.i;
+  return {pl,dr,glass:[x0,y0,w,h],g:[x0+a*w,x0+b2*w,y0+c*h,y0+d*h],q:[x0+e*w,x0+f*w],bot:botOf(dr)}}
 // 잔 높이 y에서의 안쪽 왼·오 (위는 넓고 아래는 좁은 잔)
 const gx=y=>{const [tl,tr,t,b]=fx.p.g,[bl,br]=fx.p.q,k=Math.max(0,Math.min(1,(y-t)/(b-t)));return[tl+(bl-tl)*k,tr+(br-tr)*k]};
 // 술 색: [위, 아래, 줄기]
 const LIQ={soju:['rgba(214,246,222,.3)','rgba(160,222,182,.42)','rgba(226,248,232,.85)'],beer:['rgba(236,168,44,.9)','rgba(168,88,6,.94)','rgba(236,170,50,.92)'],cider:['rgba(236,252,255,.24)','rgba(200,236,250,.34)','rgba(240,252,255,.85)'],mix:['rgba(240,190,80,.88)','rgba(186,118,24,.92)','rgba(240,196,96,.9)']};
 const NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink',RMFX=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fx={ang:0,tx:0,ty:0,takT:0,lay:false,maxT:6,capT:0,capKind:'',spoonT:0,key:'',p:null,src:'',swirlT:0,swirlUntil:0,burstT:0,rings:[],sparks:[],shotT:0,bang:0,foamUp:0,run:false,drips:[]};
+const fx={pr:0,mo:[0,0],bo:[0,0],imgK:'',swapAt:0,takT:0,capT:0,capKind:'',spoonT:0,key:'',p:null,src:'',swirlT:0,swirlUntil:0,burstT:0,rings:[],sparks:[],shotT:0,bang:0,foamUp:0,run:false,drips:[]};
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||$('fx')).appendChild(e);return e};
 const at=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
 function fxBuild(){
@@ -371,9 +374,6 @@ function fxBuild(){
   const lg=(id)=>{const g=mk('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},d);return[mk('stop',{offset:0},g),mk('stop',{offset:1},g)]};
   fx.lg=lg('liqG');const fg=mk('linearGradient',{id:'foamG',x1:0,y1:0,x2:0,y2:1},d);mk('stop',{offset:0,'stop-color':'#fffaf0'},fg);mk('stop',{offset:1,'stop-color':'#f3e3c0'},fg);
   // 빈 잔: 옆 배경을 잔 안에 비춰서 술이 없어 보이게, 사진 속 줄기도 지움
-  fx.plate=mk('image',{width:100,height:100,preserveAspectRatio:'none',opacity:0});
-  fx.empty=mk('image',{width:100,height:100,'clip-path':'url(#gclip)',preserveAspectRatio:'none'});
-  fx.hide=mk('image',{width:100,height:100,mask:'url(#smask)',preserveAspectRatio:'none'});
   fx.liqB=mk('g',{'clip-path':'url(#gclip)'});
   fx.body=mk('rect',{fill:'url(#liqG)'},fx.liqB);
   fx.liq=mk('g',{'clip-path':'url(#gclip)'});
@@ -385,10 +385,11 @@ function fxBuild(){
   fx.sheen=[mk('rect',{fill:'rgba(255,255,255,.2)'},fx.liq),mk('rect',{fill:'rgba(255,255,255,.1)'},fx.liq)];
   fx.stream=mk('path',{fill:'none','stroke-linecap':'round','stroke-width':'.85',opacity:0});
   fx.streamHi=mk('path',{fill:'none','stroke-linecap':'round','stroke-width':'.25',stroke:'rgba(255,255,255,.75)','stroke-dasharray':'2.5 1.5',opacity:0});
-  fx.bottle=mk('g',{opacity:0});fx.bImg=mk('image',{preserveAspectRatio:'none'},fx.bottle);
+  fx.glass=mk('image',{preserveAspectRatio:'none'});
+  fx.bottle=mk('g',{opacity:0});fx.bImg=mk('image',{x:-50,y:-50,width:100,height:100,preserveAspectRatio:'none'},fx.bottle);
   fx.bvort=[...Array(3)].map(()=>mk('ellipse',{fill:'none',stroke:'rgba(255,255,255,.85)','stroke-width':'.45',opacity:0},fx.bottle));
   fx.bb=[...Array(10)].map(()=>mk('circle',{r:'.45',fill:'rgba(255,255,255,.95)',opacity:0},fx.bottle));
-  fx.shot=mk('image',{width:9,height:10.2,opacity:0,preserveAspectRatio:'none'});fx.shot.setAttributeNS(XL,'href','assets/shot.png');fx.shot.setAttribute('href','assets/shot.png');
+  fx.shotG=mk('g',{opacity:0});fx.shotImg=mk('image',{x:-50,y:-50,width:100,height:100,preserveAspectRatio:'none'},fx.shotG);
   fx.drop=mk('path',{fill:'none','stroke-linecap':'round','stroke-width':'.6',stroke:LIQ.soju[2],opacity:0});
   fx.dripEls=[...Array(8)].map(()=>mk('ellipse',{rx:'.5',ry:'.8',fill:'rgba(255,248,232,.95)',opacity:0}));
   fx.cap=mk('g',{opacity:0},fx.bottle);mk('rect',{x:-1.5,y:-.95,width:3,height:1.9,rx:.35,fill:'url(#capS)',stroke:'rgba(0,0,0,.35)','stroke-width':'.08'},fx.cap);mk('rect',{x:-1.5,y:-.95,width:3,height:.45,rx:.2,fill:'rgba(255,255,255,.45)'},fx.cap);
@@ -398,32 +399,25 @@ function fxBuild(){
   fx.spurt=[...Array(9)].map((_,i)=>mk('circle',{r:(.3+(i%3)*.18).toFixed(2),fill:'rgba(255,252,240,.95)',opacity:0},fx.bottle));
   fx.top=mk('g',{});
 }
-function fxSet(key,src){
-  fx.key=key;fx.p=FXP[key];if(!fx.gclip)fxBuild();fx.src=src;
-  const [l,r,t,b]=fx.p.g,[bl,br]=fx.p.q,w=r-l,rr=Math.min(2,(br-bl)*.12),[mx,my]=fx.p.m,cx=Math.min(r-3,Math.max(l+3,mx));
-  at(fx.gclip,{d:`M${l+.3} ${t+.3} L${r-.3} ${t+.3} L${br-.3} ${b-rr} Q${br-.3} ${b} ${br-rr} ${b} L${bl+rr} ${b} Q${bl+.3} ${b} ${bl+.3} ${b-rr} Z`});
-  at(fx.sclip,{d:`M${mx-2.2} ${my+1} L${mx+2.2} ${my+1} L${cx+2.6} ${t+.6} L${cx-2.6} ${t+.6} Z`});
-  // 병 모양 (바닥 b → 주둥이 m) 띠
-  const [bx,by]=fx.p.b,ux=mx-bx,uy=my-by,L=Math.hypot(ux,uy),nx=-uy/L,ny=ux/L,hw=6.5,hn=2.2;
-  at(fx.bclip,{d:`M${bx-ux/L*3+nx*hw} ${by-uy/L*3+ny*hw} L${mx-ux/L*12+nx*hw} ${my-uy/L*12+ny*hw} L${mx+nx*hn} ${my+ny*hn} L${mx-nx*hn} ${my-ny*hn} L${mx-ux/L*12-nx*hw} ${my-uy/L*12-ny*hw} L${bx-ux/L*3-nx*hw} ${by-uy/L*3-ny*hw} Z`});
-  const href=(e,u)=>{e.setAttribute('href',u);e.setAttributeNS(XL,'href',u)};
-  [fx.empty,fx.hide].forEach(e=>href(e,src));
-  at(fx.empty,{x:(fx.p.e*w*1.15).toFixed(2),y:0});at(fx.hide,{x:fx.p.e*6.5,y:0});
-  // 병+손 레이어: 사진에서 떼어낸 병, 원래 자리는 배경으로 메운 판
-  fx.lay=false;fx.hide.setAttribute('opacity',1);fx.bottle.setAttribute('opacity',0);fx.plate.setAttribute('opacity',0);fx.ang=0;fx.tx=0;fx.ty=0;
-  const ly=LAY[key];if(ly){const pu='assets/'+key+'-bg.webp',bu='assets/'+key+'-bottle.webp',want=key;let n=0;
-    const done=()=>{if(++n<2||fx.key!==want)return;href(fx.plate,pu);href(fx.bImg,bu);[fx.empty,fx.hide].forEach(e=>href(e,pu));
-      at(fx.bImg,{x:ly[0],y:ly[1],width:ly[2],height:ly[3]});fx.plate.setAttribute('opacity',1);fx.bottle.setAttribute('opacity',1);fx.hide.setAttribute('opacity',0);fx.lay=true;fxKick()};
-    [pu,bu].forEach(u=>{const im=new Image();im.onload=done;im.src=u})
-    // 따를 때 최대 기울기: 병 입구가 잔 테두리 위에 머물게
-    let mt=0;for(let d=.5;d<=9;d+=.5){const q=rotPt(mx,my,d*bSign(),ly[4],ly[5]);if(q[1]>t-2.8||Math.hypot(q[0]-mx,q[1]-my)>5.5)break;mt=d}fx.maxT=Math.max(2.5,mt)}
-  at(fx.sheen[0],{x:l+w*.12,y:t,width:w*.05,height:b-t});at(fx.sheen[1],{x:r-w*.2,y:t,width:w*.03,height:b-t});
+const href=(e,u)=>{if(e.getAttribute('href')===u)return;e.setAttribute('href',u);e.setAttributeNS(XL,'href',u)};
+function fxSet(key){
+  fx.key=key;fx.p=buildP(key);if(!fx.gclip)fxBuild();
+  const [l,r,t,b]=fx.p.g,[bl,br]=fx.p.q,rr=Math.min(2.2,(br-bl)*.14),B=BOT[fx.p.bot];
+  at(fx.gclip,{d:`M${l} ${t} L${r} ${t} L${br} ${b-rr} Q${br} ${b} ${br-rr} ${b} L${bl+rr} ${b} Q${bl} ${b} ${bl} ${b-rr} Z`});
+  const [gx0,gy0,gw,gh]=fx.p.glass;href(fx.glass,'assets/'+fx.p.dr+'-glass.webp');at(fx.glass,{x:gx0.toFixed(2),y:gy0.toFixed(2),width:gw.toFixed(2),height:gh.toFixed(2)});
+  fx.p.m=[B.o[0]-50,B.o[1]-50];fx.p.mc=[B.c[0]-50,B.c[1]-50];fx.p.b=[B.b[0]-50,B.b[1]-50];
+  href(fx.shotImg,'assets/hand-soju-shot.webp');fx.imgK='';
+  at(fx.sheen[0],{width:0});at(fx.sheen[1],{width:0});
   fxKick();
 }
 // 병 자세: 피벗(팔이 화면 밖으로 나가는 곳) 기준 회전 + 이동
 function rotPt(x,y,deg,px,py){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[px+(x-px)*c-(y-py)*s,py+(x-px)*s+(y-py)*c]}
-const bSign=()=>{const ly=LAY[fx.key];return ly&&fx.p.m[0]<ly[4]?-1:1};
-function fxMouth(){const ly=LAY[fx.key],[mx,my]=fx.p.m;if(!ly||!fx.lay)return[mx,my];const q=rotPt(mx,my,fx.ang,ly[4],ly[5]);return[q[0]+fx.tx,q[1]+fx.ty]}
+function fxMouth(){return fx.mo}
+// 대기 자세: 손 잘린 가장자리가 화면 왼쪽 밖, 병 입구는 위에서 15% 아래 (작은 화면에서도 안 잘리게)
+const restPose=B=>[-1.5+(50-B.cut)*B.k,18-(B.o[1]-50)*B.k];
+// 따르는 자세: 기울인 병 입구가 잔 가운데 위로 오게 손목 위치를 맞춤
+function pourPose(B,A){const q=rotPt((B.o[0]-50)*B.k,(B.o[1]-50)*B.k,A,0,0),[l,r,t]=fx.p.g;return[(l+r)/2-q[0],t-17-q[1]]}
+const fxReady=()=>!fx.p||RMFX||fx.pr>.8;
 function fxTak(){fx.takT=performance.now();fxKick()}
 window.__fx=fx;
 // 잔 안 술 높이(y): 가득 차도 테두리 아래에서 멈춤
@@ -454,49 +448,56 @@ function fxFrame(now){
   const nb=f<.05?0:dk==='cider'?16:beerish?8:S.pouring?5:0;
   fx.bub.forEach((c,i)=>{if(i>=nb){c.setAttribute('opacity',0);return}const sp=dk==='cider'?.9:.45,k=((now/1000)*sp+i*.137)%1;
     const cyy=b-1.5-k*(b-1.5-y),[xl,xr]=gx(cyy);at(c,{cx:(xl+1+((i*37)%100)/100*(xr-xl-2)+Math.sin(now/260+i)*.3).toFixed(2),cy:cyy.toFixed(2),opacity:(.85*(1-k*k)).toFixed(2)})});
-  // 병 움직임: 누르면 잔 쪽으로 기울고(많이 따를수록 더), 미세하게 흔들림. 떼면 천천히 원래 각도로
-  const sgn=bSign(),[bx0,by0]=fx.p.b,ctB=fx.capT?(now-fx.capT)/1000:9,tk=fx.takT?(now-fx.takT)/750:9,swB=fx.swirlUntil>now?Math.min(1,(fx.swirlUntil-now)/350,(now-fx.swirlT)/250):0;
-  let tgt=S.pouring?sgn*fx.maxT*(.45+.55*Math.min(1,f)):0;
-  fx.ang+=(tgt-fx.ang)*(1-Math.exp(-dt/(S.pouring?140:480)));
-  let ang=fx.ang,tx=0,ty=0;
-  if(S.pouring)ang+=sgn*(.3*Math.sin(now/61)+.18*Math.sin(now/23));
-  if(swB>0){const q=(now-fx.swirlT)/1000*Math.PI*2*2.6;ang+=swB*7*Math.sin(q);tx+=swB*1.6*Math.cos(q);ty+=swB*1.1*Math.sin(q)}
-  if(tk<1){const dn=tk<.16?Math.pow(tk/.16,2):1-ease((tk-.16)/.84)*(1+.12*Math.sin((tk-.16)/.84*Math.PI));ty+=4.2*dn;ang+=-sgn*1.4*dn}
-  if(ctB<.65){const k=ctB/.65;ty-=1.5*Math.sin(Math.PI*k);ang+=1.6*Math.sin(ctB*38)*(1-k)}
-  const lyB=LAY[fx.key];
-  if(lyB&&fx.lay){at(fx.bottle,{transform:`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${ang.toFixed(2)} ${lyB[4]} ${lyB[5]})`});const q=rotPt(fx.p.m[0],fx.p.m[1],ang,lyB[4],lyB[5]);fx.mo=[q[0]+tx,q[1]+ty]}else fx.mo=fx.p.m;
-  const bMoving=Math.abs(tgt-fx.ang)>.02||tk<1||ctB<.65||swB>0;
+  // 병 움직임 (손목 축): 대기엔 천천히 숨 쉬듯, 누르면 잔 쪽으로 기울며 입구가 잔 위로, 많이 따를수록 더 기울고 미세하게 떨림
+  const B=BOT[fx.p.bot],ctB=fx.capT?(now-fx.capT)/1000:9,tk=fx.takT?(now-fx.takT)/750:9,swB=fx.swirlUntil>now?Math.min(1,(fx.swirlUntil-now)/350,(now-fx.swirlT)/250):0;
+  fx.pr+=((S.pouring?1:0)-fx.pr)*(RMFX?1:1-Math.exp(-dt/(S.pouring?170:560)));
+  const ep=fx.pr*fx.pr*(3-2*fx.pr),Ap=40+12*Math.min(1,f),[rx,ry]=restPose(B),[ppx,ppy]=pourPose(B,Ap);
+  let A=Ap*ep,wx=rx+(ppx-rx)*ep,wy=ry+(ppy-ry)*ep;
+  A+=(1-ep)*(1.3*Math.sin(now/1150)+.5*Math.sin(now/470));
+  if(ep>.05)A+=ep*(.55*Math.sin(now/61)+.3*Math.sin(now/23));
+  if(swB>0){const q=(now-fx.swirlT)/1000*Math.PI*2*2.8;A+=swB*13*Math.sin(q);wx+=swB*1.8*Math.cos(q);wy+=swB*1.2*Math.sin(q*2)}
+  if(tk<1){const dn=tk<.16?Math.pow(tk/.16,2):1-ease((tk-.16)/.84)*(1+.12*Math.sin((tk-.16)/.84*Math.PI));wy+=5*dn;A-=1.5*dn}
+  if(ctB<.65){const k=ctB/.65;wy-=1.6*Math.sin(Math.PI*k);A+=2*Math.sin(ctB*38)*(1-k)}
+  const sth=fx.shotT?(now-fx.shotT)/1500:9;if(sth<1){const k=sth<.18?ease(sth/.18):sth>.82?1-ease((sth-.82)/.18):1;wx-=52*k;wy+=48*k}
+  // 뚜껑 닫힌 병 ↔ 딴 병 이미지 (따는 순간 교체)
+  const op=S.opened||(fx.swapAt&&now>=fx.swapAt&&now-fx.swapAt<1500),ik=fx.p.bot+(op?'-open':'-capped');
+  if(ik!==fx.imgK){fx.imgK=ik;href(fx.bImg,'assets/hand-'+fx.p.bot+'-bottle-'+(op?'open':'capped')+'.webp')}
+  at(fx.bottle,{opacity:1,transform:`translate(${wx.toFixed(2)} ${wy.toFixed(2)}) rotate(${A.toFixed(2)}) scale(${B.k})`});
+  {const q=rotPt(fx.p.m[0]*B.k,fx.p.m[1]*B.k,A,0,0),qb=rotPt(fx.p.b[0]*B.k,fx.p.b[1]*B.k,A,0,0);fx.mo=[wx+q[0],wy+q[1]];fx.bo=[wx+qb[0],wy+qb[1]]}
+  const bMoving=!RMFX;
   // 따르는 줄기: 누를 때만, 병 입구(움직이는 병을 따라감) → 잔 가운데 술 표면
   const [mx,my]=fx.mo,sx=Math.min(r-3,Math.max(l+3,mx)),ly=f>.005?wv(sx,y):b-.8;
-  if(S.pouring){const d=`M${mx} ${my} Q${mx+.3} ${((my+ly)/2).toFixed(2)} ${sx} ${ly.toFixed(2)}`;at(fx.stream,{d,stroke:col[2],opacity:.95});at(fx.streamHi,{d,'stroke-dashoffset':(-now/35).toFixed(1),opacity:.8})}
+  if(S.pouring&&ep>.8){const d=`M${mx.toFixed(2)} ${my.toFixed(2)} Q${(mx+.3).toFixed(2)} ${((my+ly)/2).toFixed(2)} ${sx} ${ly.toFixed(2)}`;at(fx.stream,{d,stroke:col[2],opacity:.95});at(fx.streamHi,{d,'stroke-dashoffset':(-now/35).toFixed(1),opacity:.8})}
   else{fx.stream.setAttribute('opacity',0);fx.streamHi.setAttribute('opacity',0)}
   // 회오리: 병이 빠르게 돌고(사진 속 병을 잘라 흔듦) 잔 안에 소용돌이
   const [bx,by]=fx.p.b,sw=swB;{const [mx,my]=fx.p.m;
   const vang=Math.atan2(my-by,mx-bx)*180/Math.PI;
   fx.bvort.forEach((e,i)=>{if(sw<=0){e.setAttribute('opacity',0);return}const kk=.3+i*.15,cx=bx+(mx-bx)*kk,cy=by+(my-by)*kk;
-    at(e,{cx:cx.toFixed(2),cy:cy.toFixed(2),rx:(4.5*(.3+.7*Math.abs(Math.cos(now/70+i)))).toFixed(2),ry:'1.1',transform:`rotate(${(vang+90).toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})`,opacity:(sw*.9).toFixed(2)})});
+    at(e,{cx:cx.toFixed(2),cy:cy.toFixed(2),rx:(4.5*(.3+.7*Math.abs(Math.cos(now/70+i)))).toFixed(2),ry:'1.1',transform:`rotate(${(vang+90).toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})`,opacity:(sw*.5).toFixed(2)})});
   fx.vort.forEach((e,i)=>{if(sw<=0){e.setAttribute('opacity',0);return}const cy=b-2.5-i*((b-t)*.2),[vl,vr]=gx(cy),vw=vr-vl;
     at(e,{cx:((vl+vr)/2).toFixed(2),cy:cy.toFixed(2),rx:((vw*.4)*(1-i*.12)*(.4+.6*Math.abs(Math.cos(now/90+i*.8)))).toFixed(2),ry:(w*.06).toFixed(2),opacity:(sw*.75).toFixed(2)})});
   var bs=fx.burstT&&now-fx.burstT<900?(now-fx.burstT)/900:0;
   fx.bb.forEach((c,i)=>{let o=0,k;if(sw>0){k=((now/600)+i/10)%1;o=sw}else if(bs>0){k=Math.min(1,bs*1.25+(i%5)*.05);o=1-bs}
     if(o<=0){c.setAttribute('opacity',0);return}const nx=-(my-by),ny=mx-bx,n=Math.hypot(nx,ny)||1,spr=bs>0&&sw<=0?(i%2?1:-1)*bs*4:Math.sin(now/90+i*1.9)*2.2*(1-k);
     at(c,{cx:(bx+(mx-bx)*(.25+k*.7)+nx/n*spr).toFixed(2),cy:(by+(my-by)*(.25+k*.7)+ny/n*spr).toFixed(2),opacity:o.toFixed(2)})})}
-  // 소맥: 실사 소주잔이 잔 위에서 기울며 붓기
-  const st=fx.shotT?(now-fx.shotT)/1400:2;
-  if(st<1){const sd=bx<mx?1:-1,sx0=sd>0?r+3:l-3,sy0=t-6,k1=ease(Math.min(1,st/.3)),tilt=(st<.3?-100*k1:st<.72?-100:-100*(1-ease((st-.72)/.28)))*sd,op=st<.12?st/.12:st>.86?(1-st)/.14:1;
-    at(fx.shot,{x:(sx0-6.5).toFixed(2),y:(sy0-7.3).toFixed(2),width:13,height:14.7,opacity:op.toFixed(2),transform:`rotate(${tilt.toFixed(1)} ${sx0.toFixed(2)} ${sy0.toFixed(2)})`});
-    if(st>.28&&st<.75){const lx=sx0-sd*7.2,lyy=sy0+1.3,ex=Math.min(r-2.5,Math.max(l+2.5,lx-sd*1.5));at(fx.drop,{d:`M${lx.toFixed(2)} ${lyy.toFixed(2)} Q${((lx+ex)/2).toFixed(2)} ${((lyy+y)/2).toFixed(2)} ${ex.toFixed(2)} ${wv(ex,y).toFixed(2)}`,opacity:.9})}else fx.drop.setAttribute('opacity',0)}
-  else{fx.shot.setAttribute('opacity',0);fx.drop.setAttribute('opacity',0)}
+  // 소맥: 소주잔 든 손이 들어와 잔 위에서 기울며 붓기 (맥주병은 그동안 비켜 줌)
+  const st=fx.shotT?(now-fx.shotT)/1500:2;
+  if(st<1){const k=SHOT.k,lp=[(SHOT.lip[0]-50)*k,(SHOT.lip[1]-50)*k],cxg=(l+r)/2,inK=st<.25?ease(st/.25):st>.8?1-ease((st-.8)/.2):1,
+      tilt=st<.25?8:st<.4?8+47*ease((st-.25)/.15):st<.7?55+2*Math.sin(now/50):55-47*ease(Math.min(1,(st-.7)/.12)),
+      q=rotPt(lp[0],lp[1],tilt,0,0),sx0=cxg-1.5-q[0]-46*(1-inK),sy0=t-5-q[1]+24*(1-inK);
+    at(fx.shotG,{opacity:Math.min(1,inK*3).toFixed(2),transform:`translate(${sx0.toFixed(2)} ${sy0.toFixed(2)}) rotate(${tilt.toFixed(1)}) scale(${k})`});
+    if(st>.38&&st<.72){const lx=sx0+q[0],lyy=sy0+q[1],ex=Math.min(r-2.5,Math.max(l+2.5,lx));at(fx.drop,{d:`M${lx.toFixed(2)} ${lyy.toFixed(2)} Q${(lx+.4).toFixed(2)} ${((lyy+y)/2).toFixed(2)} ${ex.toFixed(2)} ${wv(ex,y).toFixed(2)}`,opacity:.9})}else fx.drop.setAttribute('opacity',0)}
+  else{fx.shotG.setAttribute('opacity',0);fx.drop.setAttribute('opacity',0)}
   // 거품 넘침 방울
   fx.dripEls.forEach((e,i)=>{const q=fx.drips[i];if(!q||now<q.t||now-q.t>q.d){e.setAttribute('opacity',0);return}const k=(now-q.t)/q.d;at(e,{cx:q.x.toFixed(2),cy:(q.y+k*k*q.fall).toFixed(2),opacity:(1-k).toFixed(2)})});
   // 뚜껑: 소주는 빙글 돌며 튀어 오르고, 맥주·사이다는 병따개로 따서 옆으로 튐
-  const ct=fx.capT?(now-fx.capT)/1000:9,[mx2,my2]=fx.p.m,vrad=Math.atan2(my2-by,mx2-bx),vdeg=vrad*180/Math.PI,ox=Math.cos(vrad),oy=Math.sin(vrad);
+  const ct=fx.capT?(now-fx.capT)/1000:9,[mx2,my2]=fx.p.mc,vrad=Math.atan2(my2-by,mx2-bx),vdeg=vrad*180/Math.PI,ox=Math.cos(vrad),oy=Math.sin(vrad);
   if(fx.capKind==='twist'&&ct<1){const k1=Math.min(1,ct/.35),fly=ct<.35?0:ease((ct-.35)/.65),spin=Math.cos(now/40);
-    at(fx.cap,{opacity:(ct>.8?(1-ct)/.2:1).toFixed(2),transform:`translate(${(mx2+ox*1.2+fly*3).toFixed(2)} ${(my2+oy*1.2-fly*18-k1*.6).toFixed(2)}) rotate(${(vdeg+90+fly*220).toFixed(1)}) scale(${(Math.max(.15,Math.abs(spin))*1.9).toFixed(2)} 1.9)`})}
+    at(fx.cap,{opacity:(ct>.8?(1-ct)/.2:1).toFixed(2),transform:`translate(${(mx2+ox*1.2+fly*3).toFixed(2)} ${(my2+oy*1.2-fly*18-k1*.6).toFixed(2)}) rotate(${(vdeg+90+fly*220).toFixed(1)}) scale(${(Math.max(.15,Math.abs(spin))*1.3).toFixed(2)} 1.3)`})}
   else at(fx.cap,{opacity:0});
   if(fx.capKind==='crown'&&ct<1){const pry=ct<.18?ease(ct/.18)*-25:ct<.4?-25+ease((ct-.18)/.22)*50:25,oop=ct<.1?ct/.1:ct>.6?Math.max(0,(.8-ct)/.2):1,sd=bx<mx2?1:-1;
-    at(fx.opener,{opacity:oop.toFixed(2),transform:`translate(${(mx2+ox*.6).toFixed(2)} ${(my2+oy*.6).toFixed(2)}) rotate(${(vdeg+(sd>0?-60:60)+pry*sd).toFixed(1)}) scale(1.6)`});
-    const fl=ct<.4?0:ease((ct-.4)/.6);at(fx.crown,{opacity:(ct<.4?1:Math.max(0,1-fl*1.2)).toFixed(2),transform:`translate(${(mx2+ox*1+fl*14*sd).toFixed(2)} ${(my2+oy*1-Math.sin(fl*Math.PI)*8+fl*4).toFixed(2)}) rotate(${(vdeg+90+fl*540*sd).toFixed(1)}) scale(1.8)`});
+    at(fx.opener,{opacity:oop.toFixed(2),transform:`translate(${(mx2+ox*.6).toFixed(2)} ${(my2+oy*.6).toFixed(2)}) rotate(${(vdeg+(sd>0?-60:60)+pry*sd).toFixed(1)}) scale(1.4)`});
+    const fl=ct<.4?0:ease((ct-.4)/.6);at(fx.crown,{opacity:(ct<.4?1:Math.max(0,1-fl*1.2)).toFixed(2),transform:`translate(${(mx2+ox*1+fl*14*sd).toFixed(2)} ${(my2+oy*1-Math.sin(fl*Math.PI)*8+fl*4).toFixed(2)}) rotate(${(vdeg+90+fl*540*sd).toFixed(1)}) scale(1.35)`});
     fx.spurt.forEach((c,i)=>{if(ct<.4||ct>.95){c.setAttribute('opacity',0);return}const k=(ct-.4)/.55,a=vrad+(i-4)*.22;at(c,{cx:(mx2+Math.cos(a)*k*4.5).toFixed(2),cy:(my2+Math.sin(a)*k*4.5-k*2.5+k*k*3).toFixed(2),opacity:(1-k).toFixed(2)})})}
   else{at(fx.opener,{opacity:0});at(fx.crown,{opacity:0});fx.spurt.forEach(c=>c.setAttribute('opacity',0))}
   // 숟가락: 잔 위에서 내려와 탁
@@ -517,7 +518,7 @@ const fxRing=(c,n=2)=>{const [l,r,t]=fx.p.g,now=performance.now();for(let i=0;i<
 const fxSpark=(x,y,c,len=6)=>{fx.sparks.push({t:performance.now(),d:650,x,y,c,len,a:[...Array(10)].map((_,i)=>i*Math.PI/5+.3)});fxKick()};
 function fxSwirl(ms){fx.swirlT=performance.now();fx.swirlUntil=fx.swirlT+ms;fxKick()}
 function fxBurst(){fx.burstT=performance.now();fxKick()}
-function fxCap(kind){fx.capKind=kind;fx.capT=performance.now();fxKick()}
+function fxCap(kind){fx.capKind=kind;fx.capT=performance.now();fx.swapAt=fx.capT+(kind==='twist'?330:400);fxKick()}
 function fxSpoon(){fx.spoonT=performance.now();fxKick()}
 function fxShot(){fx.shotT=performance.now();fxKick()}
 function fxFoamBlast(){const now=performance.now(),[l,r,t]=fx.p.g;fx.bang=now+500;fx.foamUp=now+1700;fx.drips=[...Array(8)].map((_,i)=>({t:now+350+i*90,d:900,x:i%2?l+.6:r-.6,y:t+1+(i%3),fall:6+(i%4)*2}));fxKick()}
@@ -526,17 +527,17 @@ function fxCheer(){const [l,r,t]=fx.p.g;fxRing('rgba(255,194,30,.95)',3);fxSpark
 // ---------- 사진 카드
 const PRE={};
 function photo(){
-  const r=ROOMS.find(x=>x.id===S.room),src=`assets/${r.f}-${img(S.drink)}.jpg`;
-  const a=$('phA'),b=$('phB'),cur=a.classList.contains('on')?a:b,nxt=cur===a?b:a;
-  if(cur.getAttribute('src')===src)return;
-  const alt=`${ALT[S.room]}에서 ${DALT[S.drink]}를 잔에 따르는 사진`;
-  const key=`${r.f}-${img(S.drink)}`,fxe=$('fx');$('ph').style.transformOrigin=((FXP[key].g[0]+FXP[key].g[1])/2)+'% '+FXP[key].g[2]+'%';
-  if(!cur.getAttribute('src')){fxe.style.opacity=0;cur.onload=()=>{fxe.style.opacity=1};cur.src=src;cur.alt=alt;fxSet(key,src);return}
+  const r=ROOMS.find(x=>x.id===S.room),src=`assets/${r.f}-plate.jpg`,key=`${r.f}-${S.drink}`;
+  const a=$('phA'),b=$('phB'),cur=a.classList.contains('on')?a:b,nxt=cur===a?b:a,fxe=$('fx');
+  const P=buildP(key);$('ph').style.transformOrigin=((P.g[0]+P.g[1])/2)+'% '+P.g[2]+'%';
+  const alt=`${ALT[S.room]}에서 ${DALT[S.drink]}를 잔에 따르는 장면`;
+  if(cur.getAttribute('src')===src){if(fx.key!==key)fxSet(key);return}
+  if(!cur.getAttribute('src')){fxe.style.opacity=0;cur.onload=()=>{fxe.style.opacity=1};cur.src=src;cur.alt=alt;fxSet(key);return}
   fxe.style.opacity=0;
-  nxt.onload=()=>{fxSet(key,src);nxt.classList.add('on');cur.classList.remove('on');fxe.style.opacity=1};
+  nxt.onload=()=>{fxSet(key);nxt.classList.add('on');cur.classList.remove('on');fxe.style.opacity=1};
   nxt.alt=alt;nxt.src=src;
 }
-function preload(){ROOMS.forEach(r=>DRINKS.forEach(d=>{const s=`assets/${r.f}-${img(d.id)}.jpg`;if(!PRE[s]){PRE[s]=new Image();PRE[s].src=s}}))}
+function preload(){[...ROOMS.map(r=>`assets/${r.f}-plate.jpg`),...['soju','beer','somaek','cider'].map(g=>`assets/${g}-glass.webp`),...['soju','beer','cider'].flatMap(x=>['capped','open'].map(y=>`assets/hand-${x}-bottle-${y}.webp`)),'assets/hand-soju-shot.webp'].forEach(u=>{if(!PRE[u]){PRE[u]=new Image();PRE[u].src=u}})}
 
 function chips(el,list,key){
   el.innerHTML=list.map(o=>`<button class="chip" type="button" data-id="${o.id}" aria-pressed="${S[key]===o.id}">${o.n}</button>`).join('');
@@ -583,7 +584,7 @@ function tick(ts){
   if(!S.pouring)return;
   const dt=last?(ts-last)/1000:0;last=ts;
   const cap=pourCap();
-  if(S.fill<cap&&S.left>0){const add=Math.min(dt*.45,cap-S.fill);S.fill+=add;S.left=Math.max(0,S.left-add)}
+  if(S.fill<cap&&S.left>0&&fxReady()){const add=Math.min(dt*.45,cap-S.fill);S.fill+=add;S.left=Math.max(0,S.left-add)}
   if(S.fill>=cap||S.left<=0){stopPour();return}
   draw();raf=requestAnimationFrame(tick);
 }
@@ -620,7 +621,7 @@ function thud(){try{const a=window.__ac||(window.__ac=new (window.AudioContext||
 function tick2(){try{const a=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.setValueAtTime(2400,t);o.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.07)}catch(e){}}
 function doSwirl(){if(busy)return;busy='휘리릭…';draw();popText('회오리~');fxSwirl(1800);setTimeout(()=>{busy='';S.swirl=1;draw()},1800)}
 function doTak(){if(busy)return;busy='탁!';draw();fxTak();setTimeout(()=>{thud();popText('탁!');buzz([40,30,20]);shake(7);fxBurst()},110);
-  setTimeout(()=>{tick2();popText('딸깍! 준비 완료');fxSpark(fx.p.b[0]+(fx.p.m[0]-fx.p.b[0])*.2,fx.p.b[1]+(fx.p.m[1]-fx.p.b[1])*.2,'rgba(255,214,90,1)',7);S.swirl=2;busy='';draw()},420)}
+  setTimeout(()=>{tick2();popText('딸깍! 준비 완료');fxSpark(fx.bo[0]+(fx.mo[0]-fx.bo[0])*.2,fx.bo[1]+(fx.mo[1]-fx.bo[1])*.2,'rgba(255,214,90,1)',7);S.swirl=2;busy='';draw()},420)}
 $('swirlBtn').onclick=()=>{S.swirl===0?doSwirl():doTak()};
 // 소맥: 맥주 70% → 소주 한 잔 → 숟가락 탁 → 짠
 var SM_BEER=.7;
@@ -629,7 +630,7 @@ function pourCap(){return S.drink==='somaek'&&S.mix===0?SM_BEER:1}
 function addSoju(){
   if(busy)return;busy='소주 한 잔 붓는 중…';draw();fxShot();
   setTimeout(()=>{try{const a=new Audio('sounds/pour.mp3');a.volume=.9;a.play().catch(()=>{});setTimeout(()=>a.pause(),650)}catch(e){}},380);
-  const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,Math.max(0,(t-t0-400)/650));S.fill=Math.min(.86,f0+.16*ease(k));draw();if(t-t0<1400)requestAnimationFrame(st);else{busy='';S.mix=1;popText('소주 퐁당!');fxRing('rgba(235,248,255,.9)',2);draw()}};requestAnimationFrame(st);
+  const f0=S.fill,t0=performance.now();const st=t=>{const k=Math.min(1,Math.max(0,(t-t0-580)/500));S.fill=Math.min(.86,f0+.16*ease(k));draw();if(t-t0<1550)requestAnimationFrame(st);else{busy='';S.mix=1;popText('소주 퐁당!');fxRing('rgba(235,248,255,.9)',2);draw()}};requestAnimationFrame(st);
 }
 function spoon(){
   if(busy)return;busy='탁!';draw();fxSpoon();
