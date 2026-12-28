@@ -33,3 +33,4 @@
 - [소맥 말기](https://sulta.kr/somaek.html): 소맥 비율, 따르는 순서, 숟가락으로 치는 이유, 조심할 점
 - [소주 회오리 이야기](https://sulta.kr/soju-swirl.html): 소주병 회오리와 병 바닥 치기의 유래와 방법
 - [맥주 따르는 법과 거품](https://sulta.kr/beer.html): 잔 기울기, 거품 비율, 병·캔·생맥주 차이, 거품이 잘 안 생기는 이유
+- [막걸리 이야기](https://sulta.kr/makgeolli.html): 흔들지 않고 뒤집어 섞기, 넘치지 않게 뚜껑 여는 법, 생막걸리와 살균 막걸리 차이, 보관과 어울리는 안주
